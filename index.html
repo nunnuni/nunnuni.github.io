@@ -363,7 +363,12 @@ figure{margin:0}
 .p-price.txt{font-family:var(--font-read);font-size:17px;letter-spacing:.02em;margin-top:15px}
 .p-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--ivory);font-family:var(--font-read);font-size:11px;letter-spacing:.03em;vertical-align:3px}
 .p-desc{margin:14px 0 0;font-size:14.5px;line-height:1.85;color:var(--body)}
+.p-story{margin:20px 0 0;padding:18px 2px 2px;border-top:1px solid var(--line)}
+.p-story p{margin:0;font-family:"Hahmlet",Georgia,"Times New Roman",serif;font-weight:400;font-size:14px;line-height:1.95;letter-spacing:.005em;color:var(--body);word-break:keep-all}
+.p-story .p-story-q{margin:0 0 12px;font-size:16.5px;line-height:1.72;color:var(--rose);letter-spacing:.005em}
+.p-story p + p{margin-top:10px}
 .p-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.p-list li b{font-weight:600;color:var(--ink);letter-spacing:.01em}
 .p-list li{position:relative;padding:11px 0 11px 15px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.65;color:#3E3835}
 .p-list li::before{content:"";position:absolute;left:1px;top:19px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
 .p-actions{margin-top:22px;display:flex;flex-direction:column;gap:12px}
@@ -839,7 +844,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
           </span>
         </button>
         <button class="card" type="button" data-open="panel-wrapping" data-cat="wrapping">
-          <span class="thumb"><img src="assets/p_wrapping_pack.jpg" alt="이눈눈 디지털 포장지 3종 세트 패턴 미리보기 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프" loading="lazy" decoding="async"><span class="badge">출시 예정</span></span>
+          <span class="thumb"><img src="assets/p_wrapping_pack.jpg" alt="이눈눈 디지털 포장지 3종 세트 패턴 미리보기 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프" loading="lazy" decoding="async"></span>
           <span class="card-meta">
             <span class="card-name">이눈눈 디지털 포장지 3종 세트</span>
             <span class="card-sub">Wrapping Paper · A3 300 DPI 인쇄용</span>
@@ -1265,7 +1270,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         <div class="g-thumbs">
           <button class="g-thumb" type="button" aria-pressed="true" aria-label="마스킹 테이프 (12mm) 보기" data-src="assets/m_24788882.jpg" data-alt="마스킹 테이프 (12mm)"><img src="assets/m_24788882.jpg" alt="" loading="lazy"></button>
           <button class="g-thumb" type="button" aria-pressed="false" aria-label="마스킹 테이프 (12mm) 상세 이미지 1 보기" data-src="assets/m_24788882_2.jpg" data-alt="마스킹 테이프 (12mm) 상세 이미지 1"><img src="assets/m_24788882_2.jpg" alt="" loading="lazy"></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="마스킹 테이프 (12mm) 상세 이미지 2 보기" data-src="assets/m_24788882_3.jpg" data-alt="마스킹 테이프 (12mm) 상세 이미지 2"><img src="assets/m_24788882_3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">마스킹 테이프 (12mm)</h2>
@@ -1315,7 +1319,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         <div class="g-thumbs">
           <button class="g-thumb" type="button" aria-pressed="true" aria-label="내열 손잡이 소주잔 (45ml) 보기" data-src="assets/m_24788970.jpg" data-alt="내열 손잡이 소주잔 (45ml)"><img src="assets/m_24788970.jpg" alt="" loading="lazy"></button>
           <button class="g-thumb" type="button" aria-pressed="false" aria-label="내열 손잡이 소주잔 (45ml) 상세 이미지 1 보기" data-src="assets/m_24788970_2.jpg" data-alt="내열 손잡이 소주잔 (45ml) 상세 이미지 1"><img src="assets/m_24788970_2.jpg" alt="" loading="lazy"></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="내열 손잡이 소주잔 (45ml) 상세 이미지 2 보기" data-src="assets/m_24788970_3.jpg" data-alt="내열 손잡이 소주잔 (45ml) 상세 이미지 2"><img src="assets/m_24788970_3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">내열 손잡이 소주잔 (45ml)</h2>
@@ -1341,7 +1344,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         <div class="g-thumbs">
           <button class="g-thumb" type="button" aria-pressed="true" aria-label="카드 스티커 S칩 (1+1) 보기" data-src="assets/m_24788962.jpg" data-alt="카드 스티커 S칩 (1+1)"><img src="assets/m_24788962.jpg" alt="" loading="lazy"></button>
           <button class="g-thumb" type="button" aria-pressed="false" aria-label="카드 스티커 S칩 (1+1) 상세 이미지 1 보기" data-src="assets/m_24788962_2.jpg" data-alt="카드 스티커 S칩 (1+1) 상세 이미지 1"><img src="assets/m_24788962_2.jpg" alt="" loading="lazy"></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="카드 스티커 S칩 (1+1) 상세 이미지 2 보기" data-src="assets/m_24788962_3.jpg" data-alt="카드 스티커 S칩 (1+1) 상세 이미지 2"><img src="assets/m_24788962_3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">카드 스티커 S칩 (1+1)</h2>
@@ -1486,7 +1488,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         <div class="g-thumbs">
           <button class="g-thumb" type="button" aria-pressed="true" aria-label="프린트스타 17수 라운드 티셔츠 (남녀공용) 보기" data-src="assets/m_24788957.jpg" data-alt="프린트스타 17수 라운드 티셔츠 (남녀공용)"><img src="assets/m_24788957.jpg" alt="" loading="lazy"></button>
           <button class="g-thumb" type="button" aria-pressed="false" aria-label="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 1 보기" data-src="assets/m_24788957_2.jpg" data-alt="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 1"><img src="assets/m_24788957_2.jpg" alt="" loading="lazy"></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 2 보기" data-src="assets/m_24788957_3.jpg" data-alt="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 2"><img src="assets/m_24788957_3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">프린트스타 17수 라운드 티셔츠 (남녀공용)</h2>
@@ -1512,7 +1513,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         <div class="g-thumbs">
           <button class="g-thumb" type="button" aria-pressed="true" aria-label="본차이나 클래식 카페 머그 보기" data-src="assets/m_24818055.jpg" data-alt="본차이나 클래식 카페 머그"><img src="assets/m_24818055.jpg" alt="" loading="lazy"></button>
           <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 1 보기" data-src="assets/m_24818055_2.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 1"><img src="assets/m_24818055_2.jpg" alt="" loading="lazy"></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 2 보기" data-src="assets/m_24818055_3.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 2"><img src="assets/m_24818055_3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">본차이나 클래식 카페 머그</h2>
@@ -1561,7 +1561,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         <div class="g-thumbs">
           <button class="g-thumb" type="button" aria-pressed="true" aria-label="본차이나 클래식 카페 머그 보기" data-src="assets/m_24821128.jpg" data-alt="본차이나 클래식 카페 머그"><img src="assets/m_24821128.jpg" alt="" loading="lazy"></button>
           <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 1 보기" data-src="assets/m_24821128_2.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 1"><img src="assets/m_24821128_2.jpg" alt="" loading="lazy"></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 2 보기" data-src="assets/m_24821128_3.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 2"><img src="assets/m_24821128_3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">본차이나 클래식 카페 머그</h2>
@@ -1859,24 +1858,36 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       <section class="panel" id="panel-wrapping" hidden>
         <figure class="g-main is-a3"><img class="main-img" src="assets/d_wrapping_cover.jpg" width="900" height="1462" alt="이눈눈 디지털 포장지 3종 세트 전체 미리보기 — 3종 패턴 시트와 디테일 확대, 실사 선물 포장 사진"></figure>
         <div class="g-thumbs">
-          <button class="g-thumb" type="button" aria-pressed="true" aria-label="3종 전체 미리보기" data-src="assets/d_wrapping_cover.jpg" data-alt="이눈눈 디지털 포장지 3종 세트 전체 미리보기 — 3종 패턴 시트와 디테일 확대, 실사 선물 포장 사진"><img src="assets/d_wrapping_cover.jpg" alt=""></button>
-          <button class="g-thumb" type="button" aria-pressed="false" aria-label="실사 포장 사진 보기" data-src="assets/d_wrapping_photo.jpg" data-alt="이눈눈 디지털 포장지 3종 세트 실사 스튜디오 포장 사진 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프 상자"><img src="assets/d_wrapping_photo.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="true" data-fig="is-a3" aria-label="3종 전체 미리보기" data-src="assets/d_wrapping_cover.jpg" data-alt="이눈눈 디지털 포장지 3종 세트 전체 미리보기 — 3종 패턴 시트와 디테일 확대, 실사 선물 포장 사진"><img src="assets/d_wrapping_cover.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-fig="" aria-label="01 깅엄 책 포장 실사컷" data-src="assets/d_wrapping_book1.jpg" data-alt="더스티 로즈 깅엄 포장지로 정갈하게 감싼 양장본 책 — 화이트 우드 책상 위 화사한 자연광 실사컷"><img src="assets/d_wrapping_book1.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-fig="" aria-label="02 크림 바니 책 포장 실사컷" data-src="assets/d_wrapping_book2.jpg" data-alt="크림 플라워 바니 포장지로 감싼 문고본 책 — 화이트 우드 책상 위 화사한 자연광 실사컷"><img src="assets/d_wrapping_book2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-fig="" aria-label="선물 상자 실사컷" data-src="assets/d_wrapping_photo.jpg" data-alt="이눈눈 디지털 포장지 3종 세트 실사 포장 사진 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프 상자"><img src="assets/d_wrapping_photo.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-fig="is-a3" aria-label="01 더스티 로즈 깅엄 패턴 확대" data-src="assets/d_wrapping_p1.jpg" data-alt="01 더스티 로즈 깅엄 패턴 확대 컷 — 더스티 로즈와 스카이 블루 깅엄 위에 흩어진 쁘띠 리본"><img src="assets/d_wrapping_p1.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-fig="is-a3" aria-label="02 크림 플라워 바니 패턴 확대" data-src="assets/d_wrapping_p2.jpg" data-alt="02 크림 플라워 바니 패턴 확대 컷 — 웜 크림 리넨 위 수채화 눈눈이 플라워"><img src="assets/d_wrapping_p2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-fig="is-a3" aria-label="03 스카이 파인 스트라이프 패턴 확대" data-src="assets/d_wrapping_p3.jpg" data-alt="03 스카이 파인 스트라이프 패턴 확대 컷 — 스카이 블루 스트라이프 위 하트와 데이지"><img src="assets/d_wrapping_p3.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
           <h2 class="p-title">Wrapping Paper — 3 Designs</h2>
           <p class="p-ko">이눈눈 디지털 포장지 3종 세트</p>
           <p class="p-price">$4.90</p>
-          <p class="p-desc">어른이 소장하고 선물하고 싶은 차분한 색감의 디지털 포장지 3종입니다. 더스티 로즈 · 스카이 블루 · 웜 크림 톤으로 미니멀하고 에디토리얼하게 만들었어요. 인쇄해서 그대로 선물 포장에 쓰면 됩니다.</p>
+          <p class="p-desc">어른이 아끼는 책 한 권, 작은 선물 하나. 직접 인쇄한 종이로 정성껏 감싸 건네는 고요한 순간을 위해 만들었어요. 더스티 로즈 · 스카이 블루 · 웜 크림 — 세 가지 차분한 색감 위에 작은 리본과 수채화 토끼, 하트와 데이지를 잔잔히 얹었습니다.</p>
+          <div class="p-story">
+            <p class="p-story-q">“마음에 드는 책을 고르고, 종이를 대고, 접힌 모서리를 손끝으로 눌러 주는 일.”</p>
+            <p>평범한 책 한 권이 선물이 되는 건 그 몇 분의 손길 때문이라고 생각했어요. 화려한 리본 대신 가는 코튼 끈 하나, 큰 문구 대신 작은 이름 한 줄. 이눈눈의 포장지는 어른의 책상과 선물 앞에 놓여도 과하지 않은 색으로 만들었습니다.</p>
+            <p>인쇄해서 책을 감싸고, 작은 상자에 두르고, 남는 종이로 편지 한 장을 접어 보세요. 같은 패턴이 이음매 없이 이어지는 심리스라, 종이를 이어 붙이면 큰 선물도 감쌀 수 있답니다.</p>
+          </div>
           <ul class="p-list">
-            <li>01 더스티 로즈 깅엄 — 더스티 로즈 × 스카이 블루 깅엄 + 쁘띠 리본</li>
-            <li>02 크림 플라워 바니 — 웜 크림 리넨 + 미니멀 눈눈이 플라워</li>
-            <li>03 스카이 파인 스트라이프 — 스카이 블루 × 크림 파인 스트라이프 + 하트·꽃</li>
-            <li>A3 인쇄용 3508 × 4961 px · 300 DPI PNG 3장 (이음매 없는 심리스 패턴)</li>
-            <li>A4 · A3 합본 인쇄용 PDF + 개인용 라이선스</li>
+            <li><b>01 더스티 로즈 깅엄</b> — 더스티 로즈 × 스카이 블루 깅엄 위에 작은 리본이 흩어진 클래식. 오래된 문구점의 선물 상자처럼 단정하고 다정합니다.</li>
+            <li><b>02 크림 플라워 바니</b> — 웜 크림 리넨 결 위로 수채화 ‘눈눈이 플라워’가 잔잔히 반복됩니다. 문고본이나 손편지에 두르면 한층 부드러워요.</li>
+            <li><b>03 스카이 파인 스트라이프</b> — 스카이 블루 파인 스트라이프에 작은 하트와 데이지. 맑고 산뜻해서 봄·여름 선물에 잘 어울립니다.</li>
+            <li><b>컬러 3종 + 흰 바탕 보너스 3종</b> — 집 프린터의 잉크를 아끼고 싶을 때 쓰는 프린터 친화 버전(순백 바탕에 옅은 패턴 색). 같은 디자인, 총 6장 PNG.</li>
+            <li>A3 297 × 420 mm · 3508 × 4961 px · 300 DPI 풀블리드 PNG 6장 (모두 이음매 없는 심리스 패턴)</li>
+            <li>A4 · A3 합본 인쇄용 PDF (컬러·흰 바탕 각 6페이지, 총 12페이지) + 인쇄 팁과 보너스 안내 README</li>
+            <li>개인용 라이선스 — 본인 사용(선물 포장, 개인 소품)은 자유롭게, 재판매·재배포 불가</li>
           </ul>
           <div class="p-actions">
-            <a class="btn btn-ink btn-full" href="prompt:이눈눈 브랜드 홈의 포장지 3종 세트를 검로드에 출시해줘">검로드 출시 요청하기</a>
-            <p class="p-note">검로드 출시 예정($4.90) — 출시되면 이 페이지에서 바로 구매할 수 있어요.</p>
+            <a class="btn btn-ink btn-full" href="https://leenunnun.gumroad.com/l/nunnuni-wrapping-paper-3pack">Gumroad에서 구매 · $4.90</a>
+            <p class="p-note">결제와 다운로드는 검로드에서 이루어집니다.</p>
             <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 포장지 3종 세트 소개를 수정해줘">이 상품 소개 수정 요청</a>
           </div>
         </div>
@@ -2171,6 +2182,11 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       mainImg.src = firstThumb.getAttribute('data-src');
       var firstAlt = firstThumb.getAttribute('data-alt');
       if(firstAlt){ mainImg.alt = firstAlt; }
+      var firstFig = firstThumb.getAttribute('data-fig');
+      if(firstFig !== null){
+        var gmf = target.querySelector('.g-main');
+        if(gmf){ gmf.className = 'g-main' + (firstFig ? ' ' + firstFig : ''); }
+      }
       target.querySelectorAll('.g-thumb').forEach(function(t){
         t.setAttribute('aria-pressed', t === firstThumb ? 'true' : 'false');
       });
@@ -2211,6 +2227,11 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       main.src = thumb.getAttribute('data-src');
       var alt = thumb.getAttribute('data-alt');
       if(alt){ main.alt = alt; }
+      var figCls = thumb.getAttribute('data-fig');
+      if(figCls !== null){
+        var gmFig = panel.querySelector('.g-main');
+        if(gmFig){ gmFig.className = 'g-main' + (figCls ? ' ' + figCls : ''); }
+      }
       panel.querySelectorAll('.g-thumb').forEach(function(t){
         t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false');
       });
@@ -2318,7 +2339,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     digital:{ko:'디지털',en:'Digital',desc:'검로드에서 바로 내려받는 2027 달력과 배경화면·아이콘 세트.'},
     prints:{ko:'아트 프린트',en:'Prints',desc:'여섯 마리가 각자의 방에서 보내는 느린 하루 — House of Six 아트 포스터 6종. 출시 준비 중.'},
     stickers:{ko:'스티커',en:'Stickers',desc:'네이버 OGQ 마켓의 눈눈이 스티커 세트 24종. 새 세트는 심사를 거쳐 순차 공개됩니다.'},
-    wrapping:{ko:'포장지',en:'Wrapping',desc:'이눈눈 디지털 포장지 3종 세트 — A3 300 DPI 인쇄용 패턴. 검로드 출시 예정.'},
+    wrapping:{ko:'포장지',en:'Wrapping',desc:'이눈눈 디지털 포장지 3종 세트 — A3 300 DPI 인쇄용 패턴 + 흰 바탕 프린터 친화 보너스 3종. 검로드 판매 중.'},
     six:{ko:'눈눈 식구들',en:'Six',desc:'여섯 마리 눈눈이를 소개합니다.'}
   };
 
