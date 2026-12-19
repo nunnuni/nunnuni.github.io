@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>이눈눈 브랜드 홈 · leenunnun</title>
+<style>
+
+/*
+  own-look — leenunnun official brand showroom
+
+  What this page could be:
+   1. A sunlit paper atelier showroom — clean white gallery wall, a dusty-pink painted rail, unframed prints leaning along a long shelf.
+   2. A stationery shop's folded table of cloth-bound books — sky-blue cloth, card corners, thin gilt lines.
+   3. A quiet gallery wall hung edge to edge with pastel room prints — gallery white, pale oak floor.
+
+  Chosen: 1 — the sunlit paper atelier showroom.
+  Ground: clean white gallery wall (#FFFFFF), with a dusty-pink wash (#F5E6EA) for the notice rail, hero panel and the House of Six wall; sky blue (#A9C7E0 / #EAF2F8) stays only as a far cool shadow in gradients.
+  Everything sits like unframed prints on a long shelf: straight 2px edges, hairline rules, wide breathing room, no cards inside cards, no shadow heavier than a sheet of paper.
+  Type: Bodoni Moda for display Latin & numerals, Pretendard for Korean reading.
+
+  Catalog structure: every product is a <button class="card" data-cat="..."> in #grid,
+  and its detail sheet is a <section class="panel" id="panel-..."> in #sheetScroll.
+  To add a product: copy one card block + one panel block, set data-cat to
+  goods | digital | prints | stickers | wrapping | six, and give the card data-open to the panel id.
+*/
+:root{
+  --bg:#FFFFFF;
+  --ivory:#FBF8F3;
+  --ink:#2E2A28;
+  --ink-soft:#6E6560;
+  --body:#4A443F;
+  --line:#E5DBD3;
+  --pink:#D9A1AE;
+  --pink-soft:#F5E6EA;
+  --sky:#A9C7E0;
+  --sky-soft:#EAF2F8;
+  --rose:#8E5563;
+  --rose-deep:#7A3E4C;
+  --rose-tint:#F2D5DA;
+  --mat:#F5F1ED;
+  --app-bar:calc(env(safe-area-inset-top, 0px) + 8px);
+  --font-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,"Times New Roman",serif;
+  --font-read:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-read);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+body.is-locked{overflow:hidden;overscroll-behavior:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+figure{margin:0}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+@media (min-width:760px){.container{padding:0 40px}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* notice rail */
+.notice{background:var(--pink-soft);color:#7A4E5A}
+.notice-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;padding-top:8px;padding-bottom:8px;font-size:11.5px;letter-spacing:.09em;line-height:1.4}
+.notice-r{white-space:nowrap;opacity:.85}
+@media (max-width:719px){.notice-r{display:none}}
+
+/* header + search: notice rail above, one clean white row — ☰ left · leenunnun 이눈눈 center */
+/* the app already insets the page ~56px for its floating top buttons (back · Pickle · …); add a small 8px cushion */
+.site-head{position:sticky;top:0;z-index:40;padding-top:var(--app-bar);background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:52px;padding-top:2px}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-8px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.menu-btn svg{display:block;width:22px;height:22px}
+.menu-btn:active{background:var(--pink-soft)}
+.menu-btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.brand{grid-column:2;justify-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:0 6px;border:0;background:none;color:inherit;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.brand-in{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.brand:active .wordmark{opacity:.55}
+.brand:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.wordmark{font-family:var(--font-display);font-size:24px;font-weight:500;letter-spacing:.03em;line-height:1}
+.brand-ko{font-size:11px;letter-spacing:.22em;color:var(--ink-soft)}
+.head-pad{width:1px;height:1px}
+.search-row{padding-top:0;padding-bottom:10px}
+.search{position:relative;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 4px 0 12px;border:1px solid #D8CDC5;border-radius:10px;background:var(--bg);transition:border-color .18s,box-shadow .18s}
+.search:focus-within{border-color:var(--rose);box-shadow:0 0 0 3px rgba(217,161,174,.2)}
+.search-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;color:var(--ink-soft);pointer-events:none}
+.search-ico svg{display:block;width:18px;height:18px}
+.search-input{flex:1 1 auto;min-width:0;min-height:44px;padding:0 2px;border:0;outline:0;background:none;font-family:var(--font-read);font-size:16px;line-height:1.4;color:var(--ink);-webkit-appearance:none;appearance:none;border-radius:0}
+.search-input::placeholder{color:#8C817B;opacity:1}
+.search-input::-webkit-search-cancel-button{display:none}
+.search-count{flex:0 0 auto;padding:3px 9px;border-radius:999px;background:var(--pink-soft);color:var(--rose-deep);font-size:12px;letter-spacing:.01em;line-height:1.35;white-space:nowrap}
+.search-clear{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--ink-soft);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.search-clear svg{display:block;width:14px;height:14px}
+.search-clear:active{background:var(--pink-soft);color:var(--ink)}
+.search-clear:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+@media (min-width:760px){
+  .head-row{min-height:56px}
+  .wordmark{font-size:26px}
+  .search-row{padding-bottom:12px}
+}
+
+/* left ☰ menu drawer — ink dark, quiet showroom guest book */
+.drawer-back{position:fixed;inset:0;z-index:140;background:rgba(20,17,15,.55);opacity:0;transition:opacity .24s ease}
+.drawer-back.is-open{opacity:1}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:150;display:flex;flex-direction:column;width:min(86vw,360px);max-width:100%;padding-bottom:calc(24px + env(safe-area-inset-bottom));background:#1f1d1c;color:#FBF8F3;box-shadow:24px 0 60px rgba(15,12,10,.35);transform:translateX(-104%);transition:transform .28s cubic-bezier(.2,.72,.2,1);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.drawer.is-open{transform:none}
+.drawer-top{flex:0 0 auto;display:flex;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 10px 4px}
+.drawer-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:#FBF8F3;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.drawer-x svg{display:block;width:24px;height:24px}
+.drawer-x:active{background:rgba(251,248,243,.14)}
+.drawer-x:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.drawer-nav{display:flex;flex-direction:column;padding:10px 0 8px}
+.d-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0 26px;border:0;background:none;color:#FBF8F3;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:.02em;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.d-item:active{background:rgba(251,248,243,.08)}
+.d-item:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.d-chev{flex:0 0 auto;display:inline-flex;color:rgba(251,248,243,.8);transition:transform .22s ease}
+.d-chev svg{display:block;width:16px;height:16px}
+.d-toggle[aria-expanded="true"] .d-chev{transform:rotate(180deg)}
+.d-sub{display:flex;flex-direction:column;padding:2px 0 8px}
+.cat.d-subitem{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:0 0 auto;width:100%;min-height:46px;margin:0;padding:0 26px 0 46px;border:0;border-radius:0;background:none;color:rgba(251,248,243,.82);font-family:var(--font-read);font-size:15px;font-weight:400;letter-spacing:.01em;line-height:1.3;text-align:left;white-space:normal;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
+.cat.d-subitem em{font-style:normal;font-size:12.5px;color:rgba(251,248,243,.55);letter-spacing:.02em}
+.cat.d-subitem:active{background:rgba(251,248,243,.08);color:#FFFFFF}
+.cat.d-subitem[aria-selected="true"]{color:#F2C6CF;box-shadow:inset 2px 0 0 #D9A1AE}
+.cat.d-subitem[aria-selected="true"] em{color:#E3A9B6}
+.cat.d-subitem:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.d-divider{height:1px;margin:14px 26px 10px;background:rgba(251,248,243,.14)}
+.d-label{margin:0;padding:8px 26px 4px;font-family:var(--font-read);font-size:11px;letter-spacing:.18em;line-height:1.4;color:rgba(251,248,243,.55)}
+.d-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 26px;color:#FBF8F3;font-family:var(--font-display);font-size:19px;letter-spacing:.02em;line-height:1.2;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.d-link em{font-style:normal;font-family:var(--font-read);font-size:12px;letter-spacing:.02em;color:rgba(251,248,243,.55)}
+.d-link:active{background:rgba(251,248,243,.08)}
+.d-link:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.drawer-foot{margin:auto 0 0;padding:26px 26px 4px;font-family:var(--font-display);font-size:13px;letter-spacing:.14em;color:rgba(251,248,243,.4)}
+
+/* hero — full-bleed 3:4 artwork carousel (clean picture slides with a small white-translucent caption badge at top-left; white controls float directly on the artwork) */
+.hero{position:relative;width:100%;aspect-ratio:3 / 4;max-height:560px;overflow:hidden;background:#F2E7E4}
+@supports not (aspect-ratio: 3 / 4){.hero{height:133.333vw;max-height:560px}}
+.hero-track{position:absolute;inset:0;display:flex;transition:transform .55s cubic-bezier(.22,.72,.2,1);will-change:transform;touch-action:pan-y}
+.hero.is-dragging .hero-track{transition:none}
+.slide{position:relative;flex:0 0 100%;width:100%;height:100%;overflow:hidden;background:#F2E7E4}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.slide-img.pos-low{object-position:center 88%}
+/* 1 · calendar — square illustration shown whole; a soft blurred extension of itself fills the 3:4 frame */
+.slide-cal{background:#F3DAD5}
+.slide-cal .slide-img-bg{filter:blur(30px) saturate(1.04);transform:scale(1.2);opacity:.92}
+.slide-cal .slide-img-fit{object-fit:contain}
+/* 3 · hazel letter — a native 3:4 illustration on white, shown whole */
+.slide-hazel{background:#FFFFFF}
+.slide-hazel .slide-img{object-fit:contain}
+/* caption badge — white translucent note card in the slide's top-left corner with apricot lettering; taps pass through to .slide-tap below */
+.slide-badge{position:absolute;top:14px;left:14px;z-index:2;max-width:min(260px,72%);min-height:78px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(180,120,95,.08);pointer-events:none;-webkit-user-select:none;user-select:none}
+.slide-badge-t{display:block;font-family:var(--font-read);font-size:16px;font-weight:600;letter-spacing:-.005em;line-height:1.25;color:#e29b88}
+.slide-note{display:block;margin-top:0;font-size:12.5px;line-height:1.45;letter-spacing:-.005em;color:#e6aa9a}
+.slide-badge.is-rose .slide-note{color:#e6aa9a}
+/* whole-slide tap target — opens the slide's product sheet, category or section */
+.slide-tap{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.slide-tap:active{background:rgba(31,29,28,.06)}
+.slide-tap:focus-visible{outline:3px solid #FBF8F3;outline-offset:-3px}
+/* controls — pure white glyphs and dots floating directly on the artwork with no pill behind them; a faint shadow keeps them legible on the white third slide; the 44px button box stays tappable while the visible arrow is 13px */
+.hero-arrow{position:absolute;z-index:3;top:auto;bottom:4px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:#ffffff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero-arrow::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:999px;border:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.hero-arrow svg{position:relative;display:block;width:13px;height:13px;filter:drop-shadow(0 1px 3px rgba(90,70,65,.35));transition:transform .2s ease,opacity .2s ease}
+.hero-arrow:active svg{transform:scale(.88);opacity:.82}
+.hero-arrow:focus-visible{outline:none}
+.hero-arrow:focus-visible svg{filter:drop-shadow(0 0 2px #d97862) drop-shadow(0 1px 3px rgba(90,70,65,.35))}
+.hero-prev{left:12px}
+.hero-next{right:12px}
+.hero-dots{position:absolute;z-index:3;left:50%;bottom:1px;transform:translateX(-50%);display:flex;align-items:center;gap:0;height:44px;padding:0 8px;border-radius:999px;background:transparent}
+.hero-dots::before{content:"";position:absolute;left:0;right:0;top:50%;height:22px;transform:translateY(-50%);border-radius:999px;border:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;z-index:-1}
+.hero-dot{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero-dot::before{content:"";width:5px;height:5px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(90,70,65,.28);transition:width .25s ease,background-color .25s ease}
+.hero-dot.is-on::before{width:15px;background:#ffffff}
+.hero-dot:focus-visible{outline:none}
+.hero-dot:focus-visible::before{box-shadow:0 0 0 2px #d97862,0 1px 4px rgba(90,70,65,.28)}
+@media (min-width:760px){
+  .hero{max-height:560px}
+  .slide-img.pos-low{object-position:center 50%}
+  .hero-arrow{top:50%;bottom:auto;transform:translateY(-50%)}
+  .hero-prev{left:18px}
+  .hero-next{right:18px}
+  .hero-dots{bottom:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-track{transition:none}
+  .hero-dot::before{transition:none}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:2px;border:1px solid transparent;font-size:13.5px;letter-spacing:.04em;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color .2s,color .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{opacity:.68}
+.btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.btn-ink{background:var(--ink);color:var(--ivory)}
+.btn-line{border-color:#CFC4BC;background:transparent;color:var(--ink)}
+.btn-full{width:100%}
+
+/* quiet spec strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:28px}
+.strip-in{display:flex;flex-wrap:wrap;justify-content:center;padding:11px 0;font-size:11.5px;letter-spacing:.08em;line-height:1.6;color:var(--ink-soft);text-align:center}
+.strip-in span{padding:0 14px;position:relative;white-space:nowrap}
+.strip-in span+span::before{content:"·";position:absolute;left:-2px;color:#C2B2A8}
+@media (max-width:559px){.strip-in span{padding:0 10px}.strip-in span+span::before{content:""}}
+
+/* product category tiles */
+.cats{padding-top:46px}
+.cats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+@media (min-width:700px){.cats-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}}
+.cattile{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cattile-img{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;overflow:hidden;background:var(--mat);border-radius:2px;border:1px solid var(--line)}
+.cattile-img img{flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.cattile-img.is-contain img{object-fit:contain;padding:12%}
+.cattile-img.cattile-wrap{background:repeating-linear-gradient(135deg,rgba(217,161,174,.34) 0 12px,rgba(255,255,255,0) 12px 24px),var(--pink-soft)}
+.cattile-wrap .wrap-in{padding:7px 9px;gap:2px}
+.cattile-wrap .wrap-k{font-family:var(--font-display);font-size:15px;letter-spacing:.05em;color:#7A4E5A}
+@media (hover:hover){.cattile:hover .cattile-img img{transform:scale(1.04)}}
+.cattile:active .cattile-img{opacity:.82}
+.cattile:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.cattile-label{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cattile-ko{font-size:13px;font-weight:500;letter-spacing:-.005em;line-height:1.3;color:var(--ink)}
+.cattile-en{font-family:var(--font-display);font-size:11px;letter-spacing:.07em;line-height:1.3;color:var(--ink-soft)}
+.cattile-n{font-size:11px;letter-spacing:.04em;line-height:1.2;color:var(--ink-soft);opacity:.92}
+
+/* shop */
+.shop{padding-top:52px;scroll-margin-top:180px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+.sec-head h2{font-family:var(--font-display);font-weight:500;font-size:clamp(26px,5vw,34px);line-height:1.1;letter-spacing:.01em;margin:0}
+.sec-en{font-family:var(--font-display);font-weight:500;font-size:.55em;letter-spacing:.08em;color:var(--ink-soft);margin-left:4px}
+.sec-note{margin:0;font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft);text-align:right}
+.cat-desc{margin:0 0 24px;font-size:13.5px;line-height:1.75;color:var(--body);max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 26px}}
+@media (min-width:1120px){.grid{gap:48px 34px}}
+.card{display:flex;flex-direction:column;height:100%;width:100%;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.thumb{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:var(--mat);border-radius:2px}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1),opacity .2s}
+.badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--rose);font-size:11px;font-weight:500;letter-spacing:.02em;line-height:1}
+.badge.sold{background:var(--ink);color:var(--ivory)}
+@media (hover:hover){.card:hover .thumb img{transform:scale(1.025)}}
+.card:active .thumb img{opacity:.86}
+.card:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.card-meta{display:flex;flex:1 1 auto;flex-direction:column;margin-top:11px;padding:0 1px}
+.card-name{font-size:14px;font-weight:500;line-height:1.45;letter-spacing:-.005em;color:var(--ink)}
+.card-sub{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:3px}
+.card-price{font-family:var(--font-display);font-size:15.5px;letter-spacing:.02em;line-height:1.4;margin-top:auto;padding-top:9px;color:var(--ink)}
+.card-price.soon{font-family:var(--font-read);font-size:12px;letter-spacing:.05em;padding-top:11px;color:var(--rose)}
+.card-price.txt{font-family:var(--font-read);font-size:13px;letter-spacing:.02em;padding-top:10px}
+
+/* search empty state */
+.empty{margin:4px 0 0;padding:34px 18px 30px;border:1px dashed #DCCFC7;border-radius:3px;text-align:center;color:var(--body);font-size:14px;line-height:1.75}
+.empty b{display:block;margin-bottom:4px;font-family:var(--font-display);font-weight:500;font-size:21px;letter-spacing:.01em;color:var(--ink)}
+.empty .btn{margin-top:16px;min-height:44px}
+
+/* wrapping paper coming-soon card */
+.thumb-wrap{display:flex;align-items:center;justify-content:center;padding:16px;background:repeating-linear-gradient(135deg,rgba(217,161,174,.30) 0 16px,rgba(255,255,255,0) 16px 32px),var(--pink-soft)}
+.wrap-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:16px 18px;border:1px solid rgba(122,78,90,.28);border-radius:2px;background:rgba(255,255,255,.9);text-align:center}
+.wrap-k{font-family:var(--font-display);font-size:21px;letter-spacing:.05em;line-height:1.1;color:#7A4E5A}
+.wrap-sub{font-size:11.5px;letter-spacing:.04em;line-height:1.4;color:#7A4E5A}
+
+/* House of Six — the six Nunnun */
+.six{margin-top:64px;scroll-margin-top:120px;padding:54px 0 60px;border-top:1px solid #EFE3E2;background:linear-gradient(180deg,#F7EDEF 0%,#FCF7F7 55%,#FFFFFF 100%)}
+.six-lead{margin:0;max-width:34ch;font-family:var(--font-display);font-weight:500;font-size:clamp(23px,4.6vw,30px);line-height:1.25;letter-spacing:.01em;color:var(--ink)}
+.six-desc{margin:14px 0 0;max-width:58ch;font-size:14px;line-height:1.85;color:var(--body)}
+.kinds{margin:24px 0 0;max-width:560px;border-top:1px solid #E9D8DB}
+.kinds div{display:flex;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid #E9D8DB}
+.kinds dt{flex:0 0 46px;font-size:11.5px;letter-spacing:.14em;color:var(--ink-soft)}
+.kinds dd{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.kinds dd em{font-style:normal;font-family:var(--font-display);letter-spacing:.03em}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:24px}
+@media (min-width:700px){.people{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px}}
+@media (min-width:1100px){.people{gap:20px 16px}}
+.person{display:flex;flex-direction:column;height:100%;width:100%;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.person-img{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:2px;background:var(--tint,var(--mat));padding:15%}
+.person-img img{width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.6,.2,1),opacity .2s}
+@media (hover:hover){.person:hover .person-img img{transform:scale(1.03)}}
+.person:active .person-img img{opacity:.85}
+.person:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.person-en{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;margin-top:6px;font-family:var(--font-display);font-weight:500;font-size:13px;line-height:1.2;letter-spacing:.01em;color:var(--ink)}
+.person-en .en{white-space:nowrap}
+.person-en .ko{font-family:var(--font-read);font-weight:500;font-size:11.5px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.person-ko{display:block;margin-top:2px;font-size:11px;line-height:1.35;letter-spacing:.01em;color:var(--ink-soft)}
+@media (max-width:359px){.person-en{font-size:12px;column-gap:3px}.person-en .ko{font-size:11px}}
+@media (min-width:700px){.person-en{font-size:14px;column-gap:4px}.person-en .ko{font-size:12px}.person-ko{font-size:11.5px}}
+@media (min-width:1100px){.person-en{font-size:16px;column-gap:5px}.person-en .ko{font-size:13.5px}}
+.six-cta{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.char-quote{margin:14px 0 0;padding-left:14px;border-left:2px solid var(--pink);font-size:14px;line-height:1.75;color:var(--rose)}
+.char-facts{margin:18px 0 0;border-top:1px solid var(--line)}
+.char-facts div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.char-facts dt{flex:0 0 44px;font-size:12px;letter-spacing:.1em;line-height:1.75;color:var(--ink-soft)}
+.char-facts dd{margin:0;font-size:13.5px;line-height:1.75;color:#3E3835}
+.char-facts dd b{font-weight:500;color:var(--ink)}
+
+/* footer */
+.foot{margin-top:72px;border-top:1px solid var(--line);padding-top:48px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+@media (min-width:820px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.story-title{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1;margin:0 0 18px;letter-spacing:.02em}
+.story p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--body);max-width:40ch}
+.channels h3{margin:0 0 8px;font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--ink-soft)}
+.channels ul{list-style:none;margin:0;padding:0}
+.channels li{border-bottom:1px solid var(--line)}
+.channels a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:48px;padding:14px 2px;text-decoration:none;font-size:14px;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
+.channels a:active{opacity:.65}
+.channels a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.channels a span{font-weight:500}
+.channels a em{font-style:normal;font-size:12px;color:var(--ink-soft);letter-spacing:.02em;text-align:right}
+@media (hover:hover){.channels a:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pink)}}
+.foot-base{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft)}
+
+/* detail sheet */
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(43,36,33,.5);overscroll-behavior:contain}
+.sheet{position:relative;display:flex;flex-direction:column;width:100%;max-width:640px;max-height:86vh;max-height:86dvh;background:var(--bg);border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -12px 40px rgba(46,42,40,.2)}
+.sheet-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px 20px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.sheet-brand{font-family:var(--font-display);font-size:15px;letter-spacing:.04em;color:var(--ink-soft)}
+.sheet-close{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 15px;border:1px solid #CFC4BC;border-radius:999px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sheet-close:active{background:var(--pink-soft)}
+.sheet-close:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.sheet-close svg{display:block;width:14px;height:14px}
+.sheet-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:18px 20px 26px}
+.sheet-zoom{transform-origin:0 0}
+.sheet-zoom.is-sz-anim{transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+.sheet-scroll.is-szoomed{touch-action:none}
+.sheet-scroll.is-szoomed .sheet-zoom{will-change:transform}
+.sheet-foot{flex:0 0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.sheet-close-b{width:100%;min-height:48px;border:1px solid #CFC4BC;border-radius:2px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.04em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sheet-close-b:active{background:var(--pink-soft)}
+.sheet-close-b:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media (min-width:720px){
+  .overlay{align-items:center;padding:28px}
+  .sheet{max-height:88vh;max-height:88dvh;border-radius:8px;box-shadow:0 24px 70px rgba(46,42,40,.24)}
+  .sheet-top{padding:8px 16px 8px 32px}
+  .sheet-scroll{padding:22px 36px 28px}
+  .sheet-foot{padding:10px 32px calc(10px)}
+}
+.panel:focus{outline:none}
+.g-main{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:#F6F2EF;display:flex;align-items:center;justify-content:center}
+.g-main.is-portrait{aspect-ratio:3/4}
+.g-main.is-square{aspect-ratio:1/1}
+.g-main img{width:100%;height:100%;object-fit:contain}
+.g-main:has(> .main-img){cursor:zoom-in}
+.g-main.wrap-main{background:repeating-linear-gradient(135deg,rgba(217,161,174,.30) 0 18px,rgba(255,255,255,0) 18px 36px),var(--pink-soft)}
+.wrap-main .wrap-in{padding:24px 28px}
+.wrap-main .wrap-k{font-size:28px}
+.wrap-main .wrap-sub{font-size:13px}
+.zoom-hint{margin:8px 0 0;font-size:11.5px;letter-spacing:.03em;color:var(--ink-soft);text-align:center}
+.g-thumbs{display:flex;gap:8px;margin-top:10px;padding-bottom:2px;overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.g-thumb{flex:0 0 auto;width:60px;height:60px;padding:0;border:1px solid #E3D9D1;border-radius:2px;background:var(--mat);overflow:hidden;cursor:pointer;transition:border-color .2s,opacity .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.g-thumb img{width:100%;height:100%;object-fit:cover}
+.g-thumb[aria-pressed="true"]{border-color:var(--ink)}
+.g-thumb:active{opacity:.7}
+.g-thumb:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.p-info{padding-top:22px}
+.p-title{font-family:var(--font-display);font-weight:500;font-size:24px;line-height:1.22;letter-spacing:.01em;margin:0}
+.p-title .p-title-ko{font-family:var(--font-read);font-weight:500;font-size:.68em;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.p-ko{margin:6px 0 0;font-size:13px;letter-spacing:.05em;color:var(--ink-soft)}
+.p-price{font-family:var(--font-display);font-size:20px;letter-spacing:.02em;line-height:1.4;margin:14px 0 0}
+.p-price.soon{font-family:var(--font-read);font-size:13px;letter-spacing:.05em;color:var(--rose)}
+.p-price.txt{font-family:var(--font-read);font-size:17px;letter-spacing:.02em;margin-top:15px}
+.p-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--ivory);font-family:var(--font-read);font-size:11px;letter-spacing:.03em;vertical-align:3px}
+.p-desc{margin:14px 0 0;font-size:14.5px;line-height:1.85;color:var(--body)}
+.p-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.p-list li{position:relative;padding:11px 0 11px 15px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.65;color:#3E3835}
+.p-list li::before{content:"";position:absolute;left:1px;top:19px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
+.p-actions{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.p-note{margin:0;font-size:11.5px;line-height:1.65;color:var(--ink-soft);text-align:center;letter-spacing:.02em}
+.prompt-link{align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D5C4C0;-webkit-tap-highlight-color:transparent}
+.prompt-link:active{opacity:.6}
+.prompt-link:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* lightbox — tap image for full view, pinch to zoom */
+.lightbox{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:rgba(22,18,16,.95);touch-action:pan-x pan-y pinch-zoom}
+.lb-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px 18px;color:#F3EDE7}
+.lb-cap{font-size:11.5px;letter-spacing:.03em;line-height:1.4;opacity:.85}
+.lb-close{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 15px;border:1px solid rgba(251,248,243,.5);border-radius:999px;background:rgba(251,248,243,.14);color:#FBF8F3;font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lb-close:active{background:rgba(251,248,243,.28)}
+.lb-close svg{display:block;width:14px;height:14px}
+.lb-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;overscroll-behavior:contain;touch-action:none;-webkit-user-select:none;user-select:none;display:flex;align-items:center;justify-content:center;padding:8px 8px calc(18px + env(safe-area-inset-bottom))}
+.lb-stage img{display:block;flex:0 0 auto;max-width:100%;max-height:100%;width:auto;height:auto;margin:auto;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;transform-origin:center center;will-change:transform}
+.lb-stage img.is-anim{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.lb-tools{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:6px}
+.lb-tool{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(251,248,243,.5);border-radius:999px;background:rgba(251,248,243,.14);color:#FBF8F3;font-size:17px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lb-tool:active{background:rgba(251,248,243,.32)}
+.lb-tool:disabled{opacity:.35;cursor:default}
+.lb-tool.lb-tool-reset{font-family:var(--font-display);font-size:13px;font-weight:500;letter-spacing:.03em}
+.lb-tool:focus-visible{outline:2px solid #FBF8F3;outline-offset:2px}
+
+/* JS pinch zoom for the main page (WebView native pinch is off) */
+main{touch-action:pan-y;transform-origin:0 0}
+main.is-zoom-anim{transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
+.zoom-reset{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rose);border-radius:999px;background:rgba(255,255,255,.96);color:var(--rose-deep);font-size:12.5px;font-weight:600;letter-spacing:.02em;line-height:1;box-shadow:0 6px 20px rgba(46,42,40,.16);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.zoom-reset:active{background:var(--pink-soft)}
+.zoom-reset b{font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:.02em}
+.zoom-reset:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.sheet .sheet-zoom-reset{position:absolute;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5}
+.to-top{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.96);color:var(--ink);font-size:18px;line-height:1;box-shadow:0 4px 16px rgba(46,42,40,.14);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top:active{background:var(--pink-soft)}
+.to-top:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <div class="container notice-in">
+    <span>leenunnun · Official Brand Showroom</span>
+    <span class="notice-r">2027 Calendar &amp; Digital Editions</span>
+  </div>
+</div>
+
+<header class="site-head" id="siteHead">
+  <div class="container head-row">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <button class="brand" id="homeBtn" type="button" aria-label="leenunnun 이눈눈 · 홈으로 (전체 상품 보기)">
+      <span class="brand-in"><span class="wordmark">leenunnun</span><span class="brand-ko">이눈눈</span></span>
+    </button>
+    <span class="head-pad" aria-hidden="true"></span>
+  </div>
+  <div class="container search-row">
+    <form class="search" id="searchForm" role="search">
+      <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+      <input class="search-input" id="searchInput" type="text" name="q" placeholder="Search" aria-label="상품 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search">
+      <span class="search-count" id="searchCount" aria-live="polite" hidden></span>
+      <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button>
+    </form>
+  </div>
+</header>
+
+<div class="drawer-back" id="drawerBack" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="브랜드 메뉴">
+  <div class="drawer-top">
+    <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav" aria-label="브랜드 메뉴">
+    <button class="d-item" id="drawerHome" type="button">Home</button>
+    <div class="d-group">
+      <button class="d-item d-toggle" id="storeToggle" type="button" aria-expanded="false" aria-controls="storeSub">Store<span class="d-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5l5 5 5-5"/></svg></span></button>
+      <div class="d-sub" id="storeSub" hidden>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="true" aria-controls="catalog" data-cat="all">All Products <em>전체</em></button>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="goods">Goods <em>굿즈</em></button>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="digital">Digital <em>디지털</em></button>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="prints">Art Prints <em>아트 프린트</em></button>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="stickers">Stickers <em>스티커</em></button>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="wrapping">Wrapping Paper <em>포장지</em></button>
+        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="six">Six Nunnun <em>눈눈 식구들</em></button>
+      </div>
+    </div>
+    <button class="d-item" id="drawerStory" type="button">Our Story</button>
+    <div class="d-divider" role="presentation"></div>
+    <p class="d-label">Shop Links</p>
+    <a class="d-link" href="https://leenunnun.gumroad.com">Gumroad <em>검로드</em></a>
+    <a class="d-link" href="https://marpple.shop/kr/leenunnun">MarppleShop <em>마플샵</em></a>
+    <a class="d-link" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ <em>OGQ 마켓</em></a>
+    <a class="d-link" href="https://www.threads.com/@leenunnun">Threads <em>@leenunnun</em></a>
+  </nav>
+  <p class="drawer-foot">leenunnun 이눈눈</p>
+</aside>
+
+<main>
+  <h1 class="sr-only">이눈눈 (leenunnun) 공식 브랜드 홈</h1>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="이눈눈 소식과 컬렉션">
+    <!--
+      Hero slides — to add news, copy one <article class="slide"> … </article> block inside #heroTrack.
+      The frame is 3:4 (max 560px tall on wide screens) and every slide is clean artwork with one small
+      white translucent caption badge with apricot lettering (.slide-badge: title .slide-badge-t + one line .slide-note) at top-left:
+      put the picture in the slide and a full-cover <button class="slide-tap"> with the action —
+      data-open="panel-…" opens a product sheet · data-slide-section="our-story" jumps to a section ·
+      data-slide-cat="goods|digital|prints|stickers|wrapping|six" filters the catalog.
+      A slide tap runs on touchend as well as on click, so finger drift never swallows it.
+      Dots, arrows, swipe and the 4.5s auto-rotation pick up the new slide automatically.
+    -->
+    <div class="hero-track" id="heroTrack">
+      <article class="slide slide-cal" role="group" aria-roledescription="slide" aria-label="1 / 3 · 2027 Calendar">
+        <img class="slide-img slide-img-bg" src="assets/p_calendar_illustrated.jpg" alt="" aria-hidden="true" draggable="false">
+        <img class="slide-img slide-img-fit" src="assets/p_calendar_illustrated.jpg" width="900" height="900" alt="겨울 노을 아래 여섯 마리 눈눈이 랜턴을 들고 나란히 서 있다" draggable="false">
+        <div class="slide-badge is-rose"><span class="slide-badge-t">2027 Calendar</span><span class="slide-note">여섯 눈눈이와 함께하는 한 해 · Gumroad</span></div>
+        <button class="slide-tap" type="button" data-open="panel-illustrated" aria-label="2027 달력 보기 · 눈눈과 함께하는 한 해"></button>
+      </article>
+      <article class="slide slide-wp" role="group" aria-roledescription="slide" aria-label="2 / 3 · Wallpaper &amp; Icon Pack">
+        <picture>
+          <source media="(min-width:760px)" srcset="assets/d_wallpaper_cover.jpg">
+          <img class="slide-img pos-low" src="assets/d_wallpaper_home.jpg" width="560" height="1213" alt="초록 벽과 핑크 커튼 방에서 분홍 꽃 머리핀을 한 미셸이 소파에 앉아 휴대폰을 보고 있다" draggable="false">
+        </picture>
+        <div class="slide-badge is-rose"><span class="slide-badge-t">Wallpaper &amp; Icon Pack</span><span class="slide-note">눈눈이들의 방을 내 폰에 · $4.90</span></div>
+        <button class="slide-tap" type="button" data-open="panel-wallpaper" aria-label="눈눈이 집안 6인방 배경화면 팩 보기"></button>
+      </article>
+      <article class="slide slide-hazel" role="group" aria-roledescription="slide" aria-label="3 / 3 · 눈눈이 플라워">
+        <img class="slide-img" src="assets/hero_hazel_letter.jpg" width="720" height="952" alt="분홍 꽃 머리핀을 하고 하트가 그려진 핑크빛 편지를 두 손으로 든 눈눈이 플라워" draggable="false">
+        <div class="slide-badge is-rose"><span class="slide-badge-t">눈눈이 플라워</span><span class="slide-note">꽃처럼 피어난 새로운 눈눈이 시리즈</span></div>
+        <button class="slide-tap" type="button" data-open="panel-original" aria-label="눈눈이 플라워 보기 · 2027 미니멀 달력"></button>
+      </article>
+    </div>
+    <button class="hero-arrow hero-prev" id="heroPrev" type="button" aria-label="이전 소식">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+    </button>
+    <button class="hero-arrow hero-next" id="heroNext" type="button" aria-label="다음 소식">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+    </button>
+    <div class="hero-dots" id="heroDots" role="group" aria-label="소식 슬라이드 선택"></div>
+  </section>
+
+  <div class="container">
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-in">
+        <span>A4 · 300 dpi</span>
+        <span>Korean &amp; English PDF</span>
+        <span>Instant download on Gumroad</span>
+      </div>
+    </div>
+
+    <section class="cats" aria-labelledby="cats-title">
+      <div class="sec-head">
+        <h2 id="cats-title">Product Category</h2>
+        <p class="sec-note">카테고리별로 골라 보세요</p>
+      </div>
+      <div class="cats-grid">
+          <button class="cattile" type="button" data-goto="goods">
+            <span class="cattile-img"><img src="assets/m_24789002.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">굿즈</span><span class="cattile-en">Goods</span></span>
+            <span class="cattile-n">15</span>
+          </button>
+          <button class="cattile" type="button" data-goto="digital">
+            <span class="cattile-img"><img src="assets/p_calendar_illustrated.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">디지털</span><span class="cattile-en">Digital</span></span>
+            <span class="cattile-n">4</span>
+          </button>
+          <button class="cattile" type="button" data-goto="prints">
+            <span class="cattile-img"><img src="assets/poster_1.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">아트 프린트</span><span class="cattile-en">Prints</span></span>
+            <span class="cattile-n">6</span>
+          </button>
+          <button class="cattile" type="button" data-goto="stickers">
+            <span class="cattile-img"><img src="assets/ogq_work.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">스티커</span><span class="cattile-en">Stickers</span></span>
+            <span class="cattile-n">9</span>
+          </button>
+          <button class="cattile" type="button" data-goto="wrapping">
+            <span class="cattile-img cattile-wrap" aria-hidden="true"><span class="wrap-in"><span class="wrap-k">Soon</span></span></span>
+            <span class="cattile-label"><span class="cattile-ko">포장지</span><span class="cattile-en">Wrapping</span></span>
+            <span class="cattile-n">Soon</span>
+          </button>
+          <button class="cattile" type="button" data-goto="six">
+            <span class="cattile-img is-contain" style="background:#F6E8E6"><img src="assets/char_michelle.png" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">눈눈 식구들</span><span class="cattile-en">Six</span></span>
+            <span class="cattile-n">6</span>
+          </button>
+      </div>
+    </section>
+
+    <section class="shop" id="catalog" role="tabpanel" aria-labelledby="catalogTitle">
+      <div class="sec-head">
+        <h2 id="catalogTitle">전체 <span class="sec-en">All</span></h2>
+        <p class="sec-note" id="catalogCount">41개</p>
+      </div>
+      <p class="cat-desc" id="catalogDesc">이눈눈의 모든 상품과 식구들을 한눈에 모았습니다.</p>
+
+      <div class="grid" id="grid">
+        <button class="card" type="button" data-open="panel-original" data-cat="digital">
+          <span class="thumb"><img src="assets/p_calendar_original.jpg" alt="2027 leenunnun Original Bunny Calendar 표지와 세 마리 토끼" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">2027 leenunnun Original Bunny Calendar</span>
+            <span class="card-sub">눈눈이 플라워 · 2027 미니멀 달력</span>
+            <span class="card-price">$7.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-illustrated" data-cat="digital">
+          <span class="thumb"><img src="assets/p_calendar_illustrated.jpg" alt="2027 Nunnuni Illustrated Calendar 표지 — 노을빛 아래 눈눈이 여섯 마리" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">2027 Nunnuni Illustrated Calendar</span>
+            <span class="card-sub">눈눈이 일러스트 달력</span>
+            <span class="card-price">$7.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-wallpaper" data-cat="digital">
+          <span class="thumb"><img src="assets/p_wallpaper_pack.jpg" alt="눈눈이 집안 6인방 폰 배경화면 12종과 파스텔 앱 아이콘 20종 미리보기" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Nunnuni House — Wallpaper &amp; Icon Pack</span>
+            <span class="card-sub">폰 배경화면 12종 + 앱 아이콘 20종</span>
+            <span class="card-price">$4.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-mobile" data-cat="digital">
+          <span class="thumb"><img src="assets/p_mobile_calendar.jpg" alt="2027 모바일 바탕화면 달력 12종 미리보기 — 열두 달 파스텔 격자" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">2027 Mobile Calendar</span>
+            <span class="card-sub">모바일 바탕화면 달력 12종</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788882" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788882.jpg" alt="마스킹 테이프 (12mm) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">마스킹 테이프 (12mm)</span>
+            <span class="card-sub">마플샵 · 문구</span>
+            <span class="card-price">₩2,600</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788971" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788971.jpg" alt="화이트 틴케이스 (중형) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">화이트 틴케이스 (중형)</span>
+            <span class="card-sub">마플샵 · 소품</span>
+            <span class="card-price">₩6,900</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788970" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788970.jpg" alt="내열 손잡이 소주잔 (45ml) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">내열 손잡이 소주잔 (45ml)</span>
+            <span class="card-sub">마플샵 · 리빙</span>
+            <span class="card-price">₩7,000</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788962" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788962.jpg" alt="카드 스티커 S칩 (1+1) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">카드 스티커 S칩 (1+1)</span>
+            <span class="card-sub">마플샵 · 문구</span>
+            <span class="card-price">₩7,900</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788985" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788985.jpg" alt="디오라마 아크릴 스탠드 (정사각) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">디오라마 아크릴 스탠드 (정사각)</span>
+            <span class="card-sub">마플샵 · 아크릴</span>
+            <span class="card-price">₩8,800</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24857480" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24857480.jpg" alt="자유형 아크릴 키링 (투명) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">자유형 아크릴 키링 (투명)</span>
+            <span class="card-sub">마플샵 · 아크릴</span>
+            <span class="card-price">₩9,000</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788997" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788997.jpg" alt="에그 아크릴 인센스 홀더 — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">에그 아크릴 인센스 홀더</span>
+            <span class="card-sub">마플샵 · 아크릴</span>
+            <span class="card-price">₩9,900</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788979" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788979.jpg" alt="데일리 숄더 에코백 — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">데일리 숄더 에코백</span>
+            <span class="card-sub">마플샵 · 패션</span>
+            <span class="card-price">₩14,900</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788976" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788976.jpg" alt="갤럭시 젤리케이스 (투명) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">갤럭시 젤리케이스 (투명)</span>
+            <span class="card-sub">마플샵 · 폰 액세서리</span>
+            <span class="card-price">₩16,300</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788957" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788957.jpg" alt="프린트스타 17수 라운드 티셔츠 (남녀공용) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">프린트스타 17수 라운드 티셔츠 (남녀공용)</span>
+            <span class="card-sub">마플샵 · 의류</span>
+            <span class="card-price">₩16,900</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24818055" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24818055.jpg" alt="본차이나 클래식 카페 머그 — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">본차이나 클래식 카페 머그</span>
+            <span class="card-sub">마플샵 · 옐로 체크</span>
+            <span class="card-price">₩17,000</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24832013" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24832013.jpg" alt="여름시즌 한정 스티커 — 이눈눈 공식 굿즈" loading="lazy" decoding="async"><span class="badge sold">품절</span></span>
+          <span class="card-meta">
+            <span class="card-name">여름시즌 한정 스티커</span>
+            <span class="card-sub">마플샵 · 스티커</span>
+            <span class="card-price">₩17,500</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24821128" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24821128.jpg" alt="본차이나 클래식 카페 머그 — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">본차이나 클래식 카페 머그</span>
+            <span class="card-sub">마플샵 · 하우스 일러스트</span>
+            <span class="card-price">₩18,900</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24788992" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24788992.jpg" alt="아치형 아크릴 무드등 (받침대 포함) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">아치형 아크릴 무드등 (받침대 포함)</span>
+            <span class="card-sub">마플샵 · 아크릴</span>
+            <span class="card-price">₩19,000</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-g-24789002" data-cat="goods">
+          <span class="thumb"><img src="assets/m_24789002.jpg" alt="크로마룩스 사각 시계 (S) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">크로마룩스 사각 시계 (S)</span>
+            <span class="card-sub">마플샵 · 리빙</span>
+            <span class="card-price">₩24,300</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="1">
+          <span class="thumb"><img src="assets/poster_1.jpg" alt="미셸의 거실 포스터 — 창가 소파에서 휴대폰을 보는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">미셸의 거실 · Art Print</span>
+            <span class="card-sub">Michelle&#x27;s Living Room</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="2">
+          <span class="thumb"><img src="assets/poster_2.jpg" alt="메리의 주방 포스터 — 발판에 올라서서 주전자에 차를 붓는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">메리의 주방 · Art Print</span>
+            <span class="card-sub">Mary&#x27;s Kitchen</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="3">
+          <span class="thumb"><img src="assets/poster_3.jpg" alt="수잔의 드레싱룸 포스터 — 분홍 드레스를 고르는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">수잔의 드레싱룸 · Art Print</span>
+            <span class="card-sub">Susan&#x27;s Dressing Room</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="4">
+          <span class="thumb"><img src="assets/poster_4.jpg" alt="헤이즐의 침실 포스터 — 러그 위에서 책을 읽는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">헤이즐의 침실 · Art Print</span>
+            <span class="card-sub">Hazel&#x27;s Bedroom</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="5">
+          <span class="thumb"><img src="assets/poster_5.jpg" alt="조쉬의 정원 포스터 — 꽃밭에 물을 주는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">조쉬의 정원 · Art Print</span>
+            <span class="card-sub">Josh&#x27;s Garden</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="6">
+          <span class="thumb"><img src="assets/poster_6.jpg" alt="마커스의 베란다 포스터 — 커튼 옆 의자에 앉은 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">마커스의 베란다 · Art Print</span>
+            <span class="card-sub">Marcus&#x27;s Veranda</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-work" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_work.jpg" alt="이눈눈 출근·열공 갓생 일기 24종" loading="lazy" decoding="async"><span class="badge">OGQ 심사 중</span></span>
+          <span class="card-meta">
+            <span class="card-name">이눈눈 출근·열공 갓생 일기 24종</span>
+            <span class="card-sub">직장인·학생 일상 포스팅 스티커</span>
+            <span class="card-price soon">OGQ 심사 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-ftc" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_ftc.jpg" alt="눈눈이 공정위 문구 스티커 24종" loading="lazy" decoding="async"><span class="badge">OGQ 심사 중</span></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 공정위 문구 스티커 24종</span>
+            <span class="card-sub">협찬·광고·내돈내산 표시</span>
+            <span class="card-price soon">OGQ 심사 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-home" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_home.jpg" alt="눈눈이 살림 일기 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 살림 일기 24종</span>
+            <span class="card-sub">청소·빨래·장보기 집안일 포스팅 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-blogdeco" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_blogdeco.jpg" alt="블로그 꾸미기 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">블로그 꾸미기 24종</span>
+            <span class="card-sub">인사말·소제목·마무리·데코 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-travel" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_travel.jpg" alt="눈눈이 여행 기록 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 여행 기록 24종</span>
+            <span class="card-sub">여행 준비·숙소·기념품 포스팅 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-cafe" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_cafe.jpg" alt="눈눈이 카페 &amp; 디저트 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 카페 &amp; 디저트 24종</span>
+            <span class="card-sub">카페투어·홈카페·디저트 맛집 포스팅 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-line" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_line.jpg" alt="눈눈이 손그림 라인모음 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 손그림 라인모음 24종</span>
+            <span class="card-sub">블로그 구분선·감성 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-reaction" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_reaction.jpg" alt="눈눈이 하루 리액션 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 하루 리액션 24종</span>
+            <span class="card-sub">내 마음 대신 전하는 손글씨</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-review" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_review.jpg" alt="눈눈이 리뷰 필수 스티커 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 리뷰 필수 스티커 24종</span>
+            <span class="card-sub">넘버링·협찬 고지·맛집 리뷰</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-wrapping" data-cat="wrapping">
+          <span class="thumb thumb-wrap">
+            <span class="wrap-in" aria-hidden="true"><span class="wrap-k">Coming Soon</span><span class="wrap-sub">이눈눈 포장지 컬렉션</span></span>
+          </span>
+          <span class="card-meta">
+            <span class="card-name">이눈눈 포장지 컬렉션</span>
+            <span class="card-sub">Wrapping Paper · Coming Soon</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-char-michelle" data-cat="six">
+          <span class="thumb"><img src="assets/char_michelle.png" alt="분홍 꽃 머리핀과 크림 원피스를 한 미셸" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Michelle · 미셸</span>
+            <span class="card-sub">한미숙 · 분홍 꽃 머리핀</span>
+            <span class="card-price txt">캐릭터 소개</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-char-mary" data-cat="six">
+          <span class="thumb"><img src="assets/char_mary.png" alt="금테 둥근안경과 당근 카라 원피스를 한 메리" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Mary · 메리</span>
+            <span class="card-sub">최명자 · 금테 둥근안경</span>
+            <span class="card-price txt">캐릭터 소개</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-char-susan" data-cat="six">
+          <span class="thumb"><img src="assets/char_susan.png" alt="파란 리본과 파란 니트, 베이지 치마를 입은 수잔" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Susan · 수잔</span>
+            <span class="card-sub">강순자 · 파란 리본</span>
+            <span class="card-price txt">캐릭터 소개</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-char-hazel" data-cat="six">
+          <span class="thumb"><img src="assets/char_hazel.png" alt="뿔테안경과 분홍 원피스를 하고 책을 든 헤이즐" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Hazel · 헤이즐</span>
+            <span class="card-sub">윤혜자 · 뿔테안경과 책</span>
+            <span class="card-price txt">캐릭터 소개</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-char-josh" data-cat="six">
+          <span class="thumb"><img src="assets/char_josh.png" alt="노란 반팔티와 청반바지를 입은 조쉬" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Josh · 조쉬</span>
+            <span class="card-sub">박종수 · 노란 반팔티</span>
+            <span class="card-price txt">캐릭터 소개</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-char-marcus" data-cat="six">
+          <span class="thumb"><img src="assets/char_marcus.png" alt="회색 니트 비니를 눌러쓴 마커스" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Marcus · 마커스</span>
+            <span class="card-sub">최만수 · 회색 니트 비니</span>
+            <span class="card-price txt">캐릭터 소개</span>
+          </span>
+        </button>
+      </div>
+      <div class="empty" id="emptyState" hidden>
+        <b>검색 결과가 없습니다</b>
+        <span>‘<span id="emptyQuery"></span>’에 맞는 상품을 찾지 못했어요.<br>다른 상품명이나 카테고리로 검색해 보세요.</span>
+        <div><button class="btn btn-line" id="emptyClear" type="button">전체 상품 보기</button></div>
+      </div>
+      <p class="sr-only" id="filterStatus" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="six" id="our-story" aria-labelledby="six-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="six-title">The House of Six</h2>
+        <p class="sec-note">눈눈 6인방 소개</p>
+      </div>
+      <p class="six-lead">여섯 마리 눈눈이 사는 집.</p>
+      <p class="six-desc">이눈눈의 식구는 하얗고 동그란 토끼 여섯 마리, 눈눈입니다. 입은 없지만 할 말은 많고, 순둥한 얼굴과 달리 구수한 한국 본명을 숨긴 채 영어 이름으로 불려 주기를 고집합니다. 다만 놀라거나 길을 잃으면 본명이 먼저 튀어나오고 맙니다. 여섯은 저마다 가장 편한 얼굴로 하루를 보냅니다.</p>
+      <dl class="kinds">
+        <div><dt>브랜드</dt><dd>이눈눈 <em>leenunnun</em></dd></div>
+        <div><dt>종족</dt><dd>눈눈 — 입 없는 흰 토끼</dd></div>
+        <div><dt>식구</dt><dd>미셸 · 메리 · 수잔 · 헤이즐 · 조쉬 · 마커스</dd></div>
+      </dl>
+
+      <div class="people">
+        <button class="person" type="button" data-open="panel-char-michelle" style="--tint:#F6E8E6" aria-label="미셸 캐릭터 소개 보기">
+          <span class="person-img"><img src="assets/char_michelle.png" width="480" height="640" alt="분홍 꽃 머리핀과 크림 원피스를 한 미셸" loading="lazy"></span>
+          <span class="person-en"><span class="en">Michelle</span><span class="ko">· 미셸</span></span>
+          <span class="person-ko">한미숙</span>
+        </button>
+        <button class="person" type="button" data-open="panel-char-mary" style="--tint:#F3EEE0" aria-label="메리 캐릭터 소개 보기">
+          <span class="person-img"><img src="assets/char_mary.png" width="480" height="640" alt="금테 둥근안경과 당근 카라 원피스를 한 메리" loading="lazy"></span>
+          <span class="person-en"><span class="en">Mary</span><span class="ko">· 메리</span></span>
+          <span class="person-ko">최명자</span>
+        </button>
+        <button class="person" type="button" data-open="panel-char-susan" style="--tint:#E6EEF6" aria-label="수잔 캐릭터 소개 보기">
+          <span class="person-img"><img src="assets/char_susan.png" width="480" height="640" alt="파란 리본과 파란 니트, 베이지 치마를 입은 수잔" loading="lazy"></span>
+          <span class="person-en"><span class="en">Susan</span><span class="ko">· 수잔</span></span>
+          <span class="person-ko">강순자</span>
+        </button>
+        <button class="person" type="button" data-open="panel-char-hazel" style="--tint:#F3E5EB" aria-label="헤이즐 캐릭터 소개 보기">
+          <span class="person-img"><img src="assets/char_hazel.png" width="480" height="640" alt="뿔테안경과 분홍 원피스를 하고 책을 든 헤이즐" loading="lazy"></span>
+          <span class="person-en"><span class="en">Hazel</span><span class="ko">· 헤이즐</span></span>
+          <span class="person-ko">윤혜자</span>
+        </button>
+        <button class="person" type="button" data-open="panel-char-josh" style="--tint:#F5EFD9" aria-label="조쉬 캐릭터 소개 보기">
+          <span class="person-img"><img src="assets/char_josh.png" width="480" height="640" alt="노란 반팔티와 청반바지를 입은 조쉬" loading="lazy"></span>
+          <span class="person-en"><span class="en">Josh</span><span class="ko">· 조쉬</span></span>
+          <span class="person-ko">박종수</span>
+        </button>
+        <button class="person" type="button" data-open="panel-char-marcus" style="--tint:#E9E7E3" aria-label="마커스 캐릭터 소개 보기">
+          <span class="person-img"><img src="assets/char_marcus.png" width="480" height="640" alt="회색 니트 비니를 눌러쓴 마커스" loading="lazy"></span>
+          <span class="person-en"><span class="en">Marcus</span><span class="ko">· 마커스</span></span>
+          <span class="person-ko">최만수</span>
+        </button>
+      </div>
+
+      <div class="six-cta">
+        <button class="btn btn-line" type="button" data-open="panel-house">여섯의 방 아트 포스터 보기</button>
+        <a class="btn btn-line" href="prompt:이눈눈 브랜드 홈에서 본 집안 6인방 아트 포스터 6종을 상품으로 출시해줘">아트 프린트로 출시 요청</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+    <div class="container foot-grid">
+      <div class="story">
+        <h2 class="story-title">leenunnun</h2>
+        <p>느리고 귀여운 여섯 마리 토끼, 눈눈 6인방이 사는 작은 방들의 이야기.</p>
+        <p>천천히 곁에 두고 쓰는 달력과 배경화면, 그리고 종이 위의 그림을 만듭니다.</p>
+      </div>
+      <div class="channels">
+        <h3>Official Channels</h3>
+        <ul>
+          <li><a href="https://leenunnun.gumroad.com"><span>Gumroad</span><em>Digital calendars &amp; packs</em></a></li>
+          <li><a href="https://marpple.shop/kr/leenunnun"><span>Marpple Shop</span><em>Official goods · KR</em></a></li>
+          <li><a href="https://marpple.shop/en/leenunnun"><span>Marpple Shop</span><em>Official goods · EN</em></a></li>
+          <li><a href="https://ogqmarket.naver.com/creators/leenunnun"><span>OGQ Market</span><em>Stickers · leenunnun</em></a></li>
+          <li><a href="https://www.threads.com/@leenunnun"><span>Threads</span><em>@leenunnun</em></a></li>
+          <li><a href="https://sites.google.com/view/nunnuni-illustration-portfolio"><span>Portfolio</span><em>Illustration archive</em></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container foot-base">
+      <p>© 2026 leenunnun (이눈눈). All illustrations are original works by leenunnun.</p>
+    </div>
+  </footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="상품 상세">
+    <div class="sheet-top">
+      <span class="sheet-brand">leenunnun</span>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기" data-close-sheet>닫기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button>
+    </div>
+    <div class="sheet-scroll" id="sheetScroll">
+      <div class="sheet-zoom" id="sheetZoom">
+
+      <section class="panel" id="panel-original" hidden>
+        <figure class="g-main"><img class="main-img" src="assets/hero_calendar.jpg" width="1400" height="788" alt="2027 leenunnun Original Bunny Calendar 표지"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="표지 보기" data-src="assets/hero_calendar.jpg" data-alt="2027 leenunnun Original Bunny Calendar 표지"><img src="assets/hero_calendar.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="페이지 구성 보기" data-src="assets/d_calendar_original_1.jpg" data-alt="2027 눈눈이 플라워 달력 페이지 구성"><img src="assets/d_calendar_original_1.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="정사각 표지 이미지 보기" data-src="assets/p_calendar_original.jpg" data-alt="2027 leenunnun Original Bunny Calendar 정사각 표지"><img src="assets/p_calendar_original.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">2027 leenunnun Original Bunny Calendar</h2>
+          <p class="p-ko">눈눈이 플라워 · 2027 미니멀 달력</p>
+          <p class="p-price">$7.90</p>
+          <p class="p-desc">여섯 눈눈이 플라워 친구들이 담긴 미니멀한 흰 바탕 2027 달력. 분홍 편지를 든 토끼를 비롯한 몽글몽글한 그림을 매달 담았습니다. 인쇄해서 벽에 걸거나 굿노트에 넣어 바로 쓸 수 있습니다.</p>
+          <ul class="p-list">
+            <li>13개월 구성 — 표지 + 2027년 1–12월</li>
+            <li>눈눈이 플라워 6인방 일러스트</li>
+            <li>A4 가로 · 300 dpi 인쇄용</li>
+            <li>한국어판 · 영문판 PDF · GoodNotes 호환</li>
+            <li>공휴일 표시 · 결제 후 즉시 다운로드</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://leenunnun.gumroad.com/l/leenunnun-2027-calendar">검로드에서 구매 — $7.90</a>
+            <p class="p-note">결제와 다운로드는 검로드에서 이루어집니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 플라워 달력 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-illustrated" hidden>
+        <figure class="g-main"><img class="main-img" src="assets/d_calendar_illustrated_1.jpg" width="1400" height="700" alt="2027 Nunnuni Illustrated Calendar 열두 달 페이지 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="페이지 미리보기" data-src="assets/d_calendar_illustrated_1.jpg" data-alt="2027 Nunnuni Illustrated Calendar 열두 달 페이지 미리보기"><img src="assets/d_calendar_illustrated_1.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="표지 보기" data-src="assets/p_calendar_illustrated.jpg" data-alt="2027 Nunnuni Illustrated Calendar 표지"><img src="assets/p_calendar_illustrated.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">2027 Nunnuni Illustrated Calendar</h2>
+          <p class="p-ko">눈눈이 사계절 일러스트 달력 · 2027</p>
+          <p class="p-price">$7.90</p>
+          <p class="p-desc">겨울 노을 아래 랜턴을 든 여섯 눈눈이와 계절마다 다른 방과 풍경을 담은 2027 사계절 일러스트 달력. AI로 그린 사계절 일러스트 13장을 A4 가로·300 dpi로 담아 인쇄용으로도, 굿노트용으로도 좋습니다.</p>
+          <ul class="p-list">
+            <li>13개월 구성 — 표지 + 2027년 1–12월</li>
+            <li>A4 가로 · 300 dpi 인쇄용</li>
+            <li>한국어판 · 영문판 PDF 수록</li>
+            <li>GoodNotes 호환 · 공휴일 표시</li>
+            <li>결제 후 즉시 다운로드 (디지털 상품)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://leenunnun.gumroad.com/l/nunnuni-2027-calendar">검로드에서 구매 — $7.90</a>
+            <p class="p-note">결제와 다운로드는 검로드에서 이루어집니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 2027 일러스트 달력 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-wallpaper" hidden>
+        <figure class="g-main"><img class="main-img" src="assets/d_wallpaper_cover.jpg" width="1100" height="619" alt="눈눈이 집안 6인방 폰 배경화면과 앱 아이콘팩 커버"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="커버 보기" data-src="assets/d_wallpaper_cover.jpg" data-alt="눈눈이 집안 6인방 폰 배경화면과 앱 아이콘팩 커버"><img src="assets/d_wallpaper_cover.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="전체 구성 미리보기" data-src="assets/p_wallpaper_pack.jpg" data-alt="폰 배경화면 12종과 아이콘 20종 전체 미리보기"><img src="assets/p_wallpaper_pack.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="홈 화면 배경화면 예시" data-src="assets/d_wallpaper_home.jpg" data-alt="미셸의 거실 홈 화면 배경화면"><img src="assets/d_wallpaper_home.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="잠금 화면 배경화면 예시" data-src="assets/d_wallpaper_lock.jpg" data-alt="헤이즐의 침실 잠금 화면 배경화면 — 2027년 4월 미니 달력"><img src="assets/d_wallpaper_lock.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Nunnuni House — Wallpaper &amp; Icon Pack</h2>
+          <p class="p-ko">집안 6인방 폰 배경화면 12종 + 앱 아이콘 20종</p>
+          <p class="p-price">$4.90</p>
+          <p class="p-desc">눈눈이 집안 6인방이 사는 파스텔 여섯 방을 그대로 폰 속으로 옮겼어요. 풀스크린 배경화면 12장과 파스텔 앱 아이콘 20종으로 구성된 세트입니다.</p>
+          <ul class="p-list">
+            <li>홈 화면 배경화면 6장 — 1440 × 3120 px PNG (시계·위젯 자리가 넓은 구성)</li>
+            <li>잠금 화면 배경화면 6장 — 2027년 1~6월 미니 달력 · 이름 라벨</li>
+            <li>파스텔 앱 아이콘 20종 — 1024 × 1024 px PNG</li>
+            <li>아이폰 · 갤럭시 적용 안내 README 포함</li>
+            <li>개인용 라이선스 · 디지털 다운로드</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://leenunnun.gumroad.com/l/nunnuni-wallpaper-icon-pack">검로드에서 구매 — $4.90</a>
+            <p class="p-note">결제와 다운로드는 검로드에서 이루어집니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 폰 배경화면·아이콘팩 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-mobile" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/p_mobile_calendar.jpg" width="900" height="1538" alt="2027 모바일 바탕화면 달력 12종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="12종 미리보기" data-src="assets/p_mobile_calendar.jpg" data-alt="2027 모바일 바탕화면 달력 12종 전체 미리보기"><img src="assets/p_mobile_calendar.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="1월 바탕화면" data-src="assets/d_mobile_jan.jpg" data-alt="2027년 1월 모바일 바탕화면"><img src="assets/d_mobile_jan.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="4월 바탕화면" data-src="assets/d_mobile_apr.jpg" data-alt="2027년 4월 모바일 바탕화면"><img src="assets/d_mobile_apr.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="10월 바탕화면" data-src="assets/d_mobile_oct.jpg" data-alt="2027년 10월 모바일 바탕화면"><img src="assets/d_mobile_oct.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">2027 Mobile Calendar</h2>
+          <p class="p-ko">모바일 바탕화면 달력 12종</p>
+          <p class="p-price soon">Coming soon</p>
+          <p class="p-desc">2027년 한 해 동안 매달 바뀌는 폰 바탕화면. 계절 옷차림과 소품을 갈아입은 눈눈이들이 열두 달에 담겼습니다.</p>
+          <ul class="p-list">
+            <li>12개월 월별 바탕화면 — 1440 × 3120 px PNG</li>
+            <li>계절 의상 · 소품 버전</li>
+            <li>풀스크린 9:19.5 (최신 갤럭시 · 아이폰)</li>
+            <li>아직 판매처 없음 — 출시 준비 중</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="prompt:이눈눈 브랜드 홈에서 본 2027 모바일 바탕화면 달력 12종을 검로드에 출시해줘">출시 요청하기</a>
+            <p class="p-note">요청을 보내면 출시를 준비해 드려요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-house" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/poster_1.jpg" width="560" height="747" alt="미셸의 거실 포스터"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" data-house="1" aria-label="미셸의 거실" data-src="assets/poster_1.jpg" data-alt="미셸의 거실 포스터 — 창가 소파에서 휴대폰을 보는 눈눈"><img src="assets/poster_1.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-house="2" aria-label="메리의 주방" data-src="assets/poster_2.jpg" data-alt="메리의 주방 포스터 — 발판에 올라서서 주전자에 차를 붓는 눈눈"><img src="assets/poster_2.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-house="3" aria-label="수잔의 드레싱룸" data-src="assets/poster_3.jpg" data-alt="수잔의 드레싱룸 포스터 — 분홍 드레스를 고르는 눈눈"><img src="assets/poster_3.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-house="4" aria-label="헤이즐의 침실" data-src="assets/poster_4.jpg" data-alt="헤이즐의 침실 포스터 — 러그 위에서 책을 읽는 눈눈"><img src="assets/poster_4.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-house="5" aria-label="조쉬의 정원" data-src="assets/poster_5.jpg" data-alt="조쉬의 정원 포스터 — 꽃밭에 물을 주는 눈눈"><img src="assets/poster_5.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" data-house="6" aria-label="마커스의 베란다" data-src="assets/poster_6.jpg" data-alt="마커스의 베란다 포스터 — 커튼 옆 의자에 앉은 눈눈"><img src="assets/poster_6.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">House of Six — Art Prints</h2>
+          <p class="p-ko">집안 6인방 아트 포스터 6종</p>
+          <p class="p-price soon">Coming soon</p>
+          <p class="p-desc">여섯 마리가 각자의 방에서 보내는 느린 하루. 미셸의 거실, 메리의 주방, 수잔의 드레싱룸, 헤이즐의 침실, 조쉬의 정원, 마커스의 베란다를 플랫 파스텔 톤의 포스터 6종으로 담았습니다.</p>
+          <ul class="p-list">
+            <li>아트 포스터 6종 — 864 × 1152 px</li>
+            <li>플랫 파스텔 컬러 · 손그림 화풍</li>
+            <li>각 작품에 방 이름과 눈눈 캐릭터</li>
+            <li>아직 판매처 없음 — 출시 준비 중</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="prompt:이눈눈 브랜드 홈에서 본 집안 6인방 아트 포스터 6종을 상품으로 출시해줘">아트 프린트로 출시 요청</a>
+            <p class="p-note">요청을 보내면 출시를 준비해 드려요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-char-michelle" hidden>
+        <figure class="g-main is-portrait" style="background:#F6E8E6"><img class="main-img" src="assets/char_michelle.png" width="480" height="640" alt="분홍 꽃 머리핀과 크림 원피스를 한 미셸"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" style="background:#F6E8E6" aria-label="미셸 캐릭터" data-src="assets/char_michelle.png" data-alt="분홍 꽃 머리핀과 크림 원피스를 한 미셸"><img src="assets/char_michelle.png" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="미셸 아트 포스터" data-src="assets/poster_1.jpg" data-alt="미셸 아트 포스터 — 창가 소파에서 휴대폰을 보는 눈눈"><img src="assets/poster_1.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Michelle <span class="p-title-ko">· 미셸</span></h2>
+          <p class="p-ko">한미숙</p>
+          <p class="char-quote">“여기서는 미셸이라고 불러 주세요. 미숙이라고 부르면 못 들은 척합니다.”</p>
+          <p class="p-desc">분홍 꽃 머리핀과 크림 원피스가 트레이드마크. 감성과 낭만을 좋아해 카페 진동벨에도 꼭 ‘미셸’이라고 적어 둡니다. 창가 소파에 파묻혀 휴대폰을 들거나 손뜨개를 하며 하루를 느리게 보냅니다.</p>
+          <dl class="char-facts">
+            <div><dt>본명</dt><dd><b>한미숙</b></dd></div>
+            <div><dt>특징</dt><dd>분홍 꽃 머리핀 · 크림 원피스</dd></div>
+          </dl>
+          <div class="p-actions">
+            <button class="btn btn-line btn-full" type="button" data-open="panel-house" data-house="1">미셸 아트 포스터 보기</button>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 미셸 캐릭터 소개를 수정해줘">이 캐릭터 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-char-mary" hidden>
+        <figure class="g-main is-portrait" style="background:#F3EEE0"><img class="main-img" src="assets/char_mary.png" width="480" height="640" alt="금테 둥근안경과 당근 카라 원피스를 한 메리"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" style="background:#F3EEE0" aria-label="메리 캐릭터" data-src="assets/char_mary.png" data-alt="금테 둥근안경과 당근 카라 원피스를 한 메리"><img src="assets/char_mary.png" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="메리 아트 포스터" data-src="assets/poster_2.jpg" data-alt="메리 아트 포스터 — 발판에 올라서서 주전자에 차를 붓는 눈눈"><img src="assets/poster_2.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Mary <span class="p-title-ko">· 메리</span></h2>
+          <p class="p-ko">최명자</p>
+          <p class="char-quote">“정리는 제가 맡을게요. …어, 잠깐만요. 그거 어디 뒀더라?”</p>
+          <p class="p-desc">금테 둥근안경을 치켜올리며 집안을 가지런히 정리하는 리더. 그런데 막상 급한 일이 생기면 누구보다 먼저 당황합니다. 발판에 올라서서 주전자에 차를 붓고, 창가에 올려 둔 당근 케이크와 함께 따뜻한 티타임을 즐깁니다.</p>
+          <dl class="char-facts">
+            <div><dt>본명</dt><dd><b>최명자</b></dd></div>
+            <div><dt>특징</dt><dd>금테 둥근안경 · 당근 카라 원피스</dd></div>
+          </dl>
+          <div class="p-actions">
+            <button class="btn btn-line btn-full" type="button" data-open="panel-house" data-house="2">메리 아트 포스터 보기</button>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 메리 캐릭터 소개를 수정해줘">이 캐릭터 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-char-susan" hidden>
+        <figure class="g-main is-portrait" style="background:#E6EEF6"><img class="main-img" src="assets/char_susan.png" width="480" height="640" alt="파란 리본과 파란 니트, 베이지 치마를 입은 수잔"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" style="background:#E6EEF6" aria-label="수잔 캐릭터" data-src="assets/char_susan.png" data-alt="파란 리본과 파란 니트, 베이지 치마를 입은 수잔"><img src="assets/char_susan.png" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="수잔 아트 포스터" data-src="assets/poster_3.jpg" data-alt="수잔 아트 포스터 — 분홍 드레스를 고르는 눈눈"><img src="assets/poster_3.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Susan <span class="p-title-ko">· 수잔</span></h2>
+          <p class="p-ko">강순자</p>
+          <p class="char-quote">“우아함은 각도에서 나와요.”</p>
+          <p class="p-desc">파란 리본에 파란 니트, 베이지 치마까지 단정한 차림을 고집하는 도도한 완벽주의자. 다만 리본 각도에 집착하다 가끔 발이 엇나가 넘어집니다. 분홍 원피스를 들어 올린 채 거울 앞에서 한참을 고르는 중입니다.</p>
+          <dl class="char-facts">
+            <div><dt>본명</dt><dd><b>강순자</b></dd></div>
+            <div><dt>특징</dt><dd>파란 리본 · 파란 니트 · 베이지 치마</dd></div>
+          </dl>
+          <div class="p-actions">
+            <button class="btn btn-line btn-full" type="button" data-open="panel-house" data-house="3">수잔 아트 포스터 보기</button>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 수잔 캐릭터 소개를 수정해줘">이 캐릭터 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-char-hazel" hidden>
+        <figure class="g-main is-portrait" style="background:#F3E5EB"><img class="main-img" src="assets/char_hazel.png" width="480" height="640" alt="뿔테안경과 분홍 원피스를 하고 책을 든 헤이즐"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" style="background:#F3E5EB" aria-label="헤이즐 캐릭터" data-src="assets/char_hazel.png" data-alt="뿔테안경과 분홍 원피스를 하고 책을 든 헤이즐"><img src="assets/char_hazel.png" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="헤이즐 아트 포스터" data-src="assets/poster_4.jpg" data-alt="헤이즐 아트 포스터 — 러그 위에서 책을 읽는 눈눈"><img src="assets/poster_4.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Hazel <span class="p-title-ko">· 헤이즐</span></h2>
+          <p class="p-ko">윤혜자</p>
+          <p class="char-quote">“책은 다 읽었어요. …근데 여기가 어디죠?”</p>
+          <p class="p-desc">둥근 모서리의 각진 뿔테안경, 분홍 원피스, 늘 손에 든 책 한 권. 진지한 독서광이자 메모광이지만 사실은 길치라서 방금 온 길도 잊습니다. 러그 위에 엎드려 책을 펼쳐 두고, 창가 불빛 아래에서 조용히 세상 밖으로 나갑니다.</p>
+          <dl class="char-facts">
+            <div><dt>본명</dt><dd><b>윤혜자</b></dd></div>
+            <div><dt>특징</dt><dd>뿔테안경 · 분홍 원피스 · 늘 책 한 권</dd></div>
+          </dl>
+          <div class="p-actions">
+            <button class="btn btn-line btn-full" type="button" data-open="panel-house" data-house="4">헤이즐 아트 포스터 보기</button>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 헤이즐 캐릭터 소개를 수정해줘">이 캐릭터 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-char-josh" hidden>
+        <figure class="g-main is-portrait" style="background:#F5EFD9"><img class="main-img" src="assets/char_josh.png" width="480" height="640" alt="노란 반팔티와 청반바지를 입은 조쉬"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" style="background:#F5EFD9" aria-label="조쉬 캐릭터" data-src="assets/char_josh.png" data-alt="노란 반팔티와 청반바지를 입은 조쉬"><img src="assets/char_josh.png" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="조쉬 아트 포스터" data-src="assets/poster_5.jpg" data-alt="조쉬 아트 포스터 — 꽃밭에 물을 주는 눈눈"><img src="assets/poster_5.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Josh <span class="p-title-ko">· 조쉬</span></h2>
+          <p class="p-ko">박종수</p>
+          <p class="char-quote">“신상은 제가 제일 먼저 봐요. 이름은 조쉬라고 적어 주시고요.”</p>
+          <p class="p-desc">노란 반팔티에 청반바지, 호기심 많은 오픈런 담당. 신상이나 한정판이 나오면 제일 먼저 줄을 서면서도 이름만큼은 당당하게 ‘조쉬’라고 적습니다. 화단에 물을 주고, 꽃이 오늘 몇 송이나 폈는지 하루에도 몇 번씩 들여다봅니다.</p>
+          <dl class="char-facts">
+            <div><dt>본명</dt><dd><b>박종수</b></dd></div>
+            <div><dt>특징</dt><dd>노란 반팔티 · 청반바지</dd></div>
+          </dl>
+          <div class="p-actions">
+            <button class="btn btn-line btn-full" type="button" data-open="panel-house" data-house="5">조쉬 아트 포스터 보기</button>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 조쉬 캐릭터 소개를 수정해줘">이 캐릭터 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-char-marcus" hidden>
+        <figure class="g-main is-portrait" style="background:#E9E7E3"><img class="main-img" src="assets/char_marcus.png" width="480" height="640" alt="회색 니트 비니를 눌러쓴 마커스"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" style="background:#E9E7E3" aria-label="마커스 캐릭터" data-src="assets/char_marcus.png" data-alt="회색 니트 비니를 눌러쓴 마커스"><img src="assets/char_marcus.png" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="마커스 아트 포스터" data-src="assets/poster_6.jpg" data-alt="마커스 아트 포스터 — 커튼 옆 의자에 앉은 눈눈"><img src="assets/poster_6.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">Marcus <span class="p-title-ko">· 마커스</span></h2>
+          <p class="p-ko">최만수</p>
+          <p class="char-quote">“마커스라고 불러 주세요. …귤 하나만 더 까고요.”</p>
+          <p class="p-desc">회색 니트 비니를 푹 눌러쓴 집돌이. 이불 밖은 위험하다고 믿으며 귤을 까 먹다가, 마음먹으면 의자에 앉아 차 한 잔을 듭니다. 커튼 사이로 들어오는 바람을 맞으며 가만히 앉아 있는 시간을 가장 좋아합니다.</p>
+          <dl class="char-facts">
+            <div><dt>본명</dt><dd><b>최만수</b></dd></div>
+            <div><dt>특징</dt><dd>회색 니트 비니 · 베이지 티 · 회색 반바지</dd></div>
+          </dl>
+          <div class="p-actions">
+            <button class="btn btn-line btn-full" type="button" data-open="panel-house" data-house="6">마커스 아트 포스터 보기</button>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 마커스 캐릭터 소개를 수정해줘">이 캐릭터 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788882" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788882.jpg" width="900" height="900" alt="마스킹 테이프 (12mm)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="마스킹 테이프 (12mm) 보기" data-src="assets/m_24788882.jpg" data-alt="마스킹 테이프 (12mm)"><img src="assets/m_24788882.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="마스킹 테이프 (12mm) 상세 이미지 1 보기" data-src="assets/m_24788882_2.jpg" data-alt="마스킹 테이프 (12mm) 상세 이미지 1"><img src="assets/m_24788882_2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="마스킹 테이프 (12mm) 상세 이미지 2 보기" data-src="assets/m_24788882_3.jpg" data-alt="마스킹 테이프 (12mm) 상세 이미지 2"><img src="assets/m_24788882_3.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">마스킹 테이프 (12mm)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩2,600</p>
+          <p class="p-desc">다이어리와 노트, 휴대폰에 톡 붙여 꾸미는 종이 마스킹 테이프. 작은 하우스 일러스트가 7m 롤을 따라 이어집니다.</p>
+          <ul class="p-list">
+            <li>접착 화지(paper) · 길이 7m</li>
+            <li>폭 12mm / 15mm / 20mm</li>
+            <li>다이어리·노트·휴대폰 꾸미기에 좋아요</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788882">마플샵에서 보기 — ₩2,600</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 마스킹 테이프 (12mm) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788971" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788971.jpg" width="900" height="900" alt="화이트 틴케이스 (중형)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="화이트 틴케이스 (중형) 보기" data-src="assets/m_24788971.jpg" data-alt="화이트 틴케이스 (중형)"><img src="assets/m_24788971.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="화이트 틴케이스 (중형) 상세 이미지 1 보기" data-src="assets/m_24788971_2.jpg" data-alt="화이트 틴케이스 (중형) 상세 이미지 1"><img src="assets/m_24788971_2.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">화이트 틴케이스 (중형)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩6,900</p>
+          <p class="p-desc">작은 소품과 액세서리를 담아 두는 화이트 중형 틴케이스. 뚜껑과 옆면에 눈눈이 하우스가 담겼어요.</p>
+          <ul class="p-list">
+            <li>철제 틴케이스 · 중형</li>
+            <li>작은 소품·액세서리 보관용</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788971">마플샵에서 보기 — ₩6,900</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 화이트 틴케이스 (중형) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788970" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788970.jpg" width="900" height="900" alt="내열 손잡이 소주잔 (45ml)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="내열 손잡이 소주잔 (45ml) 보기" data-src="assets/m_24788970.jpg" data-alt="내열 손잡이 소주잔 (45ml)"><img src="assets/m_24788970.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="내열 손잡이 소주잔 (45ml) 상세 이미지 1 보기" data-src="assets/m_24788970_2.jpg" data-alt="내열 손잡이 소주잔 (45ml) 상세 이미지 1"><img src="assets/m_24788970_2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="내열 손잡이 소주잔 (45ml) 상세 이미지 2 보기" data-src="assets/m_24788970_3.jpg" data-alt="내열 손잡이 소주잔 (45ml) 상세 이미지 2"><img src="assets/m_24788970_3.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">내열 손잡이 소주잔 (45ml)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩7,000</p>
+          <p class="p-desc">내열 유리 손잡이 소주잔(45ml). 하우스 일러스트가 선명하게 인쇄되어 한 잔의 여유가 더 즐거워집니다.</p>
+          <ul class="p-list">
+            <li>내열 유리 · 45ml (4 × 5cm)</li>
+            <li>-10~150℃ 사용 가능</li>
+            <li>전자레인지·식기세척기·인덕션 사용 불가</li>
+            <li>Made in China · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788970">마플샵에서 보기 — ₩7,000</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 내열 손잡이 소주잔 (45ml) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788962" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788962.jpg" width="900" height="900" alt="카드 스티커 S칩 (1+1)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="카드 스티커 S칩 (1+1) 보기" data-src="assets/m_24788962.jpg" data-alt="카드 스티커 S칩 (1+1)"><img src="assets/m_24788962.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="카드 스티커 S칩 (1+1) 상세 이미지 1 보기" data-src="assets/m_24788962_2.jpg" data-alt="카드 스티커 S칩 (1+1) 상세 이미지 1"><img src="assets/m_24788962_2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="카드 스티커 S칩 (1+1) 상세 이미지 2 보기" data-src="assets/m_24788962_3.jpg" data-alt="카드 스티커 S칩 (1+1) 상세 이미지 2"><img src="assets/m_24788962_3.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">카드 스티커 S칩 (1+1)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩7,900</p>
+          <p class="p-desc">신용카드·교통카드의 IC칩을 가리지 않고 붙이는 방수 리무버블 카드 스티커. 2장이 1세트입니다.</p>
+          <ul class="p-list">
+            <li>방수 리무버블 스티커 2장 1세트</li>
+            <li>6.4 × 9.5cm · 카드 IC칩에 맞춘 사이즈</li>
+            <li>끈적임 없이 깔끔하게 떼어낼 수 있어요</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788962">마플샵에서 보기 — ₩7,900</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 카드 스티커 S칩 (1+1) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788985" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788985.jpg" width="900" height="900" alt="디오라마 아크릴 스탠드 (정사각)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="디오라마 아크릴 스탠드 (정사각) 보기" data-src="assets/m_24788985.jpg" data-alt="디오라마 아크릴 스탠드 (정사각)"><img src="assets/m_24788985.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">디오라마 아크릴 스탠드 (정사각)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩8,800</p>
+          <p class="p-desc">배경부터 캐릭터까지 한 판에 담는 디오라마 아크릴 스탠드. 조립 전에는 아크릴 액자로, 조립 후에는 입체 디오라마로 연출할 수 있어요.</p>
+          <ul class="p-list">
+            <li>아크릴 · 10.5 × 10.5 × 0.3cm</li>
+            <li>조립 전엔 아크릴 액자, 조립 후엔 입체 디오라마</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788985">마플샵에서 보기 — ₩8,800</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 디오라마 아크릴 스탠드 (정사각) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24857480" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24857480.jpg" width="900" height="900" alt="자유형 아크릴 키링 (투명)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="자유형 아크릴 키링 (투명) 보기" data-src="assets/m_24857480.jpg" data-alt="자유형 아크릴 키링 (투명)"><img src="assets/m_24857480.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">자유형 아크릴 키링 (투명)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩9,000</p>
+          <p class="p-desc">투명 아크릴에 눈눈이 하우스를 담은 자유형 키링. 가방이나 파우치에 달아 두기 좋아요.</p>
+          <ul class="p-list">
+            <li>아크릴 키링 · 메탈 고리</li>
+            <li>두께 3mm · Made in Korea</li>
+            <li>마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24857480">마플샵에서 보기 — ₩9,000</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 자유형 아크릴 키링 (투명) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788997" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788997.jpg" width="900" height="900" alt="에그 아크릴 인센스 홀더"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="에그 아크릴 인센스 홀더 보기" data-src="assets/m_24788997.jpg" data-alt="에그 아크릴 인센스 홀더"><img src="assets/m_24788997.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="에그 아크릴 인센스 홀더 상세 이미지 1 보기" data-src="assets/m_24788997_2.jpg" data-alt="에그 아크릴 인센스 홀더 상세 이미지 1"><img src="assets/m_24788997_2.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">에그 아크릴 인센스 홀더</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩9,900</p>
+          <p class="p-desc">에그 모양 투명 아크릴 인센스 홀더. 대나무 끝이 있는 죽향을 꽂아 태우거나, 액세서리를 올려두는 트레이로도 쓸 수 있어요.</p>
+          <ul class="p-list">
+            <li>아크릴 · 두께 5mm</li>
+            <li>죽향(대나무 끝 인센스) 전용 홀더</li>
+            <li>액세서리 트레이로도 사용 가능</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788997">마플샵에서 보기 — ₩9,900</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 에그 아크릴 인센스 홀더 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788979" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788979.jpg" width="900" height="900" alt="데일리 숄더 에코백"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="데일리 숄더 에코백 보기" data-src="assets/m_24788979.jpg" data-alt="데일리 숄더 에코백"><img src="assets/m_24788979.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="데일리 숄더 에코백 상세 이미지 1 보기" data-src="assets/m_24788979_2.jpg" data-alt="데일리 숄더 에코백 상세 이미지 1"><img src="assets/m_24788979_2.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">데일리 숄더 에코백</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩14,900</p>
+          <p class="p-desc">14인치 노트북까지 들어가는 넉넉한 숄더 에코백. 한쪽에 눈눈이 하우스가 작게 놓여 있어요.</p>
+          <ul class="p-list">
+            <li>면 40% · 폴리 60%</li>
+            <li>35.5 × 27.6cm (가방끈 31cm)</li>
+            <li>14인치 노트북까지 수납</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788979">마플샵에서 보기 — ₩14,900</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 데일리 숄더 에코백 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788976" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788976.jpg" width="900" height="900" alt="갤럭시 젤리케이스 (투명)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="갤럭시 젤리케이스 (투명) 보기" data-src="assets/m_24788976.jpg" data-alt="갤럭시 젤리케이스 (투명)"><img src="assets/m_24788976.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">갤럭시 젤리케이스 (투명)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩16,300</p>
+          <p class="p-desc">말랑한 투명 TPU 젤리 케이스. 하우스 일러스트가 은은하게 비쳐 휴대폰 본연의 색을 살려 줍니다.</p>
+          <ul class="p-list">
+            <li>TPU(폴리우레탄) · 투명</li>
+            <li>유연하고 부드러운 그립감</li>
+            <li>Made in Korea · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788976">마플샵에서 보기 — ₩16,300</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 갤럭시 젤리케이스 (투명) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788957" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788957.jpg" width="900" height="900" alt="프린트스타 17수 라운드 티셔츠 (남녀공용)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="프린트스타 17수 라운드 티셔츠 (남녀공용) 보기" data-src="assets/m_24788957.jpg" data-alt="프린트스타 17수 라운드 티셔츠 (남녀공용)"><img src="assets/m_24788957.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 1 보기" data-src="assets/m_24788957_2.jpg" data-alt="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 1"><img src="assets/m_24788957_2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 2 보기" data-src="assets/m_24788957_3.jpg" data-alt="프린트스타 17수 라운드 티셔츠 (남녀공용) 상세 이미지 2"><img src="assets/m_24788957_3.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">프린트스타 17수 라운드 티셔츠 (남녀공용)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩16,900</p>
+          <p class="p-desc">도톰한 Printstar 17수 라운드 티셔츠. 왼쪽 가슴에 작은 하우스가 자리했어요.</p>
+          <ul class="p-list">
+            <li>프린트스타 17수 · 면 100%</li>
+            <li>사이즈 S–2XL · 남녀공용</li>
+            <li>도톰하고 오래 입어도 모양이 쉽게 변하지 않아요</li>
+            <li>마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788957">마플샵에서 보기 — ₩16,900</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 프린트스타 17수 라운드 티셔츠 (남녀공용) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24818055" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24818055.jpg" width="900" height="900" alt="본차이나 클래식 카페 머그"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="본차이나 클래식 카페 머그 보기" data-src="assets/m_24818055.jpg" data-alt="본차이나 클래식 카페 머그"><img src="assets/m_24818055.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 1 보기" data-src="assets/m_24818055_2.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 1"><img src="assets/m_24818055_2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 2 보기" data-src="assets/m_24818055_3.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 2"><img src="assets/m_24818055_3.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">본차이나 클래식 카페 머그</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩17,000</p>
+          <p class="p-desc">깨끗한 백색의 본차이나 머그에 옐로 그린 체크 패턴을 담았어요. 직사각의 넓은 손잡이로 그립감이 편안합니다.</p>
+          <ul class="p-list">
+            <li>본차이나 · 옐로 체크 패턴</li>
+            <li>직사각 넓은 손잡이</li>
+            <li>전자레인지·오븐·식기세척기 사용 불가</li>
+            <li>Made in China · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24818055">마플샵에서 보기 — ₩17,000</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 본차이나 클래식 카페 머그 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24832013" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24832013.jpg" width="900" height="900" alt="여름시즌 한정 스티커"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="여름시즌 한정 스티커 보기" data-src="assets/m_24832013.jpg" data-alt="여름시즌 한정 스티커"><img src="assets/m_24832013.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">여름시즌 한정 스티커</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩17,500 <span class="p-badge">품절</span></p>
+          <p class="p-desc">여름 바다를 배경으로 선글라스와 튜브, 수박을 든 눈눈이 스티커. 여름 시즌 한정 상품으로, 지금은 품절이에요.</p>
+          <ul class="p-list">
+            <li>여름시즌 한정 스티커</li>
+            <li>현재 품절된 한정 상품</li>
+            <li>재입고 여부는 마플샵 상품 페이지에서 확인하세요</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24832013">마플샵에서 보기 (품절)</a>
+            <p class="p-note">현재 품절된 상품입니다. 재입고는 마플샵 상품 페이지에서 확인할 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 여름시즌 한정 스티커 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24821128" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24821128.jpg" width="900" height="900" alt="본차이나 클래식 카페 머그"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="본차이나 클래식 카페 머그 보기" data-src="assets/m_24821128.jpg" data-alt="본차이나 클래식 카페 머그"><img src="assets/m_24821128.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 1 보기" data-src="assets/m_24821128_2.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 1"><img src="assets/m_24821128_2.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="본차이나 클래식 카페 머그 상세 이미지 2 보기" data-src="assets/m_24821128_3.jpg" data-alt="본차이나 클래식 카페 머그 상세 이미지 2"><img src="assets/m_24821128_3.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">본차이나 클래식 카페 머그</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩18,900</p>
+          <p class="p-desc">깨끗한 백색의 본차이나 머그 정면에 눈눈이 하우스 일러스트를 담았어요. 직사각의 넓은 손잡이로 그립감이 편안합니다.</p>
+          <ul class="p-list">
+            <li>본차이나 · 하우스 일러스트</li>
+            <li>직사각 넓은 손잡이</li>
+            <li>전자레인지·오븐·식기세척기 사용 불가</li>
+            <li>Made in China · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24821128">마플샵에서 보기 — ₩18,900</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 본차이나 클래식 카페 머그 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24788992" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24788992.jpg" width="900" height="900" alt="아치형 아크릴 무드등 (받침대 포함)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="아치형 아크릴 무드등 (받침대 포함) 보기" data-src="assets/m_24788992.jpg" data-alt="아치형 아크릴 무드등 (받침대 포함)"><img src="assets/m_24788992.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="아치형 아크릴 무드등 (받침대 포함) 상세 이미지 1 보기" data-src="assets/m_24788992_2.jpg" data-alt="아치형 아크릴 무드등 (받침대 포함) 상세 이미지 1"><img src="assets/m_24788992_2.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">아치형 아크릴 무드등 (받침대 포함)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩19,000</p>
+          <p class="p-desc">낮에는 포토액자, 밤에는 은은한 무드등. 아크릴과 원목 받침대로 이뤄진 아치형 무드등입니다.</p>
+          <ul class="p-list">
+            <li>아크릴 두께 3mm + 원목 받침대</li>
+            <li>받침대 10 × 3.5cm · USB 전원(어댑터 미포함)</li>
+            <li>낮에는 포토액자, 밤에는 무드등</li>
+            <li>마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24788992">마플샵에서 보기 — ₩19,000</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 아치형 아크릴 무드등 (받침대 포함) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-g-24789002" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/m_24789002.jpg" width="900" height="900" alt="크로마룩스 사각 시계 (S)"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="크로마룩스 사각 시계 (S) 보기" data-src="assets/m_24789002.jpg" data-alt="크로마룩스 사각 시계 (S)"><img src="assets/m_24789002.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="크로마룩스 사각 시계 (S) 상세 이미지 1 보기" data-src="assets/m_24789002_2.jpg" data-alt="크로마룩스 사각 시계 (S) 상세 이미지 1"><img src="assets/m_24789002_2.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">크로마룩스 사각 시계 (S)</h2>
+          <p class="p-ko">마플샵 · 이눈눈 공식 굿즈</p>
+          <p class="p-price">₩24,300</p>
+          <p class="p-desc">고해상도 사진 인쇄용 알루미늄 사각 시계(S). 물과 열에 강해 욕실에도 두기 좋아요.</p>
+          <ul class="p-list">
+            <li>알루미늄 앞면 + 자작나무 받침대 · S 사이즈</li>
+            <li>물과 열에 강한 방수 사각 시계</li>
+            <li>Made in USA · 마플샵 제작배송</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://marpple.shop/leenunnun/products/24789002">마플샵에서 보기 — ₩24,300</a>
+            <p class="p-note">결제와 배송은 마플샵에서 이루어집니다. 주문 제작 상품으로 출고까지 7일 내외 걸릴 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 크로마룩스 사각 시계 (S) 상품 소개를 수정해줘">이 상품 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-work" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_work_full.jpg" width="1200" height="1821" alt="이눈눈 출근·열공 갓생 일기 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="이눈눈 출근·열공 갓생 일기 24종 전체 미리보기 보기" data-src="assets/ogq_work_full.jpg" data-alt="이눈눈 출근·열공 갓생 일기 24종 전체 미리보기"><img src="assets/ogq_work_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="이눈눈 출근·열공 갓생 일기 24종 대표 컷 보기" data-src="assets/ogq_work.jpg" data-alt="이눈눈 출근·열공 갓생 일기 24종 대표 컷"><img src="assets/ogq_work.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">이눈눈 출근·열공 갓생 일기 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">OGQ 심사 중</p>
+          <p class="p-desc">출근 준비부터 회의·점심·열공·칼퇴·야근·하루 기록까지, 직장과 학교 일상 블로그에 바로 쓰는 눈눈이 6인방 스티커 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 심사가 끝나면 OGQ 마켓에서 판매됩니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 이눈눈 출근·열공 갓생 일기 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-ftc" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_ftc_full.jpg" width="1200" height="1821" alt="눈눈이 공정위 문구 스티커 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 공정위 문구 스티커 24종 전체 미리보기 보기" data-src="assets/ogq_ftc_full.jpg" data-alt="눈눈이 공정위 문구 스티커 24종 전체 미리보기"><img src="assets/ogq_ftc_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 공정위 문구 스티커 24종 대표 컷 보기" data-src="assets/ogq_ftc.jpg" data-alt="눈눈이 공정위 문구 스티커 24종 대표 컷"><img src="assets/ogq_ftc.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 공정위 문구 스티커 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">OGQ 심사 중</p>
+          <p class="p-desc">협찬·무료 제공, 광고·수수료, 제휴 링크, 내돈내산·직접 구매, 저작권 안내까지 — 공정위 추천·보증 심사지침에 맞춘 표시 문구 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 심사가 끝나면 OGQ 마켓에서 판매됩니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 공정위 문구 스티커 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-home" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_home_full.jpg" width="1200" height="1821" alt="눈눈이 살림 일기 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 살림 일기 24종 전체 미리보기 보기" data-src="assets/ogq_home_full.jpg" data-alt="눈눈이 살림 일기 24종 전체 미리보기"><img src="assets/ogq_home_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 살림 일기 24종 대표 컷 보기" data-src="assets/ogq_home.jpg" data-alt="눈눈이 살림 일기 24종 대표 컷"><img src="assets/ogq_home.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 살림 일기 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">청소·빨래·설거지·장보기·택배·살림 기록까지, 집안일 블로그에 바로 쓰는 눈눈이 6인방 스티커 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 살림 일기 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-blogdeco" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_blogdeco_full.jpg" width="1200" height="1821" alt="블로그 꾸미기 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="블로그 꾸미기 24종 전체 미리보기 보기" data-src="assets/ogq_blogdeco_full.jpg" data-alt="블로그 꾸미기 24종 전체 미리보기"><img src="assets/ogq_blogdeco_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="블로그 꾸미기 24종 대표 컷 보기" data-src="assets/ogq_blogdeco.jpg" data-alt="블로그 꾸미기 24종 대표 컷"><img src="assets/ogq_blogdeco.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">블로그 꾸미기 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">인사말·소제목·마무리·마스킹테이프·구분선·화살표에 봉투·리본 배지·딸기 우유·튤립 화분까지 담은 파스텔 데코 스티커 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 블로그 꾸미기 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-travel" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_travel_full.jpg" width="1200" height="1821" alt="눈눈이 여행 기록 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 여행 기록 24종 전체 미리보기 보기" data-src="assets/ogq_travel_full.jpg" data-alt="눈눈이 여행 기록 24종 전체 미리보기"><img src="assets/ogq_travel_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 여행 기록 24종 대표 컷 보기" data-src="assets/ogq_travel.jpg" data-alt="눈눈이 여행 기록 24종 대표 컷"><img src="assets/ogq_travel.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 여행 기록 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">여행 준비·짐 싸기, 공항과 숙소, 길 찾기, 현지 산책과 간식, 엽서와 기념품까지 — 여행 글에 톡 붙여 쓰는 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 여행 기록 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-cafe" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_cafe_full.jpg" width="1200" height="1821" alt="눈눈이 카페 &amp; 디저트 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 카페 &amp; 디저트 24종 전체 미리보기 보기" data-src="assets/ogq_cafe_full.jpg" data-alt="눈눈이 카페 &amp; 디저트 24종 전체 미리보기"><img src="assets/ogq_cafe_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 카페 &amp; 디저트 24종 대표 컷 보기" data-src="assets/ogq_cafe.jpg" data-alt="눈눈이 카페 &amp; 디저트 24종 대표 컷"><img src="assets/ogq_cafe.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 카페 &amp; 디저트 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">카페 도착부터 메뉴 고민, 첫 모금, 디저트 사진, 홈카페·홈베이킹까지 — 카페와 디저트 포스팅에 쓰는 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 카페 &amp; 디저트 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-line" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_line_full.jpg" width="1200" height="1821" alt="눈눈이 손그림 라인모음 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 손그림 라인모음 24종 전체 미리보기 보기" data-src="assets/ogq_line_full.jpg" data-alt="눈눈이 손그림 라인모음 24종 전체 미리보기"><img src="assets/ogq_line_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 손그림 라인모음 24종 대표 컷 보기" data-src="assets/ogq_line.jpg" data-alt="눈눈이 손그림 라인모음 24종 대표 컷"><img src="assets/ogq_line.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 손그림 라인모음 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">블로그 문단 사이를 예쁘게 나눠 주는 손그림 구분선 24종. 리본·벚꽃·들꽃·클로버·당근·티컵·별·하트를 파스텔 수채로 담았어요.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 손그림 라인모음 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-reaction" hidden>
+        <figure class="g-main"><img class="main-img" src="assets/ogq_reaction_full.jpg" width="1200" height="968" alt="눈눈이 하루 리액션 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 하루 리액션 24종 전체 미리보기 보기" data-src="assets/ogq_reaction_full.jpg" data-alt="눈눈이 하루 리액션 24종 전체 미리보기"><img src="assets/ogq_reaction_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 하루 리액션 24종 대표 컷 보기" data-src="assets/ogq_reaction.jpg" data-alt="눈눈이 하루 리액션 24종 대표 컷"><img src="assets/ogq_reaction.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 하루 리액션 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">좋아! · 고마워 · 최고야! 같은 기분 좋은 순간부터 힘들어 · 배고파 · 졸려까지, 하루에 한 번은 쓰는 짧은 한마디 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 하루 리액션 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-review" hidden>
+        <figure class="g-main is-portrait"><img class="main-img" src="assets/ogq_review_full.jpg" width="1200" height="1821" alt="눈눈이 리뷰 필수 스티커 24종 전체 미리보기"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="눈눈이 리뷰 필수 스티커 24종 전체 미리보기 보기" data-src="assets/ogq_review_full.jpg" data-alt="눈눈이 리뷰 필수 스티커 24종 전체 미리보기"><img src="assets/ogq_review_full.jpg" alt="" loading="lazy"></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="눈눈이 리뷰 필수 스티커 24종 대표 컷 보기" data-src="assets/ogq_review.jpg" data-alt="눈눈이 리뷰 필수 스티커 24종 대표 컷"><img src="assets/ogq_review.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">눈눈이 리뷰 필수 스티커 24종</h2>
+          <p class="p-ko">OGQ 마켓 스티커 · 24종 · 투명 PNG</p>
+          <p class="p-price soon">출시 준비 중</p>
+          <p class="p-desc">01~08 단계 넘버링, 체크·별점, 협찬 고지, 맛집 리뷰 문구까지 — 실전 포스팅에 바로 쓰는 리뷰 필수 24종.</p>
+          <ul class="p-list">
+            <li>스티커 24종 + 대표·탭 이미지</li>
+            <li>740 × 640px · 투명 PNG · 300dpi</li>
+            <li>순백 7px 다이컷 · 개구체 손글씨</li>
+            <li>AI 활용 일부 (OGQ 등록 문구에 표기)</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://ogqmarket.naver.com/creators/leenunnun">OGQ 마켓 작가 페이지</a>
+            <p class="p-note">OGQ 마켓 등록을 준비 중이에요. 출시되면 이 페이지에 바로 올라옵니다.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 눈눈이 리뷰 필수 스티커 24종 스티커 소개를 수정해줘">이 스티커 세트 소개 수정 요청</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-wrapping" hidden>
+        <div class="g-main wrap-main">
+          <div class="wrap-in"><span class="wrap-k">Coming Soon</span><span class="wrap-sub">이눈눈 포장지 컬렉션 준비 중</span></div>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title">이눈눈 포장지 컬렉션</h2>
+          <p class="p-ko">Wrapping Paper · 포장지</p>
+          <p class="p-price soon">Coming soon</p>
+          <p class="p-desc">선물 포장에 바로 쓰는 이눈눈 포장지 컬렉션을 준비하고 있어요. 눈눈이 하우스와 여섯 식구들, 계절 패턴을 담은 디자인으로 곧 찾아뵐게요.</p>
+          <ul class="p-list">
+            <li>디자인 포장지 · 출시 준비 중</li>
+            <li>출시되면 이 페이지에 바로 올라와요</li>
+            <li>원하는 디자인이 있으면 아래 버튼으로 알려 주세요</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="prompt:이눈눈 브랜드 홈의 포장지 컬렉션이 나오면 알려줘. 보고 싶은 디자인은 눈눈이 하우스 포장지야">포장지 출시 알림 요청</a>
+            <p class="p-note">요청을 보내면 출시를 준비해 드려요.</p>
+          </div>
+        </div>
+      </section>
+
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="sheet-close-b" type="button" data-close-sheet>닫기</button>
+    </div>
+    <button class="zoom-reset sheet-zoom-reset" id="sheetZoomReset" type="button" hidden aria-label="확대한 상세 화면 되돌리기">
+      <b id="sheetZoomCur">1×</b> 되돌리기
+    </button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="lb-bar">
+    <span class="lb-cap">두 손가락으로 벌려 확대 · 이미지를 탭하면 2배 / 원복</span>
+    <button class="lb-close" id="lightboxClose" type="button" aria-label="확대 보기 닫기">닫기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lightboxStage">
+    <img id="lightboxImg" alt="" draggable="false">
+  </div>
+  <div class="lb-tools" role="group" aria-label="확대 조절">
+    <button class="lb-tool" id="lbZoomOut" type="button" aria-label="축소">−</button>
+    <button class="lb-tool lb-tool-reset" id="lbZoomReset" type="button" aria-label="원래 크기로">1×</button>
+    <button class="lb-tool" id="lbZoomIn" type="button" aria-label="확대">+</button>
+  </div>
+</div>
+
+<button class="zoom-reset" id="mainZoomReset" type="button" hidden aria-label="확대한 화면 되돌리기">
+  <b id="mainZoomCur">1×</b> 되돌리기
+</button>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  var overlay = document.getElementById('overlay');
+  var sheetScroll = document.getElementById('sheetScroll');
+  var closeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-close-sheet]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var lastFocus = null;
+
+  /* ---- lightbox: JS pinch zoom (1x–4x), drag pan, tap/double-tap, +/−/1× tools ---- */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbStage = document.getElementById('lightboxStage');
+  var lbClose = document.getElementById('lightboxClose');
+  var lbZoomInBtn = document.getElementById('lbZoomIn');
+  var lbZoomOutBtn = document.getElementById('lbZoomOut');
+  var lbZoomResetBtn = document.getElementById('lbZoomReset');
+  var lbOpen = false;
+
+  var LB_MIN = 1, LB_MAX = 4;
+  var lbScale = 1, lbTx = 0, lbTy = 0;
+  var lbPinching = false, lbPanning = false;
+  var lbStart = null, lbPan = null, lbTap = null;
+  var lbTapTimer = null, lbLastTap = 0, lbAnimTimer = null;
+
+  function lbDist(t){
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx*dx + dy*dy) || 1;
+  }
+  function lbMid(t){
+    return { x:(t[0].clientX + t[1].clientX) / 2, y:(t[0].clientY + t[1].clientY) / 2 };
+  }
+  /* layout centre of the (untransformed) image = centre of the stage content box, since the image fits and flex-centres */
+  function lbCenter(){
+    var sr = lbStage.getBoundingClientRect();
+    var cs = getComputedStyle(lbStage);
+    var bl = parseFloat(cs.borderLeftWidth) || 0, br = parseFloat(cs.borderRightWidth) || 0;
+    var bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
+    var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+    var pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+    var x = sr.left + bl + pl + (sr.width - bl - br - pl - pr) / 2;
+    var y = sr.top + bt + pt + (sr.height - bt - bb - pt - pb) / 2;
+    return { x: x, y: y };
+  }
+  function lbClamp(){
+    if(lbScale <= 1.0005){ lbScale = 1; lbTx = 0; lbTy = 0; return; }
+    if(lbScale > LB_MAX) lbScale = LB_MAX;
+    var maxX = Math.max(0, (lbImg.offsetWidth * lbScale - lbStage.clientWidth) / 2);
+    var maxY = Math.max(0, (lbImg.offsetHeight * lbScale - lbStage.clientHeight) / 2);
+    lbTx = Math.max(-maxX, Math.min(maxX, lbTx));
+    lbTy = Math.max(-maxY, Math.min(maxY, lbTy));
+  }
+  function lbUpdateTools(){
+    var z = lbScale > 1.0005;
+    if(lbZoomOutBtn) lbZoomOutBtn.disabled = !z;
+    if(lbZoomResetBtn) lbZoomResetBtn.disabled = !z;
+    if(lbZoomInBtn) lbZoomInBtn.disabled = lbScale >= LB_MAX - 0.001;
+  }
+  function lbApply(anim){
+    clearTimeout(lbAnimTimer);
+    if(anim) lbImg.classList.add('is-anim'); else lbImg.classList.remove('is-anim');
+    lbImg.style.transform = 'translate3d(' + (Math.round(lbTx * 100) / 100) + 'px,' + (Math.round(lbTy * 100) / 100) + 'px,0) scale(' + (Math.round(lbScale * 1000) / 1000) + ')';
+    lbUpdateTools();
+    if(anim && lbScale <= 1.0005){
+      lbAnimTimer = setTimeout(function(){
+        lbImg.classList.remove('is-anim');
+        lbImg.style.transform = '';
+      }, 240);
+    }
+  }
+  function lbReset(anim){
+    clearTimeout(lbTapTimer); lbTapTimer = null; lbLastTap = 0;
+    lbPinching = false; lbPanning = false; lbStart = null; lbPan = null;
+    if(lbScale <= 1.0005 && lbTx === 0 && lbTy === 0){
+      clearTimeout(lbAnimTimer);
+      lbImg.classList.remove('is-anim');
+      lbImg.style.transform = '';
+      lbUpdateTools();
+      return;
+    }
+    lbScale = 1; lbTx = 0; lbTy = 0;
+    lbApply(anim);
+  }
+  function lbToggleAt(x, y){
+    if(!lbOpen) return;
+    if(lbScale > 1.0005){ lbReset(true); return; }
+    var ns = 2;
+    var c = lbCenter();
+    var mx = (x == null ? c.x : x) - c.x;
+    var my = (y == null ? c.y : y) - c.y;
+    lbTx = mx * (1 - ns);
+    lbTy = my * (1 - ns);
+    lbScale = ns;
+    lbClamp();
+    lbApply(true);
+  }
+  function lbHandleTap(x, y){
+    if(!lbOpen) return;
+    var now = Date.now();
+    if(lbTapTimer && now - lbLastTap < 340){
+      clearTimeout(lbTapTimer); lbTapTimer = null; lbLastTap = 0;
+      lbToggleAt(x, y);
+    } else {
+      lbLastTap = now;
+      lbTapTimer = setTimeout(function(){
+        lbTapTimer = null; lbLastTap = 0;
+        lbToggleAt(x, y);
+      }, 280);
+    }
+  }
+  function lbZoomStep(f){
+    if(!lbOpen) return;
+    var ns = Math.max(LB_MIN, Math.min(LB_MAX, lbScale * f));
+    if(Math.abs(ns - lbScale) < 0.001) return;
+    var k = ns / lbScale;
+    lbTx = lbTx * k;
+    lbTy = lbTy * k;
+    lbScale = ns;
+    lbClamp();
+    lbApply(true);
+  }
+
+  /* two-finger pinch on the lightbox stage */
+  lbStage.addEventListener('touchstart', function(e){
+    if(!lbOpen) return;
+    if(e.touches.length === 2){
+      e.preventDefault();
+      clearTimeout(lbAnimTimer); lbImg.classList.remove('is-anim');
+      clearTimeout(lbTapTimer); lbTapTimer = null; lbLastTap = 0;
+      var c = lbCenter();
+      var m = lbMid(e.touches);
+      lbPinching = true; lbPanning = false; lbTap = null;
+      lbStart = { c:c, s0:lbScale, tx0:lbTx, ty0:lbTy, d0:lbDist(e.touches), mx0:m.x - c.x, my0:m.y - c.y };
+    } else if(e.touches.length === 1){
+      clearTimeout(lbAnimTimer); lbImg.classList.remove('is-anim');
+      if(lbTapTimer){ clearTimeout(lbTapTimer); lbTapTimer = null; lbLastTap = 0; }
+      var t0 = e.touches[0];
+      lbTap = { x:t0.clientX, y:t0.clientY, t:Date.now(), moved:false, pinch:false };
+      if(lbScale > 1.0005){
+        lbPinching = false; lbPanning = true;
+        lbPan = { x:t0.clientX, y:t0.clientY, tx0:lbTx, ty0:lbTy };
+      } else {
+        lbPinching = false; lbPanning = false;
+      }
+    }
+  }, { passive:false });
+
+  lbStage.addEventListener('touchmove', function(e){
+    if(!lbOpen) return;
+    if(e.touches.length === 2 && lbPinching && lbStart){
+      e.preventDefault();
+      var ns = lbStart.s0 * (lbDist(e.touches) / lbStart.d0);
+      ns = Math.max(LB_MIN, Math.min(LB_MAX, ns));
+      var m = lbMid(e.touches);
+      var k = ns / lbStart.s0;
+      lbTx = (m.x - lbStart.c.x) - k * (lbStart.mx0 - lbStart.tx0);
+      lbTy = (m.y - lbStart.c.y) - k * (lbStart.my0 - lbStart.ty0);
+      lbScale = ns;
+      lbClamp();
+      lbApply(false);
+    } else if(e.touches.length === 1 && lbPanning && lbScale > 1.0005){
+      e.preventDefault();
+      var dx = e.touches[0].clientX - lbPan.x;
+      var dy = e.touches[0].clientY - lbPan.y;
+      if(lbTap && Math.abs(dx) + Math.abs(dy) > 8) lbTap.moved = true;
+      lbTx = lbPan.tx0 + dx;
+      lbTy = lbPan.ty0 + dy;
+      lbClamp();
+      lbApply(false);
+    } else if(e.touches.length === 1 && lbTap){
+      if(Math.abs(e.touches[0].clientX - lbTap.x) + Math.abs(e.touches[0].clientY - lbTap.y) > 10) lbTap.moved = true;
+    }
+  }, { passive:false });
+
+  lbStage.addEventListener('touchend', function(e){
+    if(!lbOpen) return;
+    if(e.touches.length === 0){
+      var wasPinch = lbPinching;
+      lbPinching = false; lbPanning = false; lbStart = null; lbPan = null;
+      var isTap = !!(lbTap && !lbTap.moved && !lbTap.pinch && !wasPinch && Date.now() - lbTap.t < 450);
+      if(isTap){
+        e.preventDefault();
+        var ct = e.changedTouches && e.changedTouches[0];
+        lbHandleTap(ct ? ct.clientX : null, ct ? ct.clientY : null);
+      } else if(lbScale <= 1.0005){
+        lbReset(true);
+      }
+      lbTap = null;
+    } else if(e.touches.length === 1 && lbPinching){
+      lbPinching = false;
+      if(lbTap) lbTap.pinch = true;
+      if(lbScale > 1.0005){
+        var t1 = e.touches[0];
+        lbPanning = true;
+        lbPan = { x:t1.clientX, y:t1.clientY, tx0:lbTx, ty0:lbTy };
+      }
+    }
+  }, { passive:false });
+
+  lbStage.addEventListener('touchcancel', function(e){
+    lbPinching = false; lbPanning = false; lbStart = null; lbPan = null; lbTap = null;
+  });
+
+  /* desktop / mouse helpers: wheel zoom and click-tap toggle */
+  lbStage.addEventListener('wheel', function(e){
+    if(!lbOpen) return;
+    e.preventDefault();
+    lbZoomStep(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+  }, { passive:false });
+
+  if(lbZoomInBtn) lbZoomInBtn.addEventListener('click', function(e){ e.stopPropagation(); lbZoomStep(1.5); });
+  if(lbZoomOutBtn) lbZoomOutBtn.addEventListener('click', function(e){ e.stopPropagation(); lbZoomStep(1 / 1.5); });
+  if(lbZoomResetBtn) lbZoomResetBtn.addEventListener('click', function(e){ e.stopPropagation(); lbReset(true); });
+  lbUpdateTools();
+
+  function openLightbox(src, alt){
+    if(!src) return;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbReset(false);
+    lightbox.hidden = false;
+    lbOpen = true;
+    lbClose.focus({preventScroll:true});
+  }
+
+  function closeLightbox(){
+    if(!lbOpen) return;
+    lbReset(false);
+    lbOpen = false;
+    lightbox.hidden = true;
+    lbImg.removeAttribute('src');
+    if(!overlay.hidden && closeBtns[0]) closeBtns[0].focus({preventScroll:true});
+  }
+
+  lbClose.addEventListener('click', function(e){ e.stopPropagation(); closeLightbox(); });
+  lightbox.addEventListener('click', function(e){
+    if(e.target === lbImg){ lbHandleTap(e.clientX, e.clientY); return; }
+    if(e.target.closest('.lb-bar') || e.target.closest('.lb-tools')) return;
+    if(e.target === lbStage || e.target === lightbox){
+      if(lbScale > 1.0005){ lbReset(true); } else { closeLightbox(); }
+      return;
+    }
+    closeLightbox();
+  });
+
+  function openSheet(id){
+    var target = document.getElementById(id);
+    if(!target) return;
+    if(typeof resetMainZoom === 'function') resetMainZoom();
+    if(typeof resetSheetZoom === 'function') resetSheetZoom();
+    if(overlay.hidden){ lastFocus = document.activeElement; }
+    panels.forEach(function(p){ p.hidden = (p !== target); });
+    var firstThumb = target.querySelector('.g-thumb');
+    var mainImg = target.querySelector('.main-img');
+    if(firstThumb && mainImg){
+      mainImg.src = firstThumb.getAttribute('data-src');
+      var firstAlt = firstThumb.getAttribute('data-alt');
+      if(firstAlt){ mainImg.alt = firstAlt; }
+      target.querySelectorAll('.g-thumb').forEach(function(t){
+        t.setAttribute('aria-pressed', t === firstThumb ? 'true' : 'false');
+      });
+    }
+    var fig = target.querySelector('.g-main');
+    if(fig && fig.querySelector('img') && !target.querySelector('.zoom-hint')){
+      var hint = document.createElement('p');
+      hint.className = 'zoom-hint';
+      hint.textContent = '두 손가락으로 벌려 확대 · 이미지를 누르면 크게 볼 수 있어요';
+      fig.parentNode.insertBefore(hint, fig.nextSibling);
+    }
+    overlay.hidden = false;
+    document.body.classList.add('is-locked');
+    sheetScroll.scrollTop = 0;
+    closeBtns[0].focus({preventScroll:true});
+  }
+
+  function closeSheet(){
+    if(overlay.hidden) return;
+    closeLightbox();
+    if(typeof resetSheetZoom === 'function') resetSheetZoom();
+    overlay.hidden = true;
+    panels.forEach(function(p){ p.hidden = true; });
+    document.body.classList.remove('is-locked');
+    if(lastFocus && lastFocus.focus){ lastFocus.focus({preventScroll:true}); }
+    lastFocus = null;
+  }
+
+  var downOnOverlay = false;
+  overlay.addEventListener('pointerdown', function(e){ downOnOverlay = (e.target === overlay); });
+  overlay.addEventListener('click', function(e){
+    if(e.target === overlay && downOnOverlay){ closeSheet(); return; }
+    var thumb = e.target.closest('.g-thumb');
+    if(thumb){
+      var panel = thumb.closest('.panel');
+      var main = panel.querySelector('.main-img');
+      if(!main) return;
+      main.src = thumb.getAttribute('data-src');
+      var alt = thumb.getAttribute('data-alt');
+      if(alt){ main.alt = alt; }
+      panel.querySelectorAll('.g-thumb').forEach(function(t){
+        t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false');
+      });
+      return;
+    }
+    var gm = e.target.closest('.g-main');
+    if(gm && e.target.closest('.main-img')){
+      var mi = gm.querySelector('.main-img');
+      if(mi) openLightbox(mi.getAttribute('src'), mi.getAttribute('alt'));
+    }
+  });
+
+  closeBtns.forEach(function(b){ b.addEventListener('click', closeSheet); });
+
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-open]');
+    if(!opener) return;
+    openSheet(opener.getAttribute('data-open'));
+    var house = opener.getAttribute('data-house');
+    if(house){
+      var hit = document.querySelector('#panel-house .g-thumb[data-house="' + house + '"]');
+      if(hit) hit.click();
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(lbOpen){ closeLightbox(); }
+      else if(!overlay.hidden){ closeSheet(); }
+      else if(drawer && !drawer.hidden){ closeDrawer(true); }
+    }
+  });
+
+  /* ---- menu drawer (left ☰) ---- */
+  var drawer = document.getElementById('drawer');
+  var drawerBack = document.getElementById('drawerBack');
+  var drawerCloseBtn = document.getElementById('drawerClose');
+  var menuBtn = document.getElementById('menuBtn');
+  var storeToggle = document.getElementById('storeToggle');
+  var storeSub = document.getElementById('storeSub');
+  var drawerTimer = null;
+
+  function openDrawer(){
+    if(!drawer || (!drawer.hidden && drawer.classList.contains('is-open'))) return;
+    clearTimeout(drawerTimer);
+    if(typeof resetMainZoom === 'function') resetMainZoom();
+    drawer.hidden = false;
+    drawerBack.hidden = false;
+    void drawer.offsetWidth;
+    drawer.classList.add('is-open');
+    drawerBack.classList.add('is-open');
+    document.body.classList.add('is-locked');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    drawerCloseBtn.focus({preventScroll:true});
+  }
+  function closeDrawer(focusBack){
+    if(!drawer || drawer.hidden) return;
+    drawer.classList.remove('is-open');
+    drawerBack.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    clearTimeout(drawerTimer);
+    drawerTimer = setTimeout(function(){
+      drawer.hidden = true;
+      drawerBack.hidden = true;
+    }, 290);
+    if(focusBack) menuBtn.focus({preventScroll:true});
+  }
+  if(menuBtn) menuBtn.addEventListener('click', openDrawer);
+  if(drawerCloseBtn) drawerCloseBtn.addEventListener('click', function(){ closeDrawer(true); });
+  if(drawerBack) drawerBack.addEventListener('click', function(){ closeDrawer(true); });
+  if(storeToggle && storeSub){
+    storeToggle.addEventListener('click', function(){
+      var isOpen = storeToggle.getAttribute('aria-expanded') === 'true';
+      storeToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      storeSub.hidden = isOpen;
+    });
+  }
+
+  /* ---- category filter + live search ---- */
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.cattile'));
+  var grid = document.getElementById('grid');
+  var items = Array.prototype.slice.call(grid.querySelectorAll('[data-cat]'));
+  var titleEl = document.getElementById('catalogTitle');
+  var descEl = document.getElementById('catalogDesc');
+  var countEl = document.getElementById('catalogCount');
+  var statusEl = document.getElementById('filterStatus');
+  var catalog = document.getElementById('catalog');
+  var storySection = document.getElementById('our-story');
+  var headEl = document.querySelector('.site-head');
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var searchClear = document.getElementById('searchClear');
+  var searchCount = document.getElementById('searchCount');
+  var emptyState = document.getElementById('emptyState');
+  var emptyQuery = document.getElementById('emptyQuery');
+  var emptyClear = document.getElementById('emptyClear');
+  var activeCat = 'all';
+  var query = '';
+
+  var CATS = {
+    all:{ko:'전체',en:'All',desc:'이눈눈의 모든 상품과 식구들을 한눈에 모았습니다.'},
+    goods:{ko:'굿즈',en:'Goods',desc:'마플샵에서 판매 중인 이눈눈 공식 굿즈 — 문구, 리빙, 아크릴, 의류까지.'},
+    digital:{ko:'디지털',en:'Digital',desc:'검로드에서 바로 내려받는 2027 달력과 배경화면·아이콘 세트.'},
+    prints:{ko:'아트 프린트',en:'Prints',desc:'여섯 마리가 각자의 방에서 보내는 느린 하루 — House of Six 아트 포스터 6종. 출시 준비 중.'},
+    stickers:{ko:'스티커',en:'Stickers',desc:'네이버 OGQ 마켓의 눈눈이 스티커 세트 24종. 새 세트는 심사를 거쳐 순차 공개됩니다.'},
+    wrapping:{ko:'포장지',en:'Wrapping',desc:'이눈눈 포장지 컬렉션을 준비하고 있습니다.'},
+    six:{ko:'눈눈 식구들',en:'Six',desc:'여섯 마리 눈눈이를 소개합니다.'}
+  };
+
+  function normText(str){
+    var out = String(str || '');
+    if(out.normalize) out = out.normalize('NFC');
+    return out.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function buildIndex(){
+    items.forEach(function(it){
+      var parts = [it.textContent];
+      var cat = it.getAttribute('data-cat');
+      if(CATS[cat]) parts.push(CATS[cat].ko + ' ' + CATS[cat].en);
+      var panel = it.getAttribute('data-open') ? document.getElementById(it.getAttribute('data-open')) : null;
+      if(panel){
+        parts.push(panel.textContent);
+        Array.prototype.forEach.call(panel.querySelectorAll('img[alt]'), function(im){
+          parts.push(im.getAttribute('alt') || '');
+        });
+      }
+      it.__search = normText(parts.join(' '));
+    });
+  }
+  function matchesQuery(el, q){
+    var tokens = q.split(' ').filter(Boolean);
+    for(var i = 0; i < tokens.length; i++){
+      if((el.__search || '').indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function applyFilter(opts){
+    opts = opts || {};
+    var q = normText(query);
+    var cleanQ = query.replace(/\s+/g, ' ').trim();
+    var shown = 0;
+    items.forEach(function(it){
+      var inCat = (activeCat === 'all' || it.getAttribute('data-cat') === activeCat);
+      var show = q ? matchesQuery(it, q) : inCat;
+      it.hidden = !show;
+      if(show) shown++;
+    });
+    if(searchClear) searchClear.hidden = !query;
+    if(searchCount){
+      if(q){ searchCount.hidden = false; searchCount.textContent = shown + '개'; }
+      else { searchCount.hidden = true; searchCount.textContent = ''; }
+    }
+    if(q){
+      titleEl.innerHTML = '검색 결과 <span class="sec-en">Search</span>';
+      descEl.textContent = '‘' + cleanQ + '’에 맞는 상품을 찾았습니다.';
+      countEl.textContent = shown + '개';
+      statusEl.textContent = '검색어 ' + cleanQ + ', ' + shown + '개 상품';
+    } else {
+      var meta = CATS[activeCat];
+      titleEl.innerHTML = meta.ko + ' <span class="sec-en">' + meta.en + '</span>';
+      descEl.textContent = meta.desc;
+      countEl.textContent = shown + '개';
+      statusEl.textContent = meta.ko + ' ' + meta.en + ' 카테고리, ' + shown + '개 상품';
+    }
+    if(emptyState){
+      var noHit = !!(q && shown === 0);
+      emptyState.hidden = !noHit;
+      if(noHit && emptyQuery) emptyQuery.textContent = cleanQ;
+    }
+    if(opts.scroll){
+      var headH = headEl ? headEl.offsetHeight : 0;
+      var rect = catalog.getBoundingClientRect();
+      if(opts.force || rect.top < headH + 6 || rect.top > window.innerHeight * 0.45){
+        var y = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headH - 10;
+        try{ window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }catch(err){ window.scrollTo(0, Math.max(0, y)); }
+      }
+    }
+  }
+
+  function setCategory(cat, opts){
+    opts = opts || {};
+    if(!CATS[cat]) cat = 'all';
+    activeCat = cat;
+    cats.forEach(function(c){
+      var on = c.getAttribute('data-cat') === cat;
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+      c.tabIndex = on ? 0 : -1;
+    });
+    if(opts.clearSearch){
+      query = '';
+      if(searchInput) searchInput.value = '';
+      if(searchClear) searchClear.hidden = true;
+    }
+    try{ sessionStorage.setItem('leenunnun_cat', cat); }catch(err){}
+    applyFilter({scroll: opts.scroll, force: opts.force});
+  }
+
+  function clearSearch(focus){
+    query = '';
+    if(searchInput) searchInput.value = '';
+    applyFilter({});
+    if(focus && searchInput) searchInput.focus({preventScroll:true});
+  }
+
+  function scrollToSection(el){
+    if(!el) return;
+    var headH = headEl ? headEl.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - headH - 8;
+    try{ window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }catch(err){ window.scrollTo(0, Math.max(0, y)); }
+  }
+
+  cats.forEach(function(c){
+    c.addEventListener('click', function(){
+      if(typeof resetMainZoom === 'function') resetMainZoom();
+      setCategory(c.getAttribute('data-cat'), {scroll:true, force:true, clearSearch:true});
+      closeDrawer(false);
+    });
+  });
+  tiles.forEach(function(t){
+    t.addEventListener('click', function(){
+      if(typeof resetMainZoom === 'function') resetMainZoom();
+      setCategory(t.getAttribute('data-goto'), {scroll:true, force:true, clearSearch:true});
+    });
+  });
+  cats.forEach(function(c, i){
+    c.addEventListener('keydown', function(e){
+      var ni = -1;
+      if(e.key === 'ArrowDown' || e.key === 'ArrowRight') ni = (i + 1) % cats.length;
+      else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft') ni = (i - 1 + cats.length) % cats.length;
+      else if(e.key === 'Home') ni = 0;
+      else if(e.key === 'End') ni = cats.length - 1;
+      if(ni >= 0){
+        e.preventDefault();
+        cats[ni].focus();
+        setCategory(cats[ni].getAttribute('data-cat'), {scroll:true, force:true, clearSearch:true});
+      }
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', function(){
+      query = searchInput.value || '';
+      applyFilter({});
+    });
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        searchInput.blur();
+        applyFilter({scroll:true, force:true});
+      }
+    });
+  }
+  if(searchForm){
+    searchForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(searchInput) searchInput.blur();
+      applyFilter({scroll:true, force:true});
+    });
+  }
+  if(searchClear){
+    searchClear.addEventListener('click', function(){ clearSearch(true); });
+  }
+  if(emptyClear){
+    emptyClear.addEventListener('click', function(){
+      clearSearch(false);
+      applyFilter({scroll:true, force:true});
+    });
+  }
+
+  /* ---- hero carousel: auto-rotating slides, swipe, arrows, dots ---- */
+  var hero = document.getElementById('hero');
+  var heroTrack = document.getElementById('heroTrack');
+  var heroPrev = document.getElementById('heroPrev');
+  var heroNext = document.getElementById('heroNext');
+  var heroDotsEl = document.getElementById('heroDots');
+  var slides = heroTrack ? Array.prototype.slice.call(heroTrack.querySelectorAll('.slide')) : [];
+  var slideCount = slides.length;
+  var heroIndex = 0;
+  var heroTimer = null;
+  var HERO_MS = 4500;
+  var heroInView = true;
+  var heroDragging = false;
+  var dragX0 = 0, dragY0 = 0, dragDx = 0, dragAxis = null;
+  var dotBtns = [];
+  var heroSuppressClick = false, heroSuppressTimer = null;
+  var heroTapBtn = null, heroTapX0 = 0, heroTapY0 = 0, heroTapT0 = 0, heroTapFiredAt = 0;
+  function heroSuppress(){
+    heroSuppressClick = true;
+    clearTimeout(heroSuppressTimer);
+    heroSuppressTimer = setTimeout(function(){ heroSuppressClick = false; }, 400);
+  }
+  /* one action for the plain click and the touch tap fallback, so a slide never needs two taps */
+  function runSlideTap(btn){
+    if(!btn) return false;
+    var secId = btn.getAttribute('data-slide-section');
+    if(secId){
+      var secEl = document.getElementById(secId);
+      if(secEl) scrollToSection(secEl);
+      return true;
+    }
+    var catId = btn.getAttribute('data-slide-cat');
+    if(catId){
+      if(typeof resetMainZoom === 'function') resetMainZoom();
+      setCategory(catId, {scroll:true, force:true, clearSearch:true});
+      return true;
+    }
+    var openId = btn.getAttribute('data-open');
+    if(openId){ openSheet(openId); return true; }
+    return false;
+  }
+
+  function heroApply(){
+    if(!hero || !heroTrack) return;
+    var w = hero.clientWidth || 1;
+    heroTrack.style.transform = 'translate3d(' + (-(heroIndex * w)) + 'px,0,0)';
+  }
+  function heroDotsUpdate(){
+    dotBtns.forEach(function(d, i){
+      var on = i === heroIndex;
+      d.classList.toggle('is-on', on);
+      if(on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  function heroGoTo(next, byUser){
+    if(!slideCount) return;
+    heroIndex = ((next % slideCount) + slideCount) % slideCount;
+    heroApply();
+    heroDotsUpdate();
+    if(byUser) heroStart();
+  }
+  function heroPaused(){
+    if(document.hidden) return true;
+    if(!heroInView) return true;
+    if(!overlay.hidden) return true;
+    if(lbOpen) return true;
+    if(drawer && !drawer.hidden) return true;
+    if(heroDragging) return true;
+    if(document.body.classList.contains('is-mzoomed')) return true;
+    return false;
+  }
+  function heroStart(){
+    if(!slideCount) return;
+    clearInterval(heroTimer);
+    heroTimer = setInterval(function(){
+      if(heroPaused()) return;
+      heroIndex = (heroIndex + 1) % slideCount;
+      heroApply();
+      heroDotsUpdate();
+    }, HERO_MS);
+  }
+  if(hero && heroTrack && slideCount){
+    for(var hi = 0; hi < slideCount; hi++){
+      (function(k){
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'hero-dot';
+        d.setAttribute('aria-label', (k + 1) + ' / ' + slideCount + ' 소식 보기');
+        d.addEventListener('click', function(){ heroGoTo(k, true); });
+        heroDotsEl.appendChild(d);
+        dotBtns.push(d);
+      })(hi);
+    }
+    if(heroPrev) heroPrev.addEventListener('click', function(){ heroGoTo(heroIndex - 1, true); });
+    if(heroNext) heroNext.addEventListener('click', function(){ heroGoTo(heroIndex + 1, true); });
+
+    /* swipe with one finger; a still finger is a tap that opens the slide's link; vertical gestures still scroll the page */
+    heroTrack.addEventListener('touchstart', function(e){
+      if(e.touches.length > 1){
+        if(heroDragging){
+          heroDragging = false; dragAxis = null; dragDx = 0;
+          hero.classList.remove('is-dragging');
+          heroApply();
+        }
+        heroTapBtn = null;
+        return;
+      }
+      if(document.body.classList.contains('is-mzoomed')){ heroTapBtn = null; return; }
+      heroSuppressClick = false;
+      clearTimeout(heroSuppressTimer);
+      heroDragging = true; dragAxis = null; dragDx = 0;
+      dragX0 = e.touches[0].clientX; dragY0 = e.touches[0].clientY;
+      heroTapX0 = dragX0; heroTapY0 = dragY0; heroTapT0 = Date.now();
+      heroTapBtn = (e.target && e.target.closest) ? e.target.closest('.slide-tap') : null;
+      if(!heroTapBtn && slides[heroIndex]) heroTapBtn = slides[heroIndex].querySelector('.slide-tap');
+      clearInterval(heroTimer);
+    }, {passive:true});
+    heroTrack.addEventListener('touchmove', function(e){
+      if(!heroDragging || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - dragX0;
+      var dy = e.touches[0].clientY - dragY0;
+      if(!dragAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
+        dragAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      }
+      if(dragAxis !== 'x') return;
+      dragDx = dx;
+      hero.classList.add('is-dragging');
+      var w = hero.clientWidth || 1;
+      heroTrack.style.transform = 'translate3d(' + (-(heroIndex * w) + dx) + 'px,0,0)';
+    }, {passive:true});
+    function heroDragEnd(){
+      if(!heroDragging) return;
+      heroDragging = false;
+      hero.classList.remove('is-dragging');
+      var w = hero.clientWidth || 1;
+      var moved = dragAxis === 'x' ? Math.abs(dragDx) : 0;
+      if(dragAxis === 'x' && moved > Math.min(72, w * 0.16)){
+        heroSuppress();
+        heroGoTo(heroIndex + (dragDx < 0 ? 1 : -1), true);
+      } else if(dragAxis === 'x'){
+        /* snapped back after a small drag — only eat the click when it really moved */
+        if(moved > 20) heroSuppress();
+        heroApply();
+        heroStart();
+      } else {
+        /* plain tap: the track never moved, leave its transform alone and resume rotation */
+        heroStart();
+      }
+      dragDx = 0; dragAxis = null;
+    }
+    /* a tap fires its action right on touchend, so finger drift can no longer swallow the click */
+    heroTrack.addEventListener('touchend', function(e){
+      if(e.touches.length !== 0) return;
+      var tp = e.changedTouches && e.changedTouches[0];
+      var wasTap = false;
+      if(heroDragging && heroTapBtn && dragAxis !== 'y' && tp){
+        var ax = Math.abs(tp.clientX - heroTapX0), ay = Math.abs(tp.clientY - heroTapY0);
+        wasTap = (Date.now() - heroTapT0) < 650 && ax < 14 && ay < 14;
+      }
+      var btn = heroTapBtn;
+      heroTapBtn = null;
+      heroDragEnd();
+      if(wasTap && btn){
+        var did = runSlideTap(btn);
+        if(did){
+          heroTapFiredAt = Date.now();
+          if(e.cancelable) e.preventDefault();
+        }
+      }
+    });
+    heroTrack.addEventListener('touchcancel', function(){ heroTapBtn = null; heroDragEnd(); });
+    /* swallow the stray click after a swipe or after a tap already handled on touchend; plain clicks run the same action */
+    hero.addEventListener('click', function(e){
+      var justTapped = heroTapFiredAt && (Date.now() - heroTapFiredAt) < 700;
+      if(heroSuppressClick || justTapped){
+        heroSuppressClick = false;
+        if(justTapped) heroTapFiredAt = 0;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      var tapBtn = (e.target && e.target.closest) ? e.target.closest('.slide-tap') : null;
+      if(tapBtn && runSlideTap(tapBtn)){
+        e.stopPropagation();
+      }
+    }, true);
+
+    heroApply();
+    heroDotsUpdate();
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduceMotion) heroStart();
+
+    window.addEventListener('resize', function(){
+      hero.classList.add('is-dragging');
+      heroApply();
+      clearTimeout(hero.__rz);
+      hero.__rz = setTimeout(function(){ hero.classList.remove('is-dragging'); }, 80);
+    });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ heroInView = en.isIntersecting; });
+      }, {threshold: 0.05}).observe(hero);
+    }
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) heroApply(); });
+  }
+
+  /* slide actions: button/banner → section or category */
+  document.addEventListener('click', function(e){
+    var secBtn = e.target.closest('[data-slide-section]');
+    if(secBtn){
+      var secEl = document.getElementById(secBtn.getAttribute('data-slide-section'));
+      if(secEl) scrollToSection(secEl);
+      return;
+    }
+    var catBtn = e.target.closest('[data-slide-cat]');
+    if(catBtn){
+      if(typeof resetMainZoom === 'function') resetMainZoom();
+      setCategory(catBtn.getAttribute('data-slide-cat'), {scroll:true, force:true, clearSearch:true});
+      return;
+    }
+  });
+
+  /* ---- main page: JS 2-finger pinch zoom (1x–3x) + one-finger pan when zoomed + 1× reset ---- */
+  var MZ_MAX = 3;
+  var mzMain = document.querySelector('main');
+  var mzScale = 1, mzTx = 0, mzTy = 0;
+  var mzPinching = false, mzPanning = false, mzMoved = false;
+  var mzStart = null, mzPan = null;
+  var mzAnimTimer = null, mzSuppressClick = false, mzSuppressTimer = null;
+  var mainZoomReset = document.getElementById('mainZoomReset');
+  var mainZoomCur = document.getElementById('mainZoomCur');
+
+  function mzDist(t){
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx*dx + dy*dy) || 1;
+  }
+  function mzMid(t){
+    return { x:(t[0].clientX + t[1].clientX) / 2, y:(t[0].clientY + t[1].clientY) / 2 };
+  }
+  /* layout (untransformed) top-left of main in viewport coords; exact because transform-origin is 0 0 */
+  function mzOrigin(){
+    var r = mzMain.getBoundingClientRect();
+    return { x: r.left - mzTx, y: r.top - mzTy };
+  }
+  function mzViewport(){
+    var de = document.documentElement;
+    return { w: de.clientWidth || window.innerWidth, h: de.clientHeight || window.innerHeight };
+  }
+  function mzClamp(O){
+    if(mzScale <= 1.0005){ mzScale = 1; mzTx = 0; mzTy = 0; return; }
+    if(mzScale > MZ_MAX) mzScale = MZ_MAX;
+    var vp = mzViewport();
+    var W = mzMain.offsetWidth, H = mzMain.offsetHeight;
+    var minTx = vp.w - W * mzScale - O.x;
+    var maxTx = Math.max(0, O.x) - O.x;
+    mzTx = (minTx > maxTx) ? (minTx + maxTx) / 2 : Math.max(minTx, Math.min(maxTx, mzTx));
+    var minTy = vp.h - H * mzScale - O.y;
+    var maxTy = Math.max(0, O.y) - O.y;
+    mzTy = (minTy > maxTy) ? (minTy + maxTy) / 2 : Math.max(minTy, Math.min(maxTy, mzTy));
+  }
+  function mzUpdateBtn(){
+    var z = mzScale > 1.0005;
+    if(mainZoomReset) mainZoomReset.hidden = !z;
+    if(mainZoomCur) mainZoomCur.textContent = (z ? (Math.round(mzScale * 10) / 10) : 1) + '×';
+  }
+  function mzApply(anim){
+    clearTimeout(mzAnimTimer);
+    if(anim) mzMain.classList.add('is-zoom-anim'); else mzMain.classList.remove('is-zoom-anim');
+    mzMain.style.transform = 'translate3d(' + (Math.round(mzTx * 100) / 100) + 'px,' + (Math.round(mzTy * 100) / 100) + 'px,0) scale(' + (Math.round(mzScale * 1000) / 1000) + ')';
+    if(mzScale > 1.0005) document.body.classList.add('is-mzoomed'); else document.body.classList.remove('is-mzoomed');
+    mzUpdateBtn();
+    if(anim && mzScale <= 1.0005){
+      mzAnimTimer = setTimeout(function(){
+        mzMain.classList.remove('is-zoom-anim');
+        mzMain.style.transform = '';
+      }, 260);
+    }
+  }
+  function resetMainZoom(anim){
+    if(mzScale <= 1.0005 && mzTx === 0 && mzTy === 0){
+      clearTimeout(mzAnimTimer);
+      mzMain.classList.remove('is-zoom-anim');
+      mzMain.style.transform = '';
+      document.body.classList.remove('is-mzoomed');
+      mzUpdateBtn();
+      return;
+    }
+    mzPinching = false; mzPanning = false; mzStart = null; mzPan = null;
+    mzScale = 1; mzTx = 0; mzTy = 0;
+    if(anim){ mzApply(true); }
+    else {
+      clearTimeout(mzAnimTimer);
+      mzMain.classList.remove('is-zoom-anim');
+      mzMain.style.transform = '';
+      document.body.classList.remove('is-mzoomed');
+      mzUpdateBtn();
+    }
+  }
+  function mzSuppress(){
+    mzSuppressClick = true;
+    clearTimeout(mzSuppressTimer);
+    mzSuppressTimer = setTimeout(function(){ mzSuppressClick = false; }, 500);
+  }
+
+  mzMain.addEventListener('touchstart', function(e){
+    if(e.touches.length === 2){
+      e.preventDefault();
+      clearTimeout(mzAnimTimer); mzMain.classList.remove('is-zoom-anim');
+      mzPinching = true; mzPanning = false; mzMoved = true;
+      var O = mzOrigin();
+      var m = mzMid(e.touches);
+      mzStart = {
+        O: O, s0: mzScale, tx0: mzTx, ty0: mzTy,
+        d0: mzDist(e.touches),
+        mx0: m.x - O.x, my0: m.y - O.y
+      };
+    } else if(e.touches.length === 1){
+      mzSuppressClick = false;
+      clearTimeout(mzSuppressTimer);
+      if(mzScale > 1.0005){
+        clearTimeout(mzAnimTimer); mzMain.classList.remove('is-zoom-anim');
+        mzPinching = false; mzPanning = true; mzMoved = false;
+        mzPan = {
+          O: mzOrigin(),
+          x: e.touches[0].clientX, y: e.touches[0].clientY,
+          tx0: mzTx, ty0: mzTy
+        };
+      } else {
+        mzPinching = false; mzPanning = false; mzMoved = false;
+      }
+    }
+  }, { passive:false });
+
+  mzMain.addEventListener('touchmove', function(e){
+    if(e.touches.length === 2 && mzPinching && mzStart){
+      e.preventDefault();
+      var ns = mzStart.s0 * (mzDist(e.touches) / mzStart.d0);
+      ns = Math.max(1, Math.min(MZ_MAX, ns));
+      var m = mzMid(e.touches);
+      var px = (mzStart.mx0 - mzStart.tx0) / mzStart.s0;
+      var py = (mzStart.my0 - mzStart.ty0) / mzStart.s0;
+      mzTx = (m.x - mzStart.O.x) - ns * px;
+      mzTy = (m.y - mzStart.O.y) - ns * py;
+      mzScale = ns;
+      mzClamp(mzStart.O);
+      mzApply(false);
+    } else if(e.touches.length === 1 && mzPanning && mzScale > 1.0005){
+      e.preventDefault();
+      var dx = e.touches[0].clientX - mzPan.x;
+      var dy = e.touches[0].clientY - mzPan.y;
+      if(Math.abs(dx) + Math.abs(dy) > 6) mzMoved = true;
+      mzTx = mzPan.tx0 + dx;
+      mzTy = mzPan.ty0 + dy;
+      mzClamp(mzPan.O);
+      mzApply(false);
+    }
+  }, { passive:false });
+
+  function mzEnd(e){
+    if(e.touches.length === 0){
+      var wasPinch = mzPinching;
+      mzPinching = false; mzPanning = false; mzStart = null; mzPan = null;
+      if(mzScale > 1.0005){
+        mzApply(false);
+        if(mzMoved || wasPinch) mzSuppress();
+      } else {
+        resetMainZoom(true);
+        if(wasPinch || mzMoved) mzSuppress();
+      }
+      mzMoved = false;
+    } else if(e.touches.length === 1 && mzPinching){
+      mzPinching = false;
+      if(mzScale > 1.0005){
+        mzPanning = true; mzMoved = true;
+        mzPan = {
+          O: mzOrigin(),
+          x: e.touches[0].clientX, y: e.touches[0].clientY,
+          tx0: mzTx, ty0: mzTy
+        };
+      }
+    }
+  }
+  mzMain.addEventListener('touchend', mzEnd);
+  mzMain.addEventListener('touchcancel', mzEnd);
+
+  /* swallow the stray click that follows a pinch/pan */
+  mzMain.addEventListener('click', function(e){
+    if(mzSuppressClick){
+      mzSuppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  if(mainZoomReset){
+    mainZoomReset.addEventListener('click', function(e){
+      e.stopPropagation();
+      resetMainZoom(true);
+    });
+  }
+
+  window.addEventListener('resize', function(){
+    if(mzScale > 1.0005){
+      mzClamp(mzOrigin());
+      mzApply(false);
+    }
+  });
+
+  /* ---- detail sheet: JS 2-finger pinch zoom (1x–3x) + one-finger pan when zoomed + 1× reset ---- */
+  var SZ_MAX = 3;
+  var sheetZoom = document.getElementById('sheetZoom');
+  var sheetZoomReset = document.getElementById('sheetZoomReset');
+  var sheetZoomCur = document.getElementById('sheetZoomCur');
+  var szScale = 1, szTx = 0, szTy = 0;
+  var szPinching = false, szPanning = false, szMoved = false;
+  var szStart = null, szPan = null;
+  var szAnimTimer = null, szSuppressClick = false, szSuppressTimer = null;
+
+  function szDist(t){
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx*dx + dy*dy) || 1;
+  }
+  function szMid(t){
+    return { x:(t[0].clientX + t[1].clientX) / 2, y:(t[0].clientY + t[1].clientY) / 2 };
+  }
+  /* layout (untransformed) top-left of the sheet content in viewport coords; exact because transform-origin is 0 0 */
+  function szOrigin(){
+    var r = sheetZoom.getBoundingClientRect();
+    return { x: r.left - szTx, y: r.top - szTy };
+  }
+  /* the visible window of .sheet-scroll: zoomed content is kept covering this rect */
+  function szViewport(){
+    var r = sheetScroll.getBoundingClientRect();
+    return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+  }
+  function szClamp(O){
+    if(szScale <= 1.0005){ szScale = 1; szTx = 0; szTy = 0; return; }
+    if(szScale > SZ_MAX) szScale = SZ_MAX;
+    var V = szViewport();
+    var W = sheetZoom.offsetWidth, H = sheetZoom.offsetHeight;
+    var minTx = V.right - O.x - W * szScale;
+    var maxTx = V.left - O.x;
+    szTx = (minTx > maxTx) ? (minTx + maxTx) / 2 : Math.max(minTx, Math.min(maxTx, szTx));
+    var minTy = V.bottom - O.y - H * szScale;
+    var maxTy = V.top - O.y;
+    szTy = (minTy > maxTy) ? (minTy + maxTy) / 2 : Math.max(minTy, Math.min(maxTy, szTy));
+  }
+  function szUpdateBtn(){
+    var z = szScale > 1.0005;
+    if(sheetZoomReset) sheetZoomReset.hidden = !z;
+    if(sheetZoomCur) sheetZoomCur.textContent = (z ? (Math.round(szScale * 10) / 10) : 1) + '×';
+    if(sheetScroll) sheetScroll.classList.toggle('is-szoomed', z);
+  }
+  function szApply(anim){
+    if(!sheetZoom) return;
+    clearTimeout(szAnimTimer);
+    if(anim) sheetZoom.classList.add('is-sz-anim'); else sheetZoom.classList.remove('is-sz-anim');
+    sheetZoom.style.transform = 'translate3d(' + (Math.round(szTx * 100) / 100) + 'px,' + (Math.round(szTy * 100) / 100) + 'px,0) scale(' + (Math.round(szScale * 1000) / 1000) + ')';
+    szUpdateBtn();
+    if(anim && szScale <= 1.0005){
+      szAnimTimer = setTimeout(function(){
+        sheetZoom.classList.remove('is-sz-anim');
+        sheetZoom.style.transform = '';
+      }, 260);
+    }
+  }
+  function resetSheetZoom(anim){
+    if(!sheetZoom || !sheetScroll) return;
+    if(szScale <= 1.0005 && szTx === 0 && szTy === 0){
+      clearTimeout(szAnimTimer);
+      sheetZoom.classList.remove('is-sz-anim');
+      sheetZoom.style.transform = '';
+      szUpdateBtn();
+      return;
+    }
+    szPinching = false; szPanning = false; szStart = null; szPan = null;
+    szScale = 1; szTx = 0; szTy = 0;
+    if(anim){ szApply(true); }
+    else {
+      clearTimeout(szAnimTimer);
+      sheetZoom.classList.remove('is-sz-anim');
+      sheetZoom.style.transform = '';
+      szUpdateBtn();
+    }
+  }
+  function szSuppress(){
+    szSuppressClick = true;
+    clearTimeout(szSuppressTimer);
+    szSuppressTimer = setTimeout(function(){ szSuppressClick = false; }, 500);
+  }
+
+  if(sheetZoom && sheetScroll){
+    sheetScroll.addEventListener('touchstart', function(e){
+      if(e.touches.length === 2){
+        e.preventDefault();
+        clearTimeout(szAnimTimer); sheetZoom.classList.remove('is-sz-anim');
+        szPinching = true; szPanning = false; szMoved = true;
+        var O = szOrigin();
+        var m = szMid(e.touches);
+        szStart = {
+          O: O, s0: szScale, tx0: szTx, ty0: szTy,
+          d0: szDist(e.touches),
+          mx0: m.x - O.x, my0: m.y - O.y
+        };
+      } else if(e.touches.length === 1){
+        szSuppressClick = false;
+        clearTimeout(szSuppressTimer);
+        if(szScale > 1.0005){
+          clearTimeout(szAnimTimer); sheetZoom.classList.remove('is-sz-anim');
+          szPinching = false; szPanning = true; szMoved = false;
+          szPan = {
+            O: szOrigin(),
+            x: e.touches[0].clientX, y: e.touches[0].clientY,
+            tx0: szTx, ty0: szTy
+          };
+        } else {
+          szPinching = false; szPanning = false; szMoved = false;
+        }
+      }
+    }, { passive:false });
+
+    sheetScroll.addEventListener('touchmove', function(e){
+      if(e.touches.length === 2 && szPinching && szStart){
+        e.preventDefault();
+        var ns = szStart.s0 * (szDist(e.touches) / szStart.d0);
+        ns = Math.max(1, Math.min(SZ_MAX, ns));
+        var m = szMid(e.touches);
+        var px = (szStart.mx0 - szStart.tx0) / szStart.s0;
+        var py = (szStart.my0 - szStart.ty0) / szStart.s0;
+        szTx = (m.x - szStart.O.x) - ns * px;
+        szTy = (m.y - szStart.O.y) - ns * py;
+        szScale = ns;
+        szClamp(szStart.O);
+        szApply(false);
+      } else if(e.touches.length === 1 && szPanning && szScale > 1.0005){
+        e.preventDefault();
+        var dx = e.touches[0].clientX - szPan.x;
+        var dy = e.touches[0].clientY - szPan.y;
+        if(Math.abs(dx) + Math.abs(dy) > 6) szMoved = true;
+        szTx = szPan.tx0 + dx;
+        szTy = szPan.ty0 + dy;
+        szClamp(szPan.O);
+        szApply(false);
+      }
+    }, { passive:false });
+
+    function szEnd(e){
+      if(e.touches.length === 0){
+        var wasPinch = szPinching;
+        szPinching = false; szPanning = false; szStart = null; szPan = null;
+        if(szScale > 1.0005){
+          szApply(false);
+          if(szMoved || wasPinch) szSuppress();
+        } else {
+          resetSheetZoom(true);
+          if(wasPinch || szMoved) szSuppress();
+        }
+        szMoved = false;
+      } else if(e.touches.length === 1 && szPinching){
+        szPinching = false;
+        if(szScale > 1.0005){
+          szPanning = true; szMoved = true;
+          szPan = {
+            O: szOrigin(),
+            x: e.touches[0].clientX, y: e.touches[0].clientY,
+            tx0: szTx, ty0: szTy
+          };
+        }
+      }
+    }
+    sheetScroll.addEventListener('touchend', szEnd);
+    sheetScroll.addEventListener('touchcancel', szEnd);
+
+    /* swallow the stray click that follows a pinch/pan (a plain tap still opens the image or a link) */
+    sheetScroll.addEventListener('click', function(e){
+      if(szSuppressClick){
+        szSuppressClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    sheetScroll.addEventListener('wheel', function(e){
+      if(szScale > 1.0005) e.preventDefault();
+    }, { passive:false });
+
+    if(sheetZoomReset){
+      sheetZoomReset.addEventListener('click', function(e){
+        e.stopPropagation();
+        resetSheetZoom(true);
+      });
+    }
+  }
+
+  /* ---- home: ☰ Home / header wordmark → reset everything, back to top ---- */
+  var homeBtn = document.getElementById('homeBtn');
+  var drawerHome = document.getElementById('drawerHome');
+  var drawerStory = document.getElementById('drawerStory');
+  function goHome(){
+    resetMainZoom();
+    closeLightbox();
+    if(!overlay.hidden) closeSheet();
+    clearSearch(false);
+    setCategory('all', {scroll:false});
+    closeDrawer(false);
+    try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(err){ window.scrollTo(0, 0); }
+  }
+  if(homeBtn) homeBtn.addEventListener('click', goHome);
+  if(drawerHome) drawerHome.addEventListener('click', goHome);
+  if(drawerStory) drawerStory.addEventListener('click', function(){
+    closeDrawer(false);
+    scrollToSection(storySection);
+  });
+
+  /* ---- floating back-to-top ---- */
+  var toTopBtn = document.getElementById('toTop');
+  function updateToTop(){
+    if(!toTopBtn) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if(y > 480) toTopBtn.classList.add('is-on'); else toTopBtn.classList.remove('is-on');
+  }
+  window.addEventListener('scroll', updateToTop, { passive:true });
+  if(toTopBtn){
+    toTopBtn.addEventListener('click', function(){
+      resetMainZoom();
+      try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(err){ window.scrollTo(0, 0); }
+    });
+  }
+  updateToTop();
+
+  buildIndex();
+  var saved = null;
+  try{ saved = sessionStorage.getItem('leenunnun_cat'); }catch(err){}
+  setCategory(saved && CATS[saved] ? saved : 'all', {scroll:false});
+})();
+</script>
+</body>
+</html>
