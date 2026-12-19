@@ -340,6 +340,7 @@ figure{margin:0}
 .g-main{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:#F6F2EF;display:flex;align-items:center;justify-content:center}
 .g-main.is-portrait{aspect-ratio:3/4}
 .g-main.is-square{aspect-ratio:1/1}
+.g-main.is-a3{aspect-ratio:297/420}
 .g-main img{width:100%;height:100%;object-fit:contain}
 .g-main:has(> .main-img){cursor:zoom-in}
 .g-main.wrap-main{background:repeating-linear-gradient(135deg,rgba(217,161,174,.30) 0 18px,rgba(255,255,255,0) 18px 36px),var(--pink-soft)}
@@ -545,9 +546,9 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
             <span class="cattile-n">9</span>
           </button>
           <button class="cattile" type="button" data-goto="wrapping">
-            <span class="cattile-img cattile-wrap" aria-hidden="true"><span class="wrap-in"><span class="wrap-k">Soon</span></span></span>
+            <span class="cattile-img"><img src="assets/p_wrapping_pack.jpg" alt="" loading="lazy"></span>
             <span class="cattile-label"><span class="cattile-ko">포장지</span><span class="cattile-en">Wrapping</span></span>
-            <span class="cattile-n">Soon</span>
+            <span class="cattile-n">1</span>
           </button>
           <button class="cattile" type="button" data-goto="six">
             <span class="cattile-img is-contain" style="background:#F6E8E6"><img src="assets/char_michelle.png" alt="" loading="lazy"></span>
@@ -838,13 +839,11 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
           </span>
         </button>
         <button class="card" type="button" data-open="panel-wrapping" data-cat="wrapping">
-          <span class="thumb thumb-wrap">
-            <span class="wrap-in" aria-hidden="true"><span class="wrap-k">Coming Soon</span><span class="wrap-sub">이눈눈 포장지 컬렉션</span></span>
-          </span>
+          <span class="thumb"><img src="assets/p_wrapping_pack.jpg" alt="이눈눈 디지털 포장지 6종 세트 미리보기 — 더스티 로즈 깅엄, 크림 플라워, 스카이 스트라이프, 보태니컬, 세이지 체크, 모노그램" loading="lazy" decoding="async"><span class="badge">출시 예정</span></span>
           <span class="card-meta">
-            <span class="card-name">이눈눈 포장지 컬렉션</span>
-            <span class="card-sub">Wrapping Paper · Coming Soon</span>
-            <span class="card-price soon">Coming soon</span>
+            <span class="card-name">이눈눈 디지털 포장지 6종 세트</span>
+            <span class="card-sub">Wrapping Paper · A3 300 DPI 인쇄용</span>
+            <span class="card-price">$5.90</span>
           </span>
         </button>
         <button class="card" type="button" data-open="panel-char-michelle" data-cat="six">
@@ -1858,22 +1857,30 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       </section>
 
       <section class="panel" id="panel-wrapping" hidden>
-        <div class="g-main wrap-main">
-          <div class="wrap-in"><span class="wrap-k">Coming Soon</span><span class="wrap-sub">이눈눈 포장지 컬렉션 준비 중</span></div>
+        <figure class="g-main is-a3"><img class="main-img" src="assets/d_wrapping_cover.jpg" width="900" height="1432" alt="이눈눈 디지털 포장지 6종 세트 전체 미리보기 — 6종 패턴 타일링과 디테일 확대, 선물 포장 예시"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="6종 전체 미리보기" data-src="assets/d_wrapping_cover.jpg" data-alt="이눈눈 디지털 포장지 6종 세트 전체 미리보기 — 6종 패턴 타일링과 디테일 확대, 선물 포장 예시"><img src="assets/d_wrapping_cover.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="6종 패턴 한눈에 보기" data-src="assets/d_wrapping_6.jpg" data-alt="이눈눈 디지털 포장지 6종 패턴 한눈에 보기 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프, 04 더스티 핑크 보태니컬, 05 세이지 &amp; 버터 체크, 06 르눈눈 모노그램"><img src="assets/d_wrapping_6.jpg" alt="" loading="lazy"></button>
         </div>
         <div class="p-info">
-          <h2 class="p-title">이눈눈 포장지 컬렉션</h2>
-          <p class="p-ko">Wrapping Paper · 포장지</p>
-          <p class="p-price soon">Coming soon</p>
-          <p class="p-desc">선물 포장에 바로 쓰는 이눈눈 포장지 컬렉션을 준비하고 있어요. 눈눈이 하우스와 여섯 식구들, 계절 패턴을 담은 디자인으로 곧 찾아뵐게요.</p>
+          <h2 class="p-title">Wrapping Paper — 6 Designs</h2>
+          <p class="p-ko">이눈눈 디지털 포장지 6종 세트</p>
+          <p class="p-price">$5.90</p>
+          <p class="p-desc">어른이 소장하고 선물하고 싶은 차분한 색감의 디지털 포장지 6종입니다. 더스티 로즈 · 스카이 블루 · 웜 크림 · 세이지 · 버터 톤으로 미니멀하고 에디토리얼하게 만들었어요. 인쇄해서 그대로 선물 포장에 쓰면 됩니다.</p>
           <ul class="p-list">
-            <li>디자인 포장지 · 출시 준비 중</li>
-            <li>출시되면 이 페이지에 바로 올라와요</li>
-            <li>원하는 디자인이 있으면 아래 버튼으로 알려 주세요</li>
+            <li>01 더스티 로즈 깅엄 — 더스티 로즈 × 스카이 블루 깅엄 + 쁘띠 리본</li>
+            <li>02 크림 플라워 바니 — 웜 크림 리넨 + 미니멀 눈눈이 플라워</li>
+            <li>03 스카이 파인 스트라이프 — 스카이 블루 × 크림 파인 스트라이프 + 하트·꽃</li>
+            <li>04 더스티 핑크 보태니컬 — 더스티 핑크 × 아이보리 보태니컬 도트 &amp; 리본</li>
+            <li>05 세이지 &amp; 버터 체크 — 소프트 세이지 × 버터 체크 + 눈눈이 미니 스탬프</li>
+            <li>06 르눈눈 모노그램 — 클래식 leenunnun 모노그램 · 플라워 에디토리얼</li>
+            <li>A3 인쇄용 3508 × 4961 px · 300 DPI PNG 6장 (이음매 없는 심리스 패턴)</li>
+            <li>A4 · A3 합본 인쇄용 PDF + 개인용 라이선스</li>
           </ul>
           <div class="p-actions">
-            <a class="btn btn-ink btn-full" href="prompt:이눈눈 브랜드 홈의 포장지 컬렉션이 나오면 알려줘. 보고 싶은 디자인은 눈눈이 하우스 포장지야">포장지 출시 알림 요청</a>
-            <p class="p-note">요청을 보내면 출시를 준비해 드려요.</p>
+            <a class="btn btn-ink btn-full" href="prompt:이눈눈 브랜드 홈의 포장지 6종 세트를 검로드에 출시해줘">검로드 출시 요청하기</a>
+            <p class="p-note">검로드 출시 예정($5.90) — 출시되면 이 페이지에서 바로 구매할 수 있어요.</p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 포장지 6종 세트 소개를 수정해줘">이 상품 소개 수정 요청</a>
           </div>
         </div>
       </section>
@@ -2314,7 +2321,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     digital:{ko:'디지털',en:'Digital',desc:'검로드에서 바로 내려받는 2027 달력과 배경화면·아이콘 세트.'},
     prints:{ko:'아트 프린트',en:'Prints',desc:'여섯 마리가 각자의 방에서 보내는 느린 하루 — House of Six 아트 포스터 6종. 출시 준비 중.'},
     stickers:{ko:'스티커',en:'Stickers',desc:'네이버 OGQ 마켓의 눈눈이 스티커 세트 24종. 새 세트는 심사를 거쳐 순차 공개됩니다.'},
-    wrapping:{ko:'포장지',en:'Wrapping',desc:'이눈눈 포장지 컬렉션을 준비하고 있습니다.'},
+    wrapping:{ko:'포장지',en:'Wrapping',desc:'이눈눈 디지털 포장지 6종 세트 — A3 300 DPI 인쇄용 패턴. 검로드 출시 예정.'},
     six:{ko:'눈눈 식구들',en:'Six',desc:'여섯 마리 눈눈이를 소개합니다.'}
   };
 
