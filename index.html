@@ -2583,7 +2583,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     }
     if(searching){
       titleEl.innerHTML = '검색 결과 <span class="sec-en">Search</span>';
-      descEl.textContent = '‘' + cleanQ + '’에 맞는 상품을 찾았습니다.';
+      descEl.textContent = shown ? ('‘' + cleanQ + '’에 맞는 상품을 찾았습니다.') : ('‘' + cleanQ + '’에 맞는 상품이 없습니다.');
       countEl.textContent = shown + '개';
       statusEl.textContent = '검색어 ' + cleanQ + ', ' + shown + '개 상품';
     } else {
