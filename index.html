@@ -623,7 +623,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       </div>
     </section>
 
-    <div class="strip" aria-hidden="true">
+    <div class="strip search-hide" aria-hidden="true">
       <div class="strip-in">
         <span>A4 · 300 dpi</span>
         <span>Korean &amp; English PDF</span>
@@ -1102,7 +1102,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
   </section>
 
   <div class="container">
-    <section class="story-sec" id="brand-story" aria-labelledby="story-title">
+    <section class="story-sec search-hide" id="brand-story" aria-labelledby="story-title">
       <div class="sec-head">
         <h2 id="story-title">Brand Story</h2>
         <p class="sec-note">브랜드 이야기</p>
@@ -3328,6 +3328,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
   if(drawerHome) drawerHome.addEventListener('click', goHome);
   if(drawerStory) drawerStory.addEventListener('click', function(){
     closeDrawer(false);
+    if(query) clearSearch(false);
     scrollToSection(storySection);
   });
 
