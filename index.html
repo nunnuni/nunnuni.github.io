@@ -20,10 +20,15 @@
   Everything sits like unframed prints on a long shelf: straight 2px edges, hairline rules, wide breathing room, no cards inside cards, no shadow heavier than a sheet of paper.
   Type: Bodoni Moda for display Latin & numerals, Pretendard for Korean reading.
 
-  Catalog structure: every product is a <button class="card" data-cat="..."> in #grid,
-  and its detail sheet is a <section class="panel" id="panel-..."> in #sheetScroll.
-  To add a product: copy one card block + one panel block, set data-cat to
-  goods | digital | prints | stickers | wrapping | six, and give the card data-open to the panel id.
+  Catalog structure — one long vertical page: New Items (#newGrid) → Product Category tiles →
+  Recommendation → Digital Download (#sec-digital) → Wrapping Paper (#sec-wrapping) →
+  Posters & Art Prints (#sec-prints) → Stickers & Lines (#sec-stickers) → MarppleShop Goods (#sec-goods) →
+  The House of Six (#our-story) → Brand Story (#brand-story).
+  Every product is a <button class="card" data-cat="..."> inside its category section's .cat-grid
+  (the same card may also appear in #newGrid), and its detail sheet is a
+  <section class="panel" id="panel-..."> in #sheetScroll.
+  To add a product: copy one card block + one panel block, put the card in the matching section grid,
+  set data-cat to goods | digital | prints | stickers | wrapping | six, and give the card data-open to the panel id.
 */
 :root{
   --bg:#FFFFFF;
@@ -127,8 +132,8 @@ figure{margin:0}
 .cat.d-subitem{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:0 0 auto;width:100%;min-height:46px;margin:0;padding:0 26px 0 46px;border:0;border-radius:0;background:none;color:rgba(251,248,243,.82);font-family:var(--font-read);font-size:15px;font-weight:400;letter-spacing:.01em;line-height:1.3;text-align:left;white-space:normal;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
 .cat.d-subitem em{font-style:normal;font-size:12.5px;color:rgba(251,248,243,.55);letter-spacing:.02em}
 .cat.d-subitem:active{background:rgba(251,248,243,.08);color:#FFFFFF}
-.cat.d-subitem[aria-selected="true"]{color:#F2C6CF;box-shadow:inset 2px 0 0 #D9A1AE}
-.cat.d-subitem[aria-selected="true"] em{color:#E3A9B6}
+.cat.d-subitem.is-current{color:#F2C6CF;box-shadow:inset 2px 0 0 #D9A1AE}
+.cat.d-subitem.is-current em{color:#E3A9B6}
 .cat.d-subitem:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
 .d-divider{height:1px;margin:14px 26px 10px;background:rgba(251,248,243,.14)}
 .d-label{margin:0;padding:8px 26px 4px;font-family:var(--font-read);font-size:11px;letter-spacing:.18em;line-height:1.4;color:rgba(251,248,243,.55)}
@@ -294,10 +299,40 @@ figure{margin:0}
 .char-facts dd{margin:0;font-size:13.5px;line-height:1.75;color:#3E3835}
 .char-facts dd b{font-weight:500;color:var(--ink)}
 
+/* long-scroll shop flow — New Items → Category → Recommendation → each collection → Six → Brand Story */
+body.is-searching .search-hide{display:none !important}
+.shop-sec,.new-sec,.reco,.sec-block,.story-sec{scroll-margin-top:130px}
+.new-sec{padding-top:46px}
+.new-grid{gap:26px 14px}
+@media (min-width:700px){.new-grid{gap:38px 26px}.new-grid .card-name{font-size:15.5px}.new-grid .card-sub{font-size:12.5px}.new-grid .card-price{font-size:17px}}
+.search-head{padding-top:30px}
+.search-head .empty{margin-top:16px}
+.sec-block{margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+.sec-block .cat-desc{margin-bottom:24px}
+.grid.grid-solo{grid-template-columns:minmax(0,1fr);max-width:440px}
+.reco{padding-top:46px}
+.reco-list{display:flex;flex-direction:column;margin-top:20px;border-top:1px solid var(--line)}
+.reco-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-width:0;padding:14px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (min-width:700px){.reco-item{grid-template-columns:132px minmax(0,1fr);gap:22px;padding:18px 2px}}
+.reco-thumb{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:2px;background:var(--mat)}
+.reco-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1),opacity .2s}
+@media (hover:hover){.reco-item:hover .reco-thumb img{transform:scale(1.03)}}
+.reco-item:active .reco-thumb img{opacity:.85}
+.reco-item:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.reco-body{display:flex;flex-direction:column;min-width:0}
+.reco-name{font-size:14.5px;font-weight:500;line-height:1.4;letter-spacing:-.005em;color:var(--ink)}
+.reco-desc{margin-top:4px;font-size:12.5px;line-height:1.65;color:var(--body);word-break:keep-all}
+.reco-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-top:7px;font-family:var(--font-display);font-size:15px;letter-spacing:.02em;line-height:1.4;color:var(--ink)}
+.reco-price em{font-style:normal;font-family:var(--font-read);font-size:11.5px;letter-spacing:.02em;color:var(--ink-soft)}
+@media (min-width:700px){.reco-name{font-size:16px}.reco-desc{font-size:13.5px}}
+.story-sec{margin-top:60px;padding:44px 0 8px;border-top:1px solid var(--line)}
+.story-sec .story-title{margin:2px 0 18px}
+.story-sec .story p{max-width:44ch}
+
 /* footer */
 .foot{margin-top:72px;border-top:1px solid var(--line);padding-top:48px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-@media (min-width:820px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+@media (min-width:820px){.channels ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}}
 .story-title{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1;margin:0 0 18px;letter-spacing:.02em}
 .story p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--body);max-width:40ch}
 .channels h3{margin:0 0 8px;font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--ink-soft)}
@@ -451,13 +486,13 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     <div class="d-group">
       <button class="d-item d-toggle" id="storeToggle" type="button" aria-expanded="false" aria-controls="storeSub">Store<span class="d-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5l5 5 5-5"/></svg></span></button>
       <div class="d-sub" id="storeSub" hidden>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="true" aria-controls="catalog" data-cat="all">All Products <em>전체</em></button>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="goods">Goods <em>굿즈</em></button>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="digital">Digital <em>디지털</em></button>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="prints">Art Prints <em>아트 프린트</em></button>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="stickers">Stickers <em>스티커</em></button>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="wrapping">Wrapping Paper <em>포장지</em></button>
-        <button class="cat d-subitem" type="button" role="tab" aria-selected="false" aria-controls="catalog" data-cat="six">Six Nunnun <em>눈눈 식구들</em></button>
+        <button class="cat d-subitem is-current" type="button" aria-current="true" data-cat="all">All Products <em>전체</em></button>
+        <button class="cat d-subitem" type="button" data-cat="digital">Digital <em>디지털</em></button>
+        <button class="cat d-subitem" type="button" data-cat="wrapping">Wrapping Paper <em>포장지</em></button>
+        <button class="cat d-subitem" type="button" data-cat="prints">Art Prints <em>아트 프린트</em></button>
+        <button class="cat d-subitem" type="button" data-cat="stickers">Stickers <em>스티커</em></button>
+        <button class="cat d-subitem" type="button" data-cat="goods">Goods <em>굿즈</em></button>
+        <button class="cat d-subitem" type="button" data-cat="six">Six Nunnun <em>눈눈 식구들</em></button>
       </div>
     </div>
     <button class="d-item" id="drawerStory" type="button">Our Story</button>
@@ -516,6 +551,78 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
 
   <div class="container">
 
+    <div class="search-head" id="searchHead" hidden>
+      <div class="sec-head">
+        <h2 id="catalogTitle">검색 결과 <span class="sec-en">Search</span></h2>
+        <p class="sec-note" id="catalogCount">0개</p>
+      </div>
+      <p class="cat-desc" id="catalogDesc"></p>
+      <div class="empty" id="emptyState" hidden>
+        <b>검색 결과가 없습니다</b>
+        <span>‘<span id="emptyQuery"></span>’에 맞는 상품을 찾지 못했어요.<br>다른 상품명이나 카테고리로 검색해 보세요.</span>
+        <div><button class="btn btn-line" id="emptyClear" type="button">전체 상품 보기</button></div>
+      </div>
+      <p class="sr-only" id="filterStatus" aria-live="polite"></p>
+    </div>
+
+    <section class="new-sec search-hide" id="new-items" aria-labelledby="new-title">
+      <div class="sec-head">
+        <h2 id="new-title">NEW ITEMS <span class="sec-en">신상품</span></h2>
+        <p class="sec-note">6종</p>
+      </div>
+      <p class="cat-desc">눈눈이의 새 계절에 막 태어난 것들 — 색칠하며 읽는 동화부터 손편지를 감싸는 포장지까지, 가장 먼저 만나 보세요.</p>
+      <div class="grid new-grid" id="newGrid">
+        <button class="card" type="button" data-open="panel-coloring-janghwa" data-cat="digital">
+          <span class="thumb"><img src="assets/p_coloring_janghwa.jpg" alt="장화홍련전 동화 컬러링북 — 한복 입은 눈눈이 자매와 연꽃 연못 표지, 선화 속지 미리보기" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">장화홍련전 동화 컬러링북</span>
+            <span class="card-sub">PDF + 11 PNG · K-Culture Fairytale</span>
+            <span class="card-price">$5.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-wrapping" data-cat="wrapping">
+          <span class="thumb"><img src="assets/p_wrapping_pack.jpg" alt="이눈눈 디지털 포장지 3종 세트 패턴 미리보기 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">이눈눈 디지털 포장지 3종 세트</span>
+            <span class="card-sub">Wrapping Paper · A3 300 DPI 인쇄용</span>
+            <span class="card-price">$4.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-wallpaper" data-cat="digital">
+          <span class="thumb"><img src="assets/p_wallpaper_pack.jpg" alt="눈눈이 집안 6인방 폰 배경화면 12종과 파스텔 앱 아이콘 20종 미리보기" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">Nunnuni House — Wallpaper &amp; Icon Pack</span>
+            <span class="card-sub">폰 배경화면 12종 + 앱 아이콘 20종</span>
+            <span class="card-price">$4.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-illustrated" data-cat="digital">
+          <span class="thumb"><img src="assets/p_calendar_illustrated.jpg" alt="2027 Nunnuni Illustrated Calendar 표지 — 노을빛 아래 눈눈이 여섯 마리" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">2027 Nunnuni Illustrated Calendar</span>
+            <span class="card-sub">눈눈이 일러스트 달력</span>
+            <span class="card-price">$7.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-original" data-cat="digital">
+          <span class="thumb"><img src="assets/p_calendar_original.jpg" alt="2027 leenunnun Original Bunny Calendar 표지와 세 마리 토끼" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">2027 leenunnun Original Bunny Calendar</span>
+            <span class="card-sub">눈눈이 플라워 · 2027 미니멀 달력</span>
+            <span class="card-price">$7.90</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-mobile" data-cat="digital">
+          <span class="thumb"><img src="assets/p_mobile_calendar.jpg" alt="2027 모바일 바탕화면 달력 12종 미리보기 — 열두 달 파스텔 격자" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">2027 Mobile Calendar</span>
+            <span class="card-sub">모바일 바탕화면 달력 12종</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
     <div class="strip" aria-hidden="true">
       <div class="strip-in">
         <span>A4 · 300 dpi</span>
@@ -524,21 +631,21 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       </div>
     </div>
 
-    <section class="cats" aria-labelledby="cats-title">
+    <section class="cats search-hide" id="categories" aria-labelledby="cats-title">
       <div class="sec-head">
-        <h2 id="cats-title">Product Category</h2>
-        <p class="sec-note">카테고리별로 골라 보세요</p>
+        <h2 id="cats-title">PRODUCT CATEGORY</h2>
+        <p class="sec-note">눌러서 아래 섹션으로 이동</p>
       </div>
       <div class="cats-grid">
-          <button class="cattile" type="button" data-goto="goods">
-            <span class="cattile-img"><img src="assets/m_24789002.jpg" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko">굿즈</span><span class="cattile-en">Goods</span></span>
-            <span class="cattile-n">15</span>
-          </button>
           <button class="cattile" type="button" data-goto="digital">
             <span class="cattile-img"><img src="assets/p_calendar_illustrated.jpg" alt="" loading="lazy"></span>
             <span class="cattile-label"><span class="cattile-ko">디지털</span><span class="cattile-en">Digital</span></span>
             <span class="cattile-n">5</span>
+          </button>
+          <button class="cattile" type="button" data-goto="wrapping">
+            <span class="cattile-img"><img src="assets/p_wrapping_pack.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">포장지</span><span class="cattile-en">Wrapping</span></span>
+            <span class="cattile-n">1</span>
           </button>
           <button class="cattile" type="button" data-goto="prints">
             <span class="cattile-img"><img src="assets/poster_1.jpg" alt="" loading="lazy"></span>
@@ -550,10 +657,10 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
             <span class="cattile-label"><span class="cattile-ko">스티커</span><span class="cattile-en">Stickers</span></span>
             <span class="cattile-n">9</span>
           </button>
-          <button class="cattile" type="button" data-goto="wrapping">
-            <span class="cattile-img"><img src="assets/p_wrapping_pack.jpg" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko">포장지</span><span class="cattile-en">Wrapping</span></span>
-            <span class="cattile-n">1</span>
+          <button class="cattile" type="button" data-goto="goods">
+            <span class="cattile-img"><img src="assets/m_24789002.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko">굿즈</span><span class="cattile-en">Goods</span></span>
+            <span class="cattile-n">15</span>
           </button>
           <button class="cattile" type="button" data-goto="six">
             <span class="cattile-img is-contain" style="background:#F6E8E6"><img src="assets/char_michelle.png" alt="" loading="lazy"></span>
@@ -563,14 +670,55 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       </div>
     </section>
 
-    <section class="shop" id="catalog" role="tabpanel" aria-labelledby="catalogTitle">
+    <section class="reco search-hide" id="recommendation" aria-labelledby="reco-title">
       <div class="sec-head">
-        <h2 id="catalogTitle">전체 <span class="sec-en">All</span></h2>
-        <p class="sec-note" id="catalogCount">42개</p>
+        <h2 id="reco-title">RECOMMENDATION <span class="sec-en">추천</span></h2>
+        <p class="sec-note">먼저 권하는 것들</p>
       </div>
-      <p class="cat-desc" id="catalogDesc">이눈눈의 모든 상품과 식구들을 한눈에 모았습니다.</p>
+      <p class="cat-desc">이눈눈을 처음 만나는 분들께 먼저 건네는 네 가지. 매일 곁에 두고 천천히 쓰기 좋은 것들로 골랐습니다.</p>
+      <div class="reco-list">
+        <button class="reco-item" type="button" data-open="panel-illustrated">
+          <span class="reco-thumb"><img src="assets/p_calendar_illustrated.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="reco-body">
+            <span class="reco-name">2027 Nunnuni Illustrated Calendar</span>
+            <span class="reco-desc">계절마다 다른 방과 풍경을 담은 2027 사계절 달력. 인쇄해 벽에 걸거나 굿노트에 넣어 두기 좋아요.</span>
+            <span class="reco-price">$7.90 <em>Digital · 검로드</em></span>
+          </span>
+        </button>
+        <button class="reco-item" type="button" data-open="panel-wallpaper">
+          <span class="reco-thumb"><img src="assets/p_wallpaper_pack.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="reco-body">
+            <span class="reco-name">Nunnuni House — Wallpaper &amp; Icon Pack</span>
+            <span class="reco-desc">눈눈이 집안 6인방의 여섯 방을 그대로 폰 속으로 옮긴 배경화면 12종과 앱 아이콘 20종.</span>
+            <span class="reco-price">$4.90 <em>Digital · 검로드</em></span>
+          </span>
+        </button>
+        <button class="reco-item" type="button" data-open="panel-coloring-janghwa">
+          <span class="reco-thumb"><img src="assets/p_coloring_janghwa.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="reco-body">
+            <span class="reco-name">Janghwa &amp; Hongryeon — Coloring Storybook</span>
+            <span class="reco-desc">한국 전통 동화를 따뜻한 해피엔딩으로 각색한 컬러링 스토리북. 열 쪽을 다 색칠하면 한 권의 동화책이 됩니다.</span>
+            <span class="reco-price">$5.90 <em>Digital · 검로드</em></span>
+          </span>
+        </button>
+        <button class="reco-item" type="button" data-open="panel-wrapping">
+          <span class="reco-thumb"><img src="assets/p_wrapping_pack.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="reco-body">
+            <span class="reco-name">Wrapping Paper — 3 Designs</span>
+            <span class="reco-desc">어른이 아끼는 책 한 권을 정성껏 감싸 건네는 순간을 위한 차분한 세 가지 포장지.</span>
+            <span class="reco-price">$4.90 <em>Digital · 검로드</em></span>
+          </span>
+        </button>
+      </div>
+    </section>
 
-      <div class="grid" id="grid">
+    <section class="sec-block" id="sec-digital" data-sec-cat="digital" aria-labelledby="sec-digital-title">
+      <div class="sec-head">
+        <h2 id="sec-digital-title">Digital Download <span class="sec-en">디지털</span></h2>
+        <p class="sec-note">5종</p>
+      </div>
+      <p class="cat-desc">검로드에서 바로 내려받는 2027 달력, 배경화면·아이콘 세트, 장화홍련전 동화 컬러링북.</p>
+      <div class="grid cat-grid">
         <button class="card" type="button" data-open="panel-original" data-cat="digital">
           <span class="thumb"><img src="assets/p_calendar_original.jpg" alt="2027 leenunnun Original Bunny Calendar 표지와 세 마리 토끼" loading="lazy" decoding="async"></span>
           <span class="card-meta">
@@ -611,6 +759,170 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
             <span class="card-price">$5.90</span>
           </span>
         </button>
+      </div>
+    </section>
+    <section class="sec-block" id="sec-wrapping" data-sec-cat="wrapping" aria-labelledby="sec-wrapping-title">
+      <div class="sec-head">
+        <h2 id="sec-wrapping-title">Wrapping Paper <span class="sec-en">포장지</span></h2>
+        <p class="sec-note">1종</p>
+      </div>
+      <p class="cat-desc">이눈눈 디지털 포장지 3종 세트 — A3 300 DPI 인쇄용 패턴 + 흰 바탕 프린터 친화 보너스 3종. 검로드 판매 중.</p>
+      <div class="grid cat-grid grid-solo">
+        <button class="card" type="button" data-open="panel-wrapping" data-cat="wrapping">
+          <span class="thumb"><img src="assets/p_wrapping_pack.jpg" alt="이눈눈 디지털 포장지 3종 세트 패턴 미리보기 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">이눈눈 디지털 포장지 3종 세트</span>
+            <span class="card-sub">Wrapping Paper · A3 300 DPI 인쇄용</span>
+            <span class="card-price">$4.90</span>
+          </span>
+        </button>
+      </div>
+    </section>
+    <section class="sec-block" id="sec-prints" data-sec-cat="prints" aria-labelledby="sec-prints-title">
+      <div class="sec-head">
+        <h2 id="sec-prints-title">Posters &amp; Art Prints <span class="sec-en">아트 프린트</span></h2>
+        <p class="sec-note">6종</p>
+      </div>
+      <p class="cat-desc">여섯 마리가 각자의 방에서 보내는 느린 하루 — House of Six 아트 포스터 6종. 출시 준비 중.</p>
+      <div class="grid cat-grid">
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="1">
+          <span class="thumb"><img src="assets/poster_1.jpg" alt="미셸의 거실 포스터 — 창가 소파에서 휴대폰을 보는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">미셸의 거실 · Art Print</span>
+            <span class="card-sub">Michelle&#x27;s Living Room</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="2">
+          <span class="thumb"><img src="assets/poster_2.jpg" alt="메리의 주방 포스터 — 발판에 올라서서 주전자에 차를 붓는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">메리의 주방 · Art Print</span>
+            <span class="card-sub">Mary&#x27;s Kitchen</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="3">
+          <span class="thumb"><img src="assets/poster_3.jpg" alt="수잔의 드레싱룸 포스터 — 분홍 드레스를 고르는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">수잔의 드레싱룸 · Art Print</span>
+            <span class="card-sub">Susan&#x27;s Dressing Room</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="4">
+          <span class="thumb"><img src="assets/poster_4.jpg" alt="헤이즐의 침실 포스터 — 러그 위에서 책을 읽는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">헤이즐의 침실 · Art Print</span>
+            <span class="card-sub">Hazel&#x27;s Bedroom</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="5">
+          <span class="thumb"><img src="assets/poster_5.jpg" alt="조쉬의 정원 포스터 — 꽃밭에 물을 주는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">조쉬의 정원 · Art Print</span>
+            <span class="card-sub">Josh&#x27;s Garden</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="6">
+          <span class="thumb"><img src="assets/poster_6.jpg" alt="마커스의 베란다 포스터 — 커튼 옆 의자에 앉은 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
+          <span class="card-meta">
+            <span class="card-name">마커스의 베란다 · Art Print</span>
+            <span class="card-sub">Marcus&#x27;s Veranda</span>
+            <span class="card-price soon">Coming soon</span>
+          </span>
+        </button>
+      </div>
+    </section>
+    <section class="sec-block" id="sec-stickers" data-sec-cat="stickers" aria-labelledby="sec-stickers-title">
+      <div class="sec-head">
+        <h2 id="sec-stickers-title">Stickers &amp; Lines <span class="sec-en">스티커</span></h2>
+        <p class="sec-note">9종</p>
+      </div>
+      <p class="cat-desc">네이버 OGQ 마켓의 눈눈이 스티커 세트 24종. 새 세트는 심사를 거쳐 순차 공개됩니다.</p>
+      <div class="grid cat-grid">
+        <button class="card" type="button" data-open="panel-s-work" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_work.jpg" alt="이눈눈 출근·열공 갓생 일기 24종" loading="lazy" decoding="async"><span class="badge">OGQ 심사 중</span></span>
+          <span class="card-meta">
+            <span class="card-name">이눈눈 출근·열공 갓생 일기 24종</span>
+            <span class="card-sub">직장인·학생 일상 포스팅 스티커</span>
+            <span class="card-price soon">OGQ 심사 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-ftc" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_ftc.jpg" alt="눈눈이 공정위 문구 스티커 24종" loading="lazy" decoding="async"><span class="badge">OGQ 심사 중</span></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 공정위 문구 스티커 24종</span>
+            <span class="card-sub">협찬·광고·내돈내산 표시</span>
+            <span class="card-price soon">OGQ 심사 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-home" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_home.jpg" alt="눈눈이 살림 일기 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 살림 일기 24종</span>
+            <span class="card-sub">청소·빨래·장보기 집안일 포스팅 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-blogdeco" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_blogdeco.jpg" alt="블로그 꾸미기 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">블로그 꾸미기 24종</span>
+            <span class="card-sub">인사말·소제목·마무리·데코 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-travel" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_travel.jpg" alt="눈눈이 여행 기록 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 여행 기록 24종</span>
+            <span class="card-sub">여행 준비·숙소·기념품 포스팅 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-cafe" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_cafe.jpg" alt="눈눈이 카페 &amp; 디저트 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 카페 &amp; 디저트 24종</span>
+            <span class="card-sub">카페투어·홈카페·디저트 맛집 포스팅 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-line" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_line.jpg" alt="눈눈이 손그림 라인모음 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 손그림 라인모음 24종</span>
+            <span class="card-sub">블로그 구분선·감성 스티커</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-reaction" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_reaction.jpg" alt="눈눈이 하루 리액션 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 하루 리액션 24종</span>
+            <span class="card-sub">내 마음 대신 전하는 손글씨</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-open="panel-s-review" data-cat="stickers">
+          <span class="thumb"><img src="assets/ogq_review.jpg" alt="눈눈이 리뷰 필수 스티커 24종" loading="lazy" decoding="async"></span>
+          <span class="card-meta">
+            <span class="card-name">눈눈이 리뷰 필수 스티커 24종</span>
+            <span class="card-sub">넘버링·협찬 고지·맛집 리뷰</span>
+            <span class="card-price soon">출시 준비 중</span>
+          </span>
+        </button>
+      </div>
+    </section>
+    <section class="sec-block" id="sec-goods" data-sec-cat="goods" aria-labelledby="sec-goods-title">
+      <div class="sec-head">
+        <h2 id="sec-goods-title">MarppleShop Goods <span class="sec-en">굿즈</span></h2>
+        <p class="sec-note">15종</p>
+      </div>
+      <p class="cat-desc">마플샵에서 판매 중인 이눈눈 공식 굿즈 — 문구, 리빙, 아크릴, 의류까지.</p>
+      <div class="grid cat-grid">
         <button class="card" type="button" data-open="panel-g-24788882" data-cat="goods">
           <span class="thumb"><img src="assets/m_24788882.jpg" alt="마스킹 테이프 (12mm) — 이눈눈 공식 굿즈" loading="lazy" decoding="async"></span>
           <span class="card-meta">
@@ -731,193 +1043,11 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
             <span class="card-price">₩24,300</span>
           </span>
         </button>
-        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="1">
-          <span class="thumb"><img src="assets/poster_1.jpg" alt="미셸의 거실 포스터 — 창가 소파에서 휴대폰을 보는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
-          <span class="card-meta">
-            <span class="card-name">미셸의 거실 · Art Print</span>
-            <span class="card-sub">Michelle&#x27;s Living Room</span>
-            <span class="card-price soon">Coming soon</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="2">
-          <span class="thumb"><img src="assets/poster_2.jpg" alt="메리의 주방 포스터 — 발판에 올라서서 주전자에 차를 붓는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
-          <span class="card-meta">
-            <span class="card-name">메리의 주방 · Art Print</span>
-            <span class="card-sub">Mary&#x27;s Kitchen</span>
-            <span class="card-price soon">Coming soon</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="3">
-          <span class="thumb"><img src="assets/poster_3.jpg" alt="수잔의 드레싱룸 포스터 — 분홍 드레스를 고르는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
-          <span class="card-meta">
-            <span class="card-name">수잔의 드레싱룸 · Art Print</span>
-            <span class="card-sub">Susan&#x27;s Dressing Room</span>
-            <span class="card-price soon">Coming soon</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="4">
-          <span class="thumb"><img src="assets/poster_4.jpg" alt="헤이즐의 침실 포스터 — 러그 위에서 책을 읽는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
-          <span class="card-meta">
-            <span class="card-name">헤이즐의 침실 · Art Print</span>
-            <span class="card-sub">Hazel&#x27;s Bedroom</span>
-            <span class="card-price soon">Coming soon</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="5">
-          <span class="thumb"><img src="assets/poster_5.jpg" alt="조쉬의 정원 포스터 — 꽃밭에 물을 주는 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
-          <span class="card-meta">
-            <span class="card-name">조쉬의 정원 · Art Print</span>
-            <span class="card-sub">Josh&#x27;s Garden</span>
-            <span class="card-price soon">Coming soon</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-house" data-cat="prints" data-house="6">
-          <span class="thumb"><img src="assets/poster_6.jpg" alt="마커스의 베란다 포스터 — 커튼 옆 의자에 앉은 눈눈" loading="lazy" decoding="async"><span class="badge">Coming soon</span></span>
-          <span class="card-meta">
-            <span class="card-name">마커스의 베란다 · Art Print</span>
-            <span class="card-sub">Marcus&#x27;s Veranda</span>
-            <span class="card-price soon">Coming soon</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-work" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_work.jpg" alt="이눈눈 출근·열공 갓생 일기 24종" loading="lazy" decoding="async"><span class="badge">OGQ 심사 중</span></span>
-          <span class="card-meta">
-            <span class="card-name">이눈눈 출근·열공 갓생 일기 24종</span>
-            <span class="card-sub">직장인·학생 일상 포스팅 스티커</span>
-            <span class="card-price soon">OGQ 심사 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-ftc" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_ftc.jpg" alt="눈눈이 공정위 문구 스티커 24종" loading="lazy" decoding="async"><span class="badge">OGQ 심사 중</span></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 공정위 문구 스티커 24종</span>
-            <span class="card-sub">협찬·광고·내돈내산 표시</span>
-            <span class="card-price soon">OGQ 심사 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-home" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_home.jpg" alt="눈눈이 살림 일기 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 살림 일기 24종</span>
-            <span class="card-sub">청소·빨래·장보기 집안일 포스팅 스티커</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-blogdeco" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_blogdeco.jpg" alt="블로그 꾸미기 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">블로그 꾸미기 24종</span>
-            <span class="card-sub">인사말·소제목·마무리·데코 스티커</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-travel" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_travel.jpg" alt="눈눈이 여행 기록 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 여행 기록 24종</span>
-            <span class="card-sub">여행 준비·숙소·기념품 포스팅 스티커</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-cafe" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_cafe.jpg" alt="눈눈이 카페 &amp; 디저트 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 카페 &amp; 디저트 24종</span>
-            <span class="card-sub">카페투어·홈카페·디저트 맛집 포스팅 스티커</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-line" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_line.jpg" alt="눈눈이 손그림 라인모음 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 손그림 라인모음 24종</span>
-            <span class="card-sub">블로그 구분선·감성 스티커</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-reaction" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_reaction.jpg" alt="눈눈이 하루 리액션 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 하루 리액션 24종</span>
-            <span class="card-sub">내 마음 대신 전하는 손글씨</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-s-review" data-cat="stickers">
-          <span class="thumb"><img src="assets/ogq_review.jpg" alt="눈눈이 리뷰 필수 스티커 24종" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">눈눈이 리뷰 필수 스티커 24종</span>
-            <span class="card-sub">넘버링·협찬 고지·맛집 리뷰</span>
-            <span class="card-price soon">출시 준비 중</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-wrapping" data-cat="wrapping">
-          <span class="thumb"><img src="assets/p_wrapping_pack.jpg" alt="이눈눈 디지털 포장지 3종 세트 패턴 미리보기 — 01 더스티 로즈 깅엄, 02 크림 플라워 바니, 03 스카이 파인 스트라이프" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">이눈눈 디지털 포장지 3종 세트</span>
-            <span class="card-sub">Wrapping Paper · A3 300 DPI 인쇄용</span>
-            <span class="card-price">$4.90</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-char-michelle" data-cat="six">
-          <span class="thumb"><img src="assets/char_michelle.png" alt="분홍 꽃 머리핀과 크림 원피스를 한 미셸" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">Michelle · 미셸</span>
-            <span class="card-sub">한미숙 · 분홍 꽃 머리핀</span>
-            <span class="card-price txt">캐릭터 소개</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-char-mary" data-cat="six">
-          <span class="thumb"><img src="assets/char_mary.png" alt="금테 둥근안경과 당근 카라 원피스를 한 메리" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">Mary · 메리</span>
-            <span class="card-sub">최명자 · 금테 둥근안경</span>
-            <span class="card-price txt">캐릭터 소개</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-char-susan" data-cat="six">
-          <span class="thumb"><img src="assets/char_susan.png" alt="파란 리본과 파란 니트, 베이지 치마를 입은 수잔" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">Susan · 수잔</span>
-            <span class="card-sub">강순자 · 파란 리본</span>
-            <span class="card-price txt">캐릭터 소개</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-char-hazel" data-cat="six">
-          <span class="thumb"><img src="assets/char_hazel.png" alt="뿔테안경과 분홍 원피스를 하고 책을 든 헤이즐" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">Hazel · 헤이즐</span>
-            <span class="card-sub">윤혜자 · 뿔테안경과 책</span>
-            <span class="card-price txt">캐릭터 소개</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-char-josh" data-cat="six">
-          <span class="thumb"><img src="assets/char_josh.png" alt="노란 반팔티와 청반바지를 입은 조쉬" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">Josh · 조쉬</span>
-            <span class="card-sub">박종수 · 노란 반팔티</span>
-            <span class="card-price txt">캐릭터 소개</span>
-          </span>
-        </button>
-        <button class="card" type="button" data-open="panel-char-marcus" data-cat="six">
-          <span class="thumb"><img src="assets/char_marcus.png" alt="회색 니트 비니를 눌러쓴 마커스" loading="lazy" decoding="async"></span>
-          <span class="card-meta">
-            <span class="card-name">Marcus · 마커스</span>
-            <span class="card-sub">최만수 · 회색 니트 비니</span>
-            <span class="card-price txt">캐릭터 소개</span>
-          </span>
-        </button>
       </div>
-      <div class="empty" id="emptyState" hidden>
-        <b>검색 결과가 없습니다</b>
-        <span>‘<span id="emptyQuery"></span>’에 맞는 상품을 찾지 못했어요.<br>다른 상품명이나 카테고리로 검색해 보세요.</span>
-        <div><button class="btn btn-line" id="emptyClear" type="button">전체 상품 보기</button></div>
-      </div>
-      <p class="sr-only" id="filterStatus" aria-live="polite"></p>
     </section>
   </div>
 
-  <section class="six" id="our-story" aria-labelledby="six-title">
+  <section class="six" id="our-story" data-sec-cat="six" aria-labelledby="six-title">
     <div class="container">
       <div class="sec-head">
         <h2 id="six-title">The House of Six</h2>
@@ -932,32 +1062,32 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       </dl>
 
       <div class="people">
-        <button class="person" type="button" data-open="panel-char-michelle" style="--tint:#F6E8E6" aria-label="미셸 캐릭터 소개 보기">
+        <button class="person" type="button" data-open="panel-char-michelle" data-cat="six" style="--tint:#F6E8E6" aria-label="미셸 캐릭터 소개 보기">
           <span class="person-img"><img src="assets/char_michelle.png" width="480" height="640" alt="분홍 꽃 머리핀과 크림 원피스를 한 미셸" loading="lazy"></span>
           <span class="person-en"><span class="en">Michelle</span><span class="ko">· 미셸</span></span>
           <span class="person-ko">한미숙</span>
         </button>
-        <button class="person" type="button" data-open="panel-char-mary" style="--tint:#F3EEE0" aria-label="메리 캐릭터 소개 보기">
+        <button class="person" type="button" data-open="panel-char-mary" data-cat="six" style="--tint:#F3EEE0" aria-label="메리 캐릭터 소개 보기">
           <span class="person-img"><img src="assets/char_mary.png" width="480" height="640" alt="금테 둥근안경과 당근 카라 원피스를 한 메리" loading="lazy"></span>
           <span class="person-en"><span class="en">Mary</span><span class="ko">· 메리</span></span>
           <span class="person-ko">최명자</span>
         </button>
-        <button class="person" type="button" data-open="panel-char-susan" style="--tint:#E6EEF6" aria-label="수잔 캐릭터 소개 보기">
+        <button class="person" type="button" data-open="panel-char-susan" data-cat="six" style="--tint:#E6EEF6" aria-label="수잔 캐릭터 소개 보기">
           <span class="person-img"><img src="assets/char_susan.png" width="480" height="640" alt="파란 리본과 파란 니트, 베이지 치마를 입은 수잔" loading="lazy"></span>
           <span class="person-en"><span class="en">Susan</span><span class="ko">· 수잔</span></span>
           <span class="person-ko">강순자</span>
         </button>
-        <button class="person" type="button" data-open="panel-char-hazel" style="--tint:#F3E5EB" aria-label="헤이즐 캐릭터 소개 보기">
+        <button class="person" type="button" data-open="panel-char-hazel" data-cat="six" style="--tint:#F3E5EB" aria-label="헤이즐 캐릭터 소개 보기">
           <span class="person-img"><img src="assets/char_hazel.png" width="480" height="640" alt="뿔테안경과 분홍 원피스를 하고 책을 든 헤이즐" loading="lazy"></span>
           <span class="person-en"><span class="en">Hazel</span><span class="ko">· 헤이즐</span></span>
           <span class="person-ko">윤혜자</span>
         </button>
-        <button class="person" type="button" data-open="panel-char-josh" style="--tint:#F5EFD9" aria-label="조쉬 캐릭터 소개 보기">
+        <button class="person" type="button" data-open="panel-char-josh" data-cat="six" style="--tint:#F5EFD9" aria-label="조쉬 캐릭터 소개 보기">
           <span class="person-img"><img src="assets/char_josh.png" width="480" height="640" alt="노란 반팔티와 청반바지를 입은 조쉬" loading="lazy"></span>
           <span class="person-en"><span class="en">Josh</span><span class="ko">· 조쉬</span></span>
           <span class="person-ko">박종수</span>
         </button>
-        <button class="person" type="button" data-open="panel-char-marcus" style="--tint:#E9E7E3" aria-label="마커스 캐릭터 소개 보기">
+        <button class="person" type="button" data-open="panel-char-marcus" data-cat="six" style="--tint:#E9E7E3" aria-label="마커스 캐릭터 소개 보기">
           <span class="person-img"><img src="assets/char_marcus.png" width="480" height="640" alt="회색 니트 비니를 눌러쓴 마커스" loading="lazy"></span>
           <span class="person-en"><span class="en">Marcus</span><span class="ko">· 마커스</span></span>
           <span class="person-ko">최만수</span>
@@ -971,15 +1101,25 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     </div>
   </section>
 
+  <div class="container">
+    <section class="story-sec" id="brand-story" aria-labelledby="story-title">
+      <div class="sec-head">
+        <h2 id="story-title">Brand Story</h2>
+        <p class="sec-note">브랜드 이야기</p>
+      </div>
+      <div class="story">
+        <h3 class="story-title">leenunnun</h3>
+        <p>느리고 귀여운 여섯 마리 토끼, 눈눈 6인방이 사는 작은 방들의 이야기.</p>
+        <p>천천히 곁에 두고 쓰는 달력과 배경화면, 그리고 종이 위의 그림을 만듭니다.</p>
+        <p>이눈눈은 어른이 사는 곳을 생각하며 그립니다. 화려한 문구 대신 작은 이름 한 줄, 큰 소리 대신 오래 곁에 두고 쓰는 종이와 그림을 만드는 것이 이눈눈이 하는 일입니다.</p>
+      </div>
+    </section>
+  </div>
+
 </main>
 
 <footer class="foot">
-    <div class="container foot-grid">
-      <div class="story">
-        <h2 class="story-title">leenunnun</h2>
-        <p>느리고 귀여운 여섯 마리 토끼, 눈눈 6인방이 사는 작은 방들의 이야기.</p>
-        <p>천천히 곁에 두고 쓰는 달력과 배경화면, 그리고 종이 위의 그림을 만듭니다.</p>
-      </div>
+    <div class="container">
       <div class="channels">
         <h3>Official Channels</h3>
         <ul>
@@ -2344,17 +2484,22 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     });
   }
 
-  /* ---- category filter + live search ---- */
+  /* ---- long-scroll shop: category jump (smooth scroll) + live search ---- */
   var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
   var tiles = Array.prototype.slice.call(document.querySelectorAll('.cattile'));
-  var grid = document.getElementById('grid');
-  var items = Array.prototype.slice.call(grid.querySelectorAll('[data-cat]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#newGrid .card, .cat-grid .card'));
+  var persons = Array.prototype.slice.call(document.querySelectorAll('.people .person'));
+  var items = cards.concat(persons);
+  var catSections = Array.prototype.slice.call(document.querySelectorAll('[data-sec-cat]'));
+  var sectionByCat = {};
+  catSections.forEach(function(s){ sectionByCat[s.getAttribute('data-sec-cat')] = s; });
+  var searchHead = document.getElementById('searchHead');
   var titleEl = document.getElementById('catalogTitle');
   var descEl = document.getElementById('catalogDesc');
   var countEl = document.getElementById('catalogCount');
   var statusEl = document.getElementById('filterStatus');
-  var catalog = document.getElementById('catalog');
-  var storySection = document.getElementById('our-story');
+  var storySection = document.getElementById('brand-story');
+  var newSection = document.getElementById('new-items');
   var headEl = document.querySelector('.site-head');
   var searchForm = document.getElementById('searchForm');
   var searchInput = document.getElementById('searchInput');
@@ -2367,13 +2512,13 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
   var query = '';
 
   var CATS = {
-    all:{ko:'전체',en:'All',desc:'이눈눈의 모든 상품과 식구들을 한눈에 모았습니다.'},
-    goods:{ko:'굿즈',en:'Goods',desc:'마플샵에서 판매 중인 이눈눈 공식 굿즈 — 문구, 리빙, 아크릴, 의류까지.'},
-    digital:{ko:'디지털',en:'Digital',desc:'검로드에서 바로 내려받는 2027 달력, 배경화면·아이콘 세트, 장화홍련전 동화 컬러링북.'},
-    prints:{ko:'아트 프린트',en:'Prints',desc:'여섯 마리가 각자의 방에서 보내는 느린 하루 — House of Six 아트 포스터 6종. 출시 준비 중.'},
-    stickers:{ko:'스티커',en:'Stickers',desc:'네이버 OGQ 마켓의 눈눈이 스티커 세트 24종. 새 세트는 심사를 거쳐 순차 공개됩니다.'},
-    wrapping:{ko:'포장지',en:'Wrapping',desc:'이눈눈 디지털 포장지 3종 세트 — A3 300 DPI 인쇄용 패턴 + 흰 바탕 프린터 친화 보너스 3종. 검로드 판매 중.'},
-    six:{ko:'눈눈 식구들',en:'Six',desc:'여섯 마리 눈눈이를 소개합니다.'}
+    all:{ko:'전체',en:'All',desc:''},
+    goods:{ko:'굿즈',en:'Goods'},
+    digital:{ko:'디지털',en:'Digital'},
+    prints:{ko:'아트 프린트',en:'Prints'},
+    stickers:{ko:'스티커',en:'Stickers'},
+    wrapping:{ko:'포장지',en:'Wrapping'},
+    six:{ko:'눈눈 식구들',en:'Six'}
   };
 
   function normText(str){
@@ -2386,6 +2531,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       var parts = [it.textContent];
       var cat = it.getAttribute('data-cat');
       if(CATS[cat]) parts.push(CATS[cat].ko + ' ' + CATS[cat].en);
+      if(it.classList.contains('person')) parts.push('캐릭터 소개 눈눈 식구들');
       var panel = it.getAttribute('data-open') ? document.getElementById(it.getAttribute('data-open')) : null;
       if(panel){
         parts.push(panel.textContent);
@@ -2404,65 +2550,72 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     return true;
   }
 
+  /* every section is always laid out down the page; only a live search narrows what shows */
   function applyFilter(opts){
     opts = opts || {};
     var q = normText(query);
     var cleanQ = query.replace(/\s+/g, ' ').trim();
+    var searching = !!q;
     var shown = 0;
+    document.body.classList.toggle('is-searching', searching);
+
     items.forEach(function(it){
-      var inCat = (activeCat === 'all' || it.getAttribute('data-cat') === activeCat);
-      var show = q ? matchesQuery(it, q) : inCat;
+      var show = searching ? matchesQuery(it, q) : true;
       it.hidden = !show;
-      if(show) shown++;
     });
+
+    catSections.forEach(function(sec){
+      if(!searching){ sec.hidden = false; return; }
+      var any = Array.prototype.some.call(sec.querySelectorAll('[data-cat]'), function(el){ return !el.hidden; });
+      sec.hidden = !any;
+    });
+
+    if(searching){
+      cards.forEach(function(it){ if(!it.hidden && it.closest('.cat-grid')) shown++; });
+      persons.forEach(function(it){ if(!it.hidden) shown++; });
+    }
+
+    if(searchHead) searchHead.hidden = !searching;
     if(searchClear) searchClear.hidden = !query;
     if(searchCount){
-      if(q){ searchCount.hidden = false; searchCount.textContent = shown + '개'; }
+      if(searching){ searchCount.hidden = false; searchCount.textContent = shown + '개'; }
       else { searchCount.hidden = true; searchCount.textContent = ''; }
     }
-    if(q){
+    if(searching){
       titleEl.innerHTML = '검색 결과 <span class="sec-en">Search</span>';
       descEl.textContent = '‘' + cleanQ + '’에 맞는 상품을 찾았습니다.';
       countEl.textContent = shown + '개';
       statusEl.textContent = '검색어 ' + cleanQ + ', ' + shown + '개 상품';
     } else {
-      var meta = CATS[activeCat];
-      titleEl.innerHTML = meta.ko + ' <span class="sec-en">' + meta.en + '</span>';
-      descEl.textContent = meta.desc;
-      countEl.textContent = shown + '개';
-      statusEl.textContent = meta.ko + ' ' + meta.en + ' 카테고리, ' + shown + '개 상품';
+      statusEl.textContent = '';
     }
     if(emptyState){
-      var noHit = !!(q && shown === 0);
+      var noHit = !!(searching && shown === 0);
       emptyState.hidden = !noHit;
       if(noHit && emptyQuery) emptyQuery.textContent = cleanQ;
     }
     if(opts.scroll){
-      var headH = headEl ? headEl.offsetHeight : 0;
-      var rect = catalog.getBoundingClientRect();
-      if(opts.force || rect.top < headH + 6 || rect.top > window.innerHeight * 0.45){
-        var y = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headH - 10;
-        try{ window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }catch(err){ window.scrollTo(0, Math.max(0, y)); }
+      var target = searching ? searchHead : (opts.target || sectionByCat[activeCat] || newSection);
+      if(target){
+        var headH = headEl ? headEl.offsetHeight : 0;
+        var rect = target.getBoundingClientRect();
+        if(opts.force || rect.top < headH + 6 || rect.top > window.innerHeight * 0.45){
+          var y = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headH - 10;
+          try{ window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }catch(err){ window.scrollTo(0, Math.max(0, y)); }
+        }
       }
     }
   }
 
-  function setCategory(cat, opts){
-    opts = opts || {};
+  function setActiveCat(cat){
     if(!CATS[cat]) cat = 'all';
     activeCat = cat;
     cats.forEach(function(c){
       var on = c.getAttribute('data-cat') === cat;
-      c.setAttribute('aria-selected', on ? 'true' : 'false');
+      c.classList.toggle('is-current', on);
+      if(on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       c.tabIndex = on ? 0 : -1;
     });
-    if(opts.clearSearch){
-      query = '';
-      if(searchInput) searchInput.value = '';
-      if(searchClear) searchClear.hidden = true;
-    }
-    try{ sessionStorage.setItem('leenunnun_cat', cat); }catch(err){}
-    applyFilter({scroll: opts.scroll, force: opts.force});
   }
 
   function clearSearch(focus){
@@ -2479,17 +2632,26 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     try{ window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }catch(err){ window.scrollTo(0, Math.max(0, y)); }
   }
 
+  /* category tiles and the ☰ Store menu move down the same page instead of swapping the catalogue */
+  function goToCat(cat){
+    if(!CATS[cat]) cat = 'all';
+    if(query) clearSearch(false);
+    setActiveCat(cat);
+    var target = (cat === 'all') ? newSection : sectionByCat[cat];
+    if(target) scrollToSection(target);
+  }
+
   cats.forEach(function(c){
     c.addEventListener('click', function(){
       if(typeof resetMainZoom === 'function') resetMainZoom();
-      setCategory(c.getAttribute('data-cat'), {scroll:true, force:true, clearSearch:true});
+      goToCat(c.getAttribute('data-cat'));
       closeDrawer(false);
     });
   });
   tiles.forEach(function(t){
     t.addEventListener('click', function(){
       if(typeof resetMainZoom === 'function') resetMainZoom();
-      setCategory(t.getAttribute('data-goto'), {scroll:true, force:true, clearSearch:true});
+      goToCat(t.getAttribute('data-goto'));
     });
   });
   cats.forEach(function(c, i){
@@ -2502,7 +2664,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
       if(ni >= 0){
         e.preventDefault();
         cats[ni].focus();
-        setCategory(cats[ni].getAttribute('data-cat'), {scroll:true, force:true, clearSearch:true});
+        goToCat(cats[ni].getAttribute('data-cat'));
       }
     });
   });
@@ -2533,9 +2695,27 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
   if(emptyClear){
     emptyClear.addEventListener('click', function(){
       clearSearch(false);
-      applyFilter({scroll:true, force:true});
+      applyFilter({scroll:false});
     });
   }
+
+  /* scroll spy — keeps the ☰ Store menu pointing at the section in view */
+  function spyCats(){
+    if(query) return;
+    var headH = headEl ? headEl.offsetHeight : 0;
+    var line = headH + 110;
+    var cur = 'all';
+    catSections.forEach(function(sec){
+      if(!sec.hidden && sec.getBoundingClientRect().top <= line) cur = sec.getAttribute('data-sec-cat');
+    });
+    if(cur !== activeCat) setActiveCat(cur);
+  }
+  var spyTick = false;
+  window.addEventListener('scroll', function(){
+    if(spyTick) return;
+    spyTick = true;
+    requestAnimationFrame(function(){ spyTick = false; spyCats(); });
+  }, {passive:true});
 
   /* ---- hero carousel: auto-rotating slides, swipe, arrows, dots ---- */
   var hero = document.getElementById('hero');
@@ -2571,7 +2751,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     var catId = btn.getAttribute('data-slide-cat');
     if(catId){
       if(typeof resetMainZoom === 'function') resetMainZoom();
-      setCategory(catId, {scroll:true, force:true, clearSearch:true});
+      goToCat(catId);
       return true;
     }
     var openId = btn.getAttribute('data-open');
@@ -2754,7 +2934,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     var catBtn = e.target.closest('[data-slide-cat]');
     if(catBtn){
       if(typeof resetMainZoom === 'function') resetMainZoom();
-      setCategory(catBtn.getAttribute('data-slide-cat'), {scroll:true, force:true, clearSearch:true});
+      goToCat(catBtn.getAttribute('data-slide-cat'));
       return;
     }
   });
@@ -3140,7 +3320,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     closeLightbox();
     if(!overlay.hidden) closeSheet();
     clearSearch(false);
-    setCategory('all', {scroll:false});
+    setActiveCat('all');
     closeDrawer(false);
     try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(err){ window.scrollTo(0, 0); }
   }
@@ -3168,9 +3348,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
   updateToTop();
 
   buildIndex();
-  var saved = null;
-  try{ saved = sessionStorage.getItem('leenunnun_cat'); }catch(err){}
-  setCategory(saved && CATS[saved] ? saved : 'all', {scroll:false});
+  setActiveCat('all');
 })();
 </script>
 </body>
