@@ -427,6 +427,7 @@ body.is-searching .search-hide{display:none !important}
 .p-list li::before{content:"";position:absolute;left:1px;top:19px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
 .p-actions{margin-top:22px;display:flex;flex-direction:column;gap:12px}
 .p-note{margin:0;font-size:11.5px;line-height:1.65;color:var(--ink-soft);text-align:center;letter-spacing:.02em}
+.p-note a{color:var(--rose-deep);text-decoration:underline;text-underline-offset:2px}
 .prompt-link{align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D5C4C0;-webkit-tap-highlight-color:transparent}
 .prompt-link:active{opacity:.6}
 .prompt-link:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
@@ -545,7 +546,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
           <button class="cattile" type="button" data-goto="digital">
             <span class="cattile-img"><img src="assets/hero_calendar.jpg" alt="" loading="lazy" style="object-position:left center"></span>
             <span class="cattile-label"><span class="cattile-ko" data-en="Digital" data-ko="디지털">Digital</span></span>
-            <span class="cattile-n">13</span>
+            <span class="cattile-n">14</span>
           </button>
           <button class="cattile" type="button" data-goto="wrapping">
             <span class="cattile-img"><img src="assets/d_wrapping_vol3_mockup.jpg" alt="" loading="lazy"></span>
@@ -636,10 +637,18 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     <section class="sec-block" id="sec-digital" data-sec-cat="digital" aria-labelledby="sec-digital-title">
       <div class="sec-head">
         <h2 id="sec-digital-title" data-en="Digital Downloads" data-ko="디지털 다운로드">Digital Downloads</h2>
-        <p class="sec-note" data-en="13 items" data-ko="13종">13 items</p>
+        <p class="sec-note" data-en="14 items" data-ko="14종">14 items</p>
       </div>
-      <p class="cat-desc" data-en="Instant downloads from Gumroad, Payhip and Ko-fi — calendars, cards, memo pads, planners, coloring books and more." data-ko="검로드·Payhip·Ko-fi에서 바로 내려받는 디지털 상품 13종.">Instant downloads from Gumroad, Payhip and Ko-fi — calendars, cards, memo pads, planners, coloring books and more.</p>
+      <p class="cat-desc" data-en="Instant downloads from Gumroad, Payhip and Ko-fi — calendars, cards, memo pads, planners, coloring books and more." data-ko="검로드·Payhip·Ko-fi에서 바로 내려받는 디지털 상품 14종(무료 맛보기 포함).">Instant downloads from Gumroad, Payhip and Ko-fi — calendars, cards, memo pads, planners, coloring books and more.</p>
       <div class="grid cat-grid">
+        <button class="card" type="button" data-open="panel-free-sampler" data-cat="digital">
+          <span class="thumb"><img src="assets/p_free_sampler.jpg" alt="이눈눈 무료 데스크 메모 맛보기 미리보기 — FREE SAMPLE 배지와 02 Little Notes 메모지, 아치 창 안 독서하는 눈눈이" loading="lazy" decoding="async"><span class="badge on" data-en="FREE" data-ko="무료">FREE</span></span>
+          <span class="card-meta">
+            <span class="card-name" data-en="Free Desk Memo Sampler" data-ko="무료 데스크 메모 맛보기">Free Desk Memo Sampler</span>
+            <span class="card-sub" data-en="1 free pad · printable" data-ko="메모지 1종 · 인쇄용">1 free pad · printable</span>
+            <span class="card-price on">FREE · $0</span>
+          </span>
+        </button>
         <button class="card" type="button" data-open="panel-greeting-cards-flower" data-cat="digital">
           <span class="thumb"><img src="assets/p_greeting_cards_flower.jpg" alt="눈눈이 플라워 인사카드 6종 세트 미리보기 — Happy Birthday, Thank You, Hooray Congratulations, Happy New Year, Thinking of You, You Did Great" loading="lazy" decoding="async"></span>
           <span class="card-meta">
@@ -749,10 +758,18 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     <section class="new-sec search-hide" id="new-items" aria-labelledby="new-title">
       <div class="sec-head">
         <h2 id="new-title" data-en="New Items" data-ko="신상품">New Items</h2>
-        <p class="sec-note" data-en="4 items" data-ko="4종">4 items</p>
+        <p class="sec-note" data-en="5 items" data-ko="5종">5 items</p>
       </div>
-      <p class="cat-desc" data-en="The newest four — Desk Memo Pads, greeting cards and Wrapping Paper Vol.6." data-ko="이번 주 막 나온 네 가지 — 데스크 메모 패드와 인사카드 두 세트, 포장지 Vol.6.">The newest four — Desk Memo Pads, greeting cards and Wrapping Paper Vol.6.</p>
+      <p class="cat-desc" data-en="The newest five — the free Desk Memo Sampler, Desk Memo Pads, greeting cards and Wrapping Paper Vol.6." data-ko="이번 주 막 나온 다섯 가지 — 무료 데스크 메모 맛보기, 데스크 메모 패드, 인사카드 두 세트, 포장지 Vol.6.">The newest five — the free Desk Memo Sampler, Desk Memo Pads, greeting cards and Wrapping Paper Vol.6.</p>
       <div class="grid new-grid" id="newGrid">
+        <button class="card" type="button" data-open="panel-free-sampler" data-cat="digital">
+          <span class="thumb"><img src="assets/p_free_sampler.jpg" alt="이눈눈 무료 데스크 메모 맛보기 미리보기 — FREE SAMPLE 배지와 02 Little Notes 메모지, 아치 창 안 독서하는 눈눈이" loading="lazy" decoding="async"><span class="badge on" data-en="FREE" data-ko="무료">FREE</span></span>
+          <span class="card-meta">
+            <span class="card-name" data-en="Free Desk Memo Sampler" data-ko="무료 데스크 메모 맛보기">Free Desk Memo Sampler</span>
+            <span class="card-sub" data-en="1 free pad · printable" data-ko="메모지 1종 · 인쇄용">1 free pad · printable</span>
+            <span class="card-price on">FREE · $0</span>
+          </span>
+        </button>
         <button class="card" type="button" data-open="panel-desk-memo-pads" data-cat="digital">
           <span class="thumb"><img src="assets/p_desk_memo_pads.jpg" alt="이눈눈 데스크 메모 패드 6종 미리보기 — 오늘의 목록, 짧은 메모, 이번 주, 아이디어와 낙서, 좋았던 세 가지, 나에게 쓰는 메모" loading="lazy" decoding="async"></span>
           <span class="card-meta">
@@ -2745,6 +2762,38 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
         </div>
       </section>
 
+      <section class="panel" id="panel-free-sampler" hidden>
+        <figure class="g-main is-square"><img class="main-img" src="assets/p_free_sampler.jpg" width="900" height="900" alt="이눈눈 무료 데스크 메모 맛보기 — FREE SAMPLE 배지와 02 Little Notes 메모지 세 장, 아치 창 안 독서하는 눈눈이"></figure>
+        <div class="g-thumbs">
+          <button class="g-thumb" type="button" aria-pressed="true" aria-label="무료 데스크 메모 맛보기 커버" data-src="assets/p_free_sampler.jpg" data-alt="이눈눈 무료 데스크 메모 맛보기 — FREE SAMPLE 배지와 02 Little Notes 메모지 세 장"><img src="assets/p_free_sampler.jpg" alt=""></button>
+          <button class="g-thumb" type="button" aria-pressed="false" aria-label="무료 맛보기 구성 미리보기" data-src="assets/p_free_sampler_preview.jpg" data-alt="무료 맛보기 구성 — 02 Little Notes 메모지 한 장과 A4 4분할 인쇄 시트"><img src="assets/p_free_sampler_preview.jpg" alt=""></button>
+        </div>
+        <div class="p-info">
+          <h2 class="p-title" data-en="Free Desk Memo Sampler — 02 Little Notes" data-ko="무료 데스크 메모 맛보기 — 02 Little Notes">Free Desk Memo Sampler — 02 Little Notes</h2>
+          <p class="p-ko" data-en="FREE · 1 pad · 4 × 5.25 in · 300 DPI · A4 &amp; US Letter" data-ko="무료 · 메모지 1종 · 4 × 5.25 in · 300 DPI · A4 &amp; US Letter">FREE · 1 pad · 4 × 5.25 in · 300 DPI · A4 &amp; US Letter</p>
+          <p class="p-price">FREE · $0</p>
+          <p class="p-desc" data-en="A free taste of the Nunnuni Desk Memo Pads — one full pad, ready to print. It is 02 Little Notes: ten writing lines and a reading bunny in an arch, in a quiet dusty-rose, sky and cream palette." data-ko="눈눈이 데스크 메모 패드 6종을 한 장만 먼저 써 보는 무료 맛보기. 02 Little Notes — 쓰기 줄 10줄과 아치 창 안에서 책을 읽는 눈눈이를 더스티 로즈와 하늘, 크림 색으로 담았습니다.">A free taste of the Nunnuni Desk Memo Pads — one full pad, ready to print. It is 02 Little Notes: ten writing lines and a reading bunny in an arch, in a quiet dusty-rose, sky and cream palette.</p>
+          <div class="p-story">
+            <p class="p-story-q" data-html="1" data-en="“small things, worth keeping.”" data-ko="“작은 것들, 간직할 만한 것들.”">“small things, worth keeping.”</p>
+            <p data-html="1" data-en="Print the 4-up sheet at 100% / Actual size (turn off “fit to page”), cut along the dashed lines and keep the pad on your desk — or stack a few sheets, glue the top edge and make a small pad. A4 and US Letter sheets are both included." data-ko="4분할 시트를 100% / 실제 크기로 인쇄해(‘페이지에 맞춤’ 해제) 점선을 따라 자르면 메모지 한 장이 완성됩니다. 몇 장을 포개 윗면에 풀을 발라 작은 패드로 묶어도 좋아요. A4와 US Letter 시트를 모두 담았습니다.">Print the 4-up sheet at 100% / Actual size (turn off “fit to page”), cut along the dashed lines and keep the pad on your desk — or stack a few sheets, glue the top edge and make a small pad. A4 and US Letter sheets are both included.</p>
+            <p data-html="1" data-en="Like it? The full Nunnuni Desk Memo Pads pack has all six pads — Today’s List, Little Notes, This Week, Ideas &amp; Doodles, Three Good Things and A Note to Self — for $4.90." data-ko="마음에 들었다면 6종 풀팩도 있어요 — 오늘의 목록, 짧은 메모, 이번 주, 아이디어와 낙서, 좋았던 세 가지, 나에게 쓰는 메모까지 여섯 종을 $4.90에 담았습니다.">Like it? The full Nunnuni Desk Memo Pads pack has all six pads — Today’s List, Little Notes, This Week, Ideas &amp; Doodles, Three Good Things and A Note to Self — for $4.90.</p>
+          </div>
+          <ul class="p-list">
+            <li data-html="1" data-en="&lt;b&gt;1 free pad&lt;/b&gt; — 02 Little Notes · 1200 × 1575 px PNG · 300 DPI · 4 × 5.25 in (101.6 × 133.4 mm)" data-ko="&lt;b&gt;무료 메모지 1종&lt;/b&gt; — 02 Little Notes · 1200×1575 px PNG · 300 DPI · 4 × 5.25 in (101.6 × 133.4 mm)"><b>1 free pad</b> — 02 Little Notes · 1200 × 1575 px PNG · 300 DPI · 4 × 5.25 in (101.6 × 133.4 mm)</li>
+            <li data-html="1" data-en="&lt;b&gt;4-up sheets&lt;/b&gt; — A4 and US Letter PDFs, 1 page each, 4 identical pads per page with dashed cut lines" data-ko="&lt;b&gt;4분할 인쇄 시트&lt;/b&gt; — A4·US Letter PDF 각 1쪽, 한 장에 같은 메모지 4장과 점선 재단선"><b>4-up sheets</b> — A4 and US Letter PDFs, 1 page each, 4 identical pads per page with dashed cut lines</li>
+            <li data-html="1" data-en="&lt;b&gt;English README&lt;/b&gt; — printing, cutting and pad-making tips" data-ko="&lt;b&gt;영문 README&lt;/b&gt; — 인쇄·재단·패드 만들기 팁"><b>English README</b> — printing, cutting and pad-making tips</li>
+            <li data-html="1" data-en="&lt;b&gt;Free with Pay what you want&lt;/b&gt; — $0 is fine; the full 6-pad set is $4.90" data-ko="&lt;b&gt;무료 (Pay what you want)&lt;/b&gt; — $0으로 내려받고, 원하면 후원처럼 금액을 더해도 됩니다 · 6종 풀팩 $4.90"><b>Free with Pay what you want</b> — $0 is fine; the full 6-pad set is $4.90</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-ink btn-full" href="https://leenunnun.gumroad.com/l/nunnuni-desk-memo-free-sampler" data-en="Download free on Gumroad — $0" data-ko="Gumroad에서 무료 다운로드 · $0">Download free on Gumroad — $0</a>
+            <a class="btn btn-ink btn-full" href="https://payhip.com/b/dkeuZ" data-en="Download free on Payhip — $0" data-ko="Payhip에서 무료 다운로드 · $0">Download free on Payhip — $0</a>
+            <a class="btn btn-ink btn-full" href="https://ko-fi.com/s/3b8d8062a8" data-en="Download free on Ko-fi — $0" data-ko="Ko-fi에서 무료 다운로드 · $0">Download free on Ko-fi — $0</a>
+            <p class="p-note" data-html="1" data-en="Full 6-pad set ($4.90): <a href=&quot;https://leenunnun.gumroad.com/l/nunnuni-desk-memo-pads&quot;>Gumroad</a> · <a href=&quot;https://payhip.com/b/EjsbX&quot;>Payhip</a> · <a href=&quot;https://ko-fi.com/s/f442cccdf3&quot;>Ko-fi</a>" data-ko="6종 풀팩($4.90): <a href=&quot;https://leenunnun.gumroad.com/l/nunnuni-desk-memo-pads&quot;>Gumroad</a> · <a href=&quot;https://payhip.com/b/EjsbX&quot;>Payhip</a> · <a href=&quot;https://ko-fi.com/s/f442cccdf3&quot;>Ko-fi</a>">Full 6-pad set ($4.90): <a href="https://leenunnun.gumroad.com/l/nunnuni-desk-memo-pads">Gumroad</a> · <a href="https://payhip.com/b/EjsbX">Payhip</a> · <a href="https://ko-fi.com/s/f442cccdf3">Ko-fi</a></p>
+            <a class="prompt-link" href="prompt:이눈눈 브랜드 홈의 무료 데스크 메모 맛보기 소개를 수정해줘" data-en="Suggest an edit" data-ko="이 상품 소개 수정 요청">Suggest an edit</a>
+          </div>
+        </div>
+      </section>
+
       <section class="panel" id="panel-desk-memo-pads" hidden>
         <figure class="g-main is-square"><img class="main-img" src="assets/p_desk_memo_pads.jpg" width="900" height="900" alt="이눈눈 데스크 메모 패드 6종 미리보기 — 크림과 더스티 로즈, 하늘색으로 만든 인쇄용 미니 메모지 세 장이 겹쳐진 모습"></figure>
         <div class="g-thumbs">
@@ -2768,6 +2817,7 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
             <li data-html="1" data-en="Personal license · instant download (digital)" data-ko="개인용 라이선스 · 결제 후 즉시 다운로드 (디지털 상품)">Personal license · instant download (digital)</li>
           </ul>
           <div class="p-actions">
+            <a class="btn btn-line btn-full" href="https://leenunnun.gumroad.com/l/nunnuni-desk-memo-free-sampler" data-en="Try the free sampler first — $0" data-ko="무료 맛보기부터 받아 보기 · $0">Try the free sampler first — $0</a>
             <a class="btn btn-ink btn-full" href="https://leenunnun.gumroad.com/l/nunnuni-desk-memo-pads" data-en="Buy on Gumroad — $4.90" data-ko="Gumroad에서 구매 · $4.90">Buy on Gumroad — $4.90</a>
             <a class="btn btn-ink btn-full" href="https://payhip.com/b/EjsbX" data-en="Buy on Payhip — $4.90" data-ko="Payhip에서 구매 · $4.90">Buy on Payhip — $4.90</a>
             <a class="btn btn-ink btn-full" href="https://ko-fi.com/s/f442cccdf3" data-en="Buy on Ko-fi — $4.90" data-ko="Ko-fi에서 구매 · $4.90">Buy on Ko-fi — $4.90</a>
