@@ -33,8 +33,8 @@
   Everything sits like unframed prints on a long shelf: straight 2px edges, hairline rules, wide breathing room, no cards inside cards, no shadow heavier than a sheet of paper.
   Type: Bodoni Moda for display Latin & numerals, Pretendard for Korean reading.
 
-  Catalog structure — one long vertical page: Shop by Category tiles (#categories, first, right under the header) →
-  Hero banner → Digital Download (#sec-digital) → New Items (#newGrid) → Recommendation (#recommendation) →
+  Catalog structure — one long vertical page: Hero banner (first, right under the header + search bar) →
+  Shop by Category tiles (#categories) → Digital Download (#sec-digital) → New Items (#newGrid) → Recommendation (#recommendation) →
   Wrapping Paper (#sec-wrapping) →
   Posters & Art Prints (#sec-prints) → Stickers & Lines (#sec-stickers) → MarppleShop Goods (#sec-goods) →
   The House of Six (#our-story) → Brand Story (#brand-story).
@@ -535,48 +535,6 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
 <main>
   <h1 class="sr-only">leenunnun (이눈눈) official brand home</h1>
 
-  <!-- Shop by Category first: right under the sticky header (and EN | KR toggle), above the hero and every product section -->
-  <div class="container">
-    <section class="cats cats-top search-hide" id="categories" aria-labelledby="cats-title">
-      <div class="sec-head">
-        <h2 id="cats-title" data-en="Shop by Category" data-ko="카테고리">Shop by Category</h2>
-        <p class="sec-note" data-en="Tap to jump" data-ko="눌러서 이동">Tap to jump</p>
-      </div>
-      <div class="cats-grid">
-          <button class="cattile" type="button" data-goto="digital">
-            <span class="cattile-img"><img src="assets/hero_calendar.jpg" alt="" loading="lazy" style="object-position:left center"></span>
-            <span class="cattile-label"><span class="cattile-ko" data-en="Digital" data-ko="디지털">Digital</span></span>
-            <span class="cattile-n">17</span>
-          </button>
-          <button class="cattile" type="button" data-goto="wrapping">
-            <span class="cattile-img"><img src="assets/d_wrapping_vol3_mockup.jpg" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko" data-en="Wrapping" data-ko="포장지">Wrapping</span></span>
-            <span class="cattile-n">3</span>
-          </button>
-          <button class="cattile" type="button" data-goto="prints">
-            <span class="cattile-img"><img src="assets/p_wall_art.jpg" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko" data-en="Prints" data-ko="아트 프린트">Prints</span></span>
-            <span class="cattile-n">6</span>
-          </button>
-          <button class="cattile" type="button" data-goto="stickers">
-            <span class="cattile-img"><img src="assets/ogq_rest_full.jpg" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko" data-en="Stickers" data-ko="스티커">Stickers</span></span>
-            <span class="cattile-n">17</span>
-          </button>
-          <button class="cattile" type="button" data-goto="goods">
-            <span class="cattile-img"><img src="assets/m_24789002.jpg" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko" data-en="Goods" data-ko="굿즈">Goods</span></span>
-            <span class="cattile-n">15</span>
-          </button>
-          <button class="cattile" type="button" data-goto="six">
-            <span class="cattile-img is-contain" style="background:#F6E8E6"><img src="assets/char_michelle.png" alt="" loading="lazy"></span>
-            <span class="cattile-label"><span class="cattile-ko" data-en="Six" data-ko="눈눈 식구들">Six</span></span>
-            <span class="cattile-n">6</span>
-          </button>
-      </div>
-    </section>
-  </div>
-
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="이눈눈 소식과 컬렉션">
     <!--
       Hero slides — to add news, copy one <article class="slide"> … </article> block inside #heroTrack.
@@ -617,6 +575,48 @@ body.is-mzoomed{overflow:hidden;overscroll-behavior:none}
     </button>
     <div class="hero-dots" id="heroDots" role="group" aria-label="소식 슬라이드 선택"></div>
   </section>
+
+  <!-- Hero banner first, right under the sticky header + search bar; then Shop by Category tiles above every product section -->
+  <div class="container">
+    <section class="cats cats-top search-hide" id="categories" aria-labelledby="cats-title">
+      <div class="sec-head">
+        <h2 id="cats-title" data-en="Shop by Category" data-ko="카테고리">Shop by Category</h2>
+        <p class="sec-note" data-en="Tap to jump" data-ko="눌러서 이동">Tap to jump</p>
+      </div>
+      <div class="cats-grid">
+          <button class="cattile" type="button" data-goto="digital">
+            <span class="cattile-img"><img src="assets/hero_calendar.jpg" alt="" loading="lazy" style="object-position:left center"></span>
+            <span class="cattile-label"><span class="cattile-ko" data-en="Digital" data-ko="디지털">Digital</span></span>
+            <span class="cattile-n">17</span>
+          </button>
+          <button class="cattile" type="button" data-goto="wrapping">
+            <span class="cattile-img"><img src="assets/d_wrapping_vol3_mockup.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko" data-en="Wrapping" data-ko="포장지">Wrapping</span></span>
+            <span class="cattile-n">3</span>
+          </button>
+          <button class="cattile" type="button" data-goto="prints">
+            <span class="cattile-img"><img src="assets/p_wall_art.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko" data-en="Prints" data-ko="아트 프린트">Prints</span></span>
+            <span class="cattile-n">6</span>
+          </button>
+          <button class="cattile" type="button" data-goto="stickers">
+            <span class="cattile-img"><img src="assets/ogq_rest_full.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko" data-en="Stickers" data-ko="스티커">Stickers</span></span>
+            <span class="cattile-n">17</span>
+          </button>
+          <button class="cattile" type="button" data-goto="goods">
+            <span class="cattile-img"><img src="assets/m_24789002.jpg" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko" data-en="Goods" data-ko="굿즈">Goods</span></span>
+            <span class="cattile-n">15</span>
+          </button>
+          <button class="cattile" type="button" data-goto="six">
+            <span class="cattile-img is-contain" style="background:#F6E8E6"><img src="assets/char_michelle.png" alt="" loading="lazy"></span>
+            <span class="cattile-label"><span class="cattile-ko" data-en="Six" data-ko="눈눈 식구들">Six</span></span>
+            <span class="cattile-n">6</span>
+          </button>
+      </div>
+    </section>
+  </div>
 
   <div class="container">
 
